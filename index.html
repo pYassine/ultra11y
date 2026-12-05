@@ -1,17 +1,293 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>suivi-a11y — exemples</title>
-<style>body{font:1rem/1.5 system-ui,sans-serif;color:#161616;background:#fff;max-width:56rem;margin:0 auto;padding:1.5rem}h1{font-size:2rem;margin:0 0 .5rem}h2{font-size:1.25rem;margin:0 0 .25rem}
-main>ul{list-style:none;padding:0;display:grid;gap:1.25rem}main>ul>li{border:1px solid #ddd;border-left:.3rem solid #000091;padding:1rem 1.25rem}a{color:#000091}.note{border-left:.3rem solid #0063cb;background:#f4f6ff;padding:.6rem .9rem}</style></head>
-<body><header><h1>suivi-a11y — exemples</h1><p>Démonstration de la skill <code>suivi-a11y</code> proposée pour <a href="https://github.com/SocialGouv/ultra11y">ultra11y</a> : suivre la mise en conformité RGAA d'un ou plusieurs sites à partir de leurs audits.</p></header>
-<main><p class="note">Sauf « Valmont », qui est fictif, chaque exemple part d'un rapport Ara public, tel qu'il a été publié : ni les corrections faites depuis, ni le suivi des équipes concernées. Les tickets sont des squelettes créés par l'outil. Ce que vous saisissez ici reste dans votre navigateur.</p>
-<ul><li><h2><a href="valmont/">Suivi RGAA — commune de Valmont (exemple fictif)</a></h2><p>Projet fictif et complet : tickets rédigés, recette en cours, un bug signalé.</p>
-    <ul><li><strong>Démarches en ligne</strong> : audit Ara, 87 %, 10 critères non conformes</li><li><strong>Agenda</strong> : audit ultra11y, 90 %, 6 critères non conformes</li></ul>
-    <p><a href="valmont/">Ouvrir le suivi</a> · <a href="valmont/rapports/suivi-agenda-2026-12-05.html">Rapport agenda</a> · <a href="valmont/rapports/suivi-demarches-2026-12-05.html">Rapport demarches</a></p></li><li><h2><a href="domifa/">Suivi RGAA — DomiFa et Mon DomiFa</a></h2><p>Deux applications d'un même produit, auditées séparément.</p>
-    <ul><li><strong>DomiFa</strong> : audit Ara, 46 %, 38 critères non conformes</li><li><strong>Mon DomiFa</strong> : audit Ara, 55 %, 23 critères non conformes</li></ul>
-    <p><a href="domifa/">Ouvrir le suivi</a> · <a href="domifa/rapports/suivi-domifa-2026-12-05.html">Rapport domifa</a> · <a href="domifa/rapports/suivi-mon-domifa-2026-12-05.html">Rapport mon-domifa</a></p></li><li><h2><a href="docs/">Suivi RGAA — Docs (La Suite numérique)</a></h2><p>Un site, un audit récent, des captures jointes aux remarques.</p>
-    <ul><li><strong>Docs</strong> : audit Ara, 63 %, 24 critères non conformes</li></ul>
-    <p><a href="docs/">Ouvrir le suivi</a> · <a href="docs/rapports/suivi-docs-2026-12-05.html">Rapport docs</a></p></li><li><h2><a href="tacct/">Suivi RGAA — TACCT (ADEME)</a></h2><p>Un site proche de la conformité.</p>
-    <ul><li><strong>TACCT</strong> : audit Ara, 91 %, 8 critères non conformes</li></ul>
-    <p><a href="tacct/">Ouvrir le suivi</a> · <a href="tacct/rapports/suivi-tacct-2026-12-05.html">Rapport tacct</a></p></li><li><h2><a href="basegun/">Suivi RGAA — BaseGun (ministère de l'Intérieur)</a></h2><p>Un site avec une vingtaine de critères à traiter.</p>
-    <ul><li><strong>BaseGun</strong> : audit Ara, 63 %, 21 critères non conformes</li></ul>
-    <p><a href="basegun/">Ouvrir le suivi</a> · <a href="basegun/rapports/suivi-basegun-2026-12-05.html">Rapport basegun</a></p></li></ul></main></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>suivi-a11y — après l'audit RGAA, le suivi | ultra11y</title>
+<meta name="description" content="ultra11y audite un site selon le RGAA 4.1.2. suivi-a11y prend la suite : des tickets lisibles, une recette vérification par vérification, un rapport daté par site.">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--bleu:#000091;--bleu-vif:#1212ff;--bleu-pale:#f5f5fe;--bleu-doux:#ececfe;--bleu-trait:#cacafb;--rouge:#c9191e;--texte:#161616;--doux:#3a3a3a;--gris:#666;--fond:#fff;--alt:#f6f6f6;--trait:#ddd;--ok:#18753c;--ok-pale:#b8fec9;--ko:#ce0500;--ko-pale:#ffe9e9;--focus:#0a76f6;--max:74rem}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texte);background:var(--fond)}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem)}h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}h3{font-size:1.25rem;line-height:1.3;letter-spacing:0}
+p{margin:0 0 1rem}a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.evitement{position:absolute;left:1rem;top:-5rem;background:var(--fond);color:var(--bleu);padding:.6rem 1rem;z-index:10;font-weight:700;border:2px solid var(--bleu)}.evitement:focus{top:1rem}
+.cadre{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.picto{display:block;flex:none}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:.75rem 1.4rem;background:var(--bleu);color:#fff;border:2px solid var(--bleu);transition:background .15s,transform .15s}
+.btn:hover{background:var(--bleu-vif);border-color:var(--bleu-vif);transform:translateY(-2px)}
+.btn--fil{background:transparent;color:var(--bleu)}.btn--fil:hover{background:var(--bleu-doux);border-color:var(--bleu)}
+.btn--blanc{background:#fff;color:var(--bleu);border-color:#fff}.btn--blanc:hover{background:var(--bleu-doux);border-color:var(--bleu-doux)}
+.lien{color:var(--bleu);font-weight:500}
+.surtitre{font-weight:700;font-size:.82rem;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:var(--bleu);margin:0 0 1rem}
+.etiquette{display:inline-block;font-weight:700;font-size:.76rem;line-height:1;letter-spacing:.05em;text-transform:uppercase;padding:.4rem .6rem;border-radius:.25rem;background:var(--bleu-doux);color:var(--bleu);margin:0 0 .7rem}
+.etiquette--plein{background:var(--bleu);color:#fff}.etiquette--ko{background:var(--ko-pale);color:var(--ko)}
+
+/* apparition en fondu : seulement si JavaScript est là et que les animations sont acceptées */
+@media (prefers-reduced-motion:no-preference){
+  .js .rev{opacity:0;transform:translateY(1.5rem);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  .js .rev.vu{opacity:1;transform:none}
+  .entree{animation:entree .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+  .flotte{animation:flotte 7s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+@keyframes entree{from{opacity:0;transform:translateY(1.2rem)}to{opacity:1;transform:none}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-.6rem)}}
+
+/* en-tête */
+.barre{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-block:1rem;border-bottom:1px solid var(--trait)}
+.marque{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--texte)}.marque b{color:var(--bleu)}.marque span{font-weight:400;color:var(--gris)}
+.barre ul{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;list-style:none;margin:0;padding:0;font-size:.95rem}.barre li a{text-decoration:none;font-weight:500}.barre li a:hover{text-decoration:underline;color:var(--bleu)}
+
+/* accroche */
+.haut{background:linear-gradient(180deg,var(--fond),var(--bleu-pale));overflow-x:clip;border-bottom:1px solid var(--bleu-trait)}
+.accroche{display:grid;gap:3rem;align-items:center;padding-block:4rem 5rem}
+@media (min-width:62rem){.accroche{grid-template-columns:1.1fr .9fr}}
+.accroche h1 em{font-style:normal;color:var(--bleu)}
+.chapo{font-size:1.2rem;line-height:1.6;max-width:37rem;margin:1.5rem 0 2rem;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin:0}
+.statut{margin:1.5rem 0 0;font-size:.9rem;color:var(--gris);max-width:36rem}
+.scene{position:relative;min-width:0}
+.scene .picto--a{position:absolute;width:7rem;height:7rem;right:-1rem;top:-3.2rem;z-index:2}
+.scene .picto--b{position:absolute;width:5.5rem;height:5.5rem;left:-2.4rem;bottom:-2.4rem;z-index:2}
+@media (max-width:40rem){.scene .picto--a{width:4.5rem;height:4.5rem;right:0;top:-2.4rem}.scene .picto--b{display:none}}
+.fiche{position:relative;background:#fff;border:1px solid var(--bleu-trait);border-top:.3rem solid var(--bleu);padding:1.4rem;box-shadow:0 1.2rem 2.5rem rgba(0,0,145,.14)}
+.fiche-tete{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem}.fiche-tete .etiquette{margin:0}
+.fiche .fiche-titre{font-weight:800;font-size:1.15rem;line-height:1.3;margin:.5rem 0 .5rem}
+.fiche p{font-size:.95rem;margin:0 0 .5rem}.fiche ul{margin:0 0 .9rem;padding-left:1.1rem;font-size:.92rem}
+.verif{border:1px solid var(--trait);padding:.7rem .9rem;margin-top:.6rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;align-items:center;font-size:.9rem}
+.verif small{grid-column:1;color:var(--gris);font-size:.82rem}.verif .res{grid-row:1/3;grid-column:2;font-weight:800;padding:.35rem .7rem}
+.res--ok{background:var(--ok-pale);color:var(--ok)}.res--ko{background:var(--ko-pale);color:var(--ko)}
+
+section{padding-block:5rem}
+.alt{background:var(--alt)}.pale{background:var(--bleu-pale)}
+.intro{max-width:45rem;margin-bottom:2.75rem}.intro>p:last-child{font-size:1.15rem;color:var(--doux);margin:1rem 0 0}
+
+/* tuiles à pictogramme */
+.tuiles{display:grid;gap:1.25rem;list-style:none;padding:0;margin:0}@media (min-width:48rem){.tuiles{grid-template-columns:repeat(3,1fr)}}
+.tuile{background:#fff;border:1px solid var(--trait);border-bottom:.25rem solid var(--bleu);padding:1.75rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.tuile .picto{width:5rem;height:5rem;margin-bottom:.4rem}.tuile p{margin:0;color:var(--doux);font-size:1rem}
+
+/* étapes */
+.etapes{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem;counter-reset:e}@media (min-width:56rem){.etapes{grid-template-columns:repeat(4,1fr)}}
+.etape{counter-increment:e;background:#fff;border:1px solid var(--bleu-trait);padding:1.5rem;position:relative;display:flex;flex-direction:column;gap:.55rem}
+.etape-tete{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.3rem}
+.etape-tete::before{content:counter(e);font-weight:800;font-size:1.1rem;line-height:2.6rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--bleu);color:#fff;text-align:center;flex:none}
+.etape .picto{width:4.2rem;height:4.2rem}.etape p{margin:0;font-size:.98rem;color:var(--doux)}
+.etape .qui{margin-top:auto;padding-top:.8rem;font-size:.85rem;color:var(--bleu);font-weight:700}
+
+/* trois chiffres */
+.chiffres{display:grid;gap:1.25rem}@media (min-width:52rem){.chiffres{grid-template-columns:repeat(3,1fr)}}
+.chiffre{background:#fff;border:1px solid var(--trait);padding:1.6rem}
+.chiffre .val{font-weight:800;font-size:3.4rem;line-height:1;color:var(--bleu);display:block;font-variant-numeric:tabular-nums}
+.jauge{height:.75rem;background:var(--bleu-doux);margin:1rem 0 1.1rem;overflow:hidden}.jauge span{display:block;height:100%;width:var(--l);background:var(--bleu);transform-origin:left}
+.chiffre--2 .jauge span{background:repeating-linear-gradient(135deg,var(--bleu) 0 .5rem,#6a6af4 .5rem 1rem)}.chiffre--3 .jauge span{background:var(--ok)}
+@media (prefers-reduced-motion:no-preference){.js .chiffre .jauge span{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .35s}.js .chiffre.vu .jauge span{transform:none}}
+.chiffre h3{margin-bottom:.4rem}.chiffre p{margin:0;font-size:.98rem;color:var(--doux)}.chiffre p strong{color:var(--texte)}
+
+/* règles, sur fond bleu */
+.fonce{background:var(--bleu);color:#fff}.fonce .surtitre{color:#cacafb}.fonce .intro>p:last-child{color:#e3e3fd}
+.regles{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}@media (min-width:52rem){.regles{grid-template-columns:1fr 1fr}}
+.regle{display:flex;gap:1.2rem;align-items:flex-start;background:#fff;color:var(--texte);padding:1.5rem}
+.regle .picto{width:4.2rem;height:4.2rem}.regle h3{margin-bottom:.4rem;color:var(--bleu)}.regle p{margin:0;color:var(--doux);font-size:1rem}
+
+/* exemples */
+.exemples{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem}@media (min-width:56rem){.exemples{grid-template-columns:1fr 1fr}.ex--phare{grid-column:1/-1}}
+.ex{background:#fff;border:1px solid var(--trait);padding:1.6rem;display:flex;gap:1.3rem;align-items:flex-start;transition:box-shadow .2s,border-color .2s}
+.ex:hover{border-color:var(--bleu);box-shadow:0 .6rem 1.4rem rgba(0,0,145,.12)}
+.ex--phare{border:2px solid var(--bleu);background:var(--bleu-pale)}
+.ex .picto--ex{width:5rem;height:5rem}@media (max-width:34rem){.ex{flex-direction:column}}
+.ex-corps{min-width:0;flex:1;display:flex;flex-direction:column}.ex-corps .etiquette{align-self:flex-start}
+.ex h3{font-size:1.4rem;margin-bottom:.5rem}.ex h3 a{text-decoration:none;color:var(--bleu)}.ex h3 a:hover{text-decoration:underline}
+.ex dl{margin:.3rem 0 1.2rem;display:grid;gap:.5rem}.ex dt{font-weight:700}.ex dd{margin:0;color:var(--doux);font-size:.98rem}.ex dd strong{color:var(--texte)}
+.ex-liens{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}.ex-liens .btn{padding:.55rem 1.1rem}
+.note{background:#fff;border-left:.3rem solid var(--bleu);padding:1rem 1.25rem;margin:2rem 0 0;font-size:1rem;color:var(--doux)}.note strong{color:var(--texte)}
+
+/* démarrer */
+.deux{display:grid;gap:2rem}@media (min-width:54rem){.deux{grid-template-columns:1fr 1fr}}.deux>*{min-width:0}
+pre{background:#1e1e3f;color:#f2f2ff;padding:1.2rem 1.4rem;overflow-x:auto;max-width:100%;font:.92rem/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 1rem;border-left:.3rem solid var(--bleu-vif)}
+pre .c{color:#b9b9f5}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.93em;background:var(--bleu-doux);padding:.05rem .3rem}pre code{background:none;padding:0}
+.pas h3{margin-bottom:.9rem}.pas>p{color:var(--doux)}
+.questions{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.5rem;counter-reset:q}
+.questions li{counter-increment:q;background:#fff;border:1px solid var(--trait);padding:.7rem 1rem;display:flex;gap:.8rem;align-items:baseline}
+.questions li::before{content:counter(q);font-weight:800;color:var(--bleu)}
+
+.final{background:var(--bleu);color:#fff;text-align:left}.final .cadre{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}.final h2{font-size:clamp(1.6rem,3vw,2.2rem);max-width:34rem}.final p{margin:0}
+.final .actions .btn--fil{color:#fff;border-color:#fff}.final .actions .btn--fil:hover{background:rgba(255,255,255,.14)}
+footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.93rem;border-top:1px solid var(--trait)}footer p{margin:0 0 .5rem;max-width:56rem}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <div class="cadre barre">
+    <a class="marque" href="#contenu">ultra<b>11y</b> <span>· suivi</span></a>
+    <nav aria-label="Sommaire"><ul>
+      <li><a href="#pourquoi">Pourquoi</a></li><li><a href="#comment">Comment</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#exemples">Exemples</a></li><li><a href="#demarrer">Démarrer</a></li>
+    </ul></nav>
+  </div>
+  <div class="cadre accroche">
+    <div>
+      <p class="surtitre entree">RGAA 4.1.2 · de l'audit à la mise en conformité</p>
+      <h1 class="entree" style="--d:80ms">L'audit dit où vous en êtes. <em>Le suivi vous y emmène.</em></h1>
+      <p class="chapo entree" style="--d:200ms"><strong>ultra11y</strong> audite votre site selon le RGAA, le référentiel d'accessibilité de l'État. <strong>suivi-a11y</strong> prend la suite : chaque non-conformité devient un ticket que tout le monde comprend, chaque correction est vérifiée par quelqu'un qui sait auditer, et vous savez à tout moment ce qui reste.</p>
+      <p class="actions entree" style="--d:320ms"><a class="btn" href="valmont/">Voir un suivi en cours</a><a class="btn btn--fil" href="#exemples">Les cinq exemples</a></p>
+      <p class="statut entree" style="--d:420ms">suivi-a11y est une contribution proposée à ultra11y, pas encore intégrée. Cette page en est la démonstration.</p>
+    </div>
+    <div class="scene entree" style="--d:300ms">
+      <img class="picto picto--a flotte" src="pictos/accessibility.svg" alt="" width="80" height="80">
+      <img class="picto picto--b flotte" src="pictos/success.svg" alt="" width="80" height="80">
+      <div class="fiche" role="img" aria-label="Aperçu d'une fiche de recette : un ticket « à corriger », le problème expliqué en une phrase, puis deux vérifications, l'une validée, l'autre refusée.">
+        <div aria-hidden="true">
+          <div class="fiche-tete"><span class="etiquette etiquette--ko">À corriger</span><span class="etiquette">Audit Ara</span><span class="etiquette">Critère 11.10</span></div>
+          <p class="fiche-titre">Champs obligatoires et erreurs mal signalés</p>
+          <p><strong>Les formulaires ne disent pas ce qui est obligatoire, et l'erreur de connexion n'est pas rattachée aux champs.</strong></p>
+          <ul><li><strong>Connexion</strong> : le message d'erreur n'est pas lu avec les champs.</li><li><strong>Demande d'acte</strong> : deux champs obligatoires sans que rien ne l'indique.</li></ul>
+          <div class="verif"><span>Lire les étiquettes avant toute saisie</span><small>NVDA + Firefox · « obligatoire » est annoncé</small><span class="res res--ok">OK</span></div>
+          <div class="verif"><span>Envoyer un mot de passe faux</span><small>NVDA + Firefox · l'erreur est lue avec le champ</small><span class="res res--ko">KO</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<section id="pourquoi"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Pourquoi</p><h2>Un audit, puis plus rien : c'est là que tout se joue</h2>
+  <p>Le rapport d'audit arrive. Il liste des dizaines, parfois des centaines de remarques. Ensuite, trois questions restent sans réponse, sprint après sprint.</p></div>
+  <ul class="tuiles">
+    <li class="tuile rev"><img class="picto " src="pictos/document-search.svg" alt="" width="80" height="80"><h3>Par quoi commence-t-on ?</h3><p>Une remarque d'auditeur n'est pas un ticket. Il faut la regrouper par critère, dire où elle se voit, et l'écrire pour l'équipe.</p></li>
+    <li class="tuile rev" style="--d:110ms"><img class="picto " src="pictos/human-cooperation.svg" alt="" width="80" height="80"><h3>Qui vérifie les corrections ?</h3><p>« C'est corrigé » ne suffit pas. Il faut refaire le geste, avec le bon outil, sur le bon écran, et noter le résultat.</p></li>
+    <li class="tuile rev" style="--d:220ms"><img class="picto " src="pictos/data-visualization.svg" alt="" width="80" height="80"><h3>Où en est-on vraiment ?</h3><p>Entre le taux de l'audit, ce que l'équipe pense avoir corrigé et ce qui a été vérifié, il y a trois réalités. On les confond souvent.</p></li>
+  </ul>
+</div></section>
+
+<section id="comment" class="pale"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Comment ça marche</p><h2>Quatre étapes, de l'audit au rapport</h2>
+  <p>Vous parlez à votre agent de code. Il mène l'audit avec ultra11y, puis met en place le suivi et le tient à jour avec vous.</p></div>
+  <ol class="etapes">
+    <li class="etape rev"><div class="etape-tete"><img class="picto " src="pictos/search.svg" alt="" width="80" height="80"></div><h3>Auditer</h3><p>ultra11y passe les 106 critères du RGAA : code source, pages rendues dans un vrai navigateur, puis jugement, preuve à l'appui. Vous avez déjà un rapport Ara ? Il est importé tel quel.</p><p class="qui">ultra11y, ou un audit humain</p></li>
+    <li class="etape rev" style="--d:110ms"><div class="etape-tete"><img class="picto " src="pictos/contract.svg" alt="" width="80" height="80"></div><h3>Mettre en tickets</h3><p>Un ticket par critère à corriger. Le problème est écrit en clair : ce que la personne rencontre, sur quel écran. Sans nom de fichier ni jargon.</p><p class="qui">l'agent, sous contrôle</p></li>
+    <li class="etape rev" style="--d:220ms"><div class="etape-tete"><img class="picto " src="pictos/sign-document.svg" alt="" width="80" height="80"></div><h3>Recetter</h3><p>L'auditrice ou le PO ouvre le ticket, suit les vérifications une à une et répond OK ou KO. Chaque saisie est datée et signée.</p><p class="qui">une personne qui sait auditer</p></li>
+    <li class="etape rev" style="--d:330ms"><div class="etape-tete"><img class="picto " src="pictos/conclusion.svg" alt="" width="80" height="80"></div><h3>Rendre compte</h3><p>Un rapport daté par site, en Markdown et en HTML : ce qui est validé, refusé, ce qui reste. Prêt pour un comité ou une déclaration.</p><p class="qui">une commande</p></li>
+  </ol>
+</div></section>
+
+<section id="chiffres"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Trois chiffres, jamais mélangés</p><h2>Un seul taux de conformité : celui de l'audit</h2>
+  <p>Exemple tiré du projet fictif « Valmont », site Démarches en ligne. Les deux autres chiffres disent l'avancement. Ils ne remplacent pas un nouvel audit.</p></div>
+  <div class="chiffres">
+    <div class="chiffre chiffre--1 rev"><span class="val">87 %</span><div class="jauge" aria-hidden="true"><span style="--l:87%"></span></div><h3>Taux de l'audit</h3><p><strong>Celui publié par l'audit de référence.</strong> Il ne change que si l'audit change. C'est le seul qu'une déclaration d'accessibilité peut citer.</p></div>
+    <div class="chiffre chiffre--2 rev" style="--d:110ms"><span class="val">90 %</span><div class="jauge" aria-hidden="true"><span style="--l:90%"></span></div><h3>Estimation</h3><p><strong>Si tout ce qui est marqué corrigé l'est vraiment.</strong> Un critère n'y bascule que lorsque toutes ses remarques sont résolues. Personne n'a ré-audité.</p></div>
+    <div class="chiffre chiffre--3 rev" style="--d:220ms"><span class="val">1 / 10</span><div class="jauge" aria-hidden="true"><span style="--l:10%"></span></div><h3>Validés en recette</h3><p><strong>Les tickets dont chaque vérification est OK.</strong> Quelqu'un a refait le geste et constaté le résultat. C'est la preuve la plus solide avant le prochain audit.</p></div>
+  </div>
+</div></section>
+
+<section class="fonce"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Pourquoi s'y fier</p><h2>Ce que l'outil s'interdit</h2>
+  <p>Un outil d'accessibilité qui arrange les chiffres fait plus de mal que pas d'outil du tout. Ces règles sont dans le code, pas dans une charte.</p></div>
+  <ul class="regles">
+    <li class="regle rev"><img class="picto " src="pictos/community.svg" alt="" width="80" height="80"><div><h3>L'audit humain fait foi</h3><p>Quand un site a un rapport Ara, aucun constat automatique ne le contredit. Un critère jugé non conforme reste « à corriger », quoi qu'en dise l'outil.</p></div></li>
+    <li class="regle rev" style="--d:110ms"><img class="picto " src="pictos/innovation.svg" alt="" width="80" height="80"><div><h3>Ce que l'outil trouve en plus est une recommandation</h3><p>Un constat sur un critère que l'audit juge conforme ne devient jamais une non-conformité. Il est rangé à part et ne pèse sur aucun taux.</p></div></li>
+    <li class="regle rev"><img class="picto " src="pictos/warning.svg" alt="" width="80" height="80"><div><h3>Jamais conforme sans vérification</h3><p>C'est la règle d'ultra11y : il ne déclare jamais conforme ce qu'il n'a pas vérifié. Ce qui reste à évaluer est dit « à évaluer ».</p></div></li>
+    <li class="regle rev" style="--d:110ms"><img class="picto " src="pictos/padlock.svg" alt="" width="80" height="80"><div><h3>Rien à installer, rien de caché</h3><p>Un fichier de configuration, des fichiers JSON lisibles, une page statique. Pas de service, pas de compte, pas de dépendance.</p></div></li>
+  </ul>
+</div></section>
+
+<section id="exemples" class="alt"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Exemples</p><h2>Ouvrez un suivi, cliquez partout</h2>
+  <p>Commencez par Valmont : c'est le seul où une recette est en cours, avec des tickets validés, un refus et un bug signalé. Les autres partent de rapports Ara publics.</p></div>
+  <ul class="exemples"><li class="ex rev ex--phare" style="--d:0ms">
+      <img class="picto picto--ex" src="pictos/city-hall.svg" alt="" width="80" height="80">
+      <div class="ex-corps">
+        <p class="etiquette etiquette--plein">Exemple fictif, complet</p>
+        <h3><a href="valmont/">Commune de Valmont</a></h3>
+        <p>Projet fictif et complet : tickets rédigés, recette en cours, un bug signalé.</p>
+        <dl><div><dt>Démarches en ligne</dt><dd><strong>87 %</strong> à l'audit Ara · 10 critères à traiter</dd></div><div><dt>Agenda</dt><dd><strong>90 %</strong> à l'audit ultra11y · 6 critères à traiter</dd></div></dl>
+        <p class="ex-liens"><a class="btn" href="valmont/">Ouvrir le suivi<span class="sr"> de Valmont</span></a><a class="lien" href="valmont/rapports/suivi-agenda-2026-12-05.html">Rapport Agenda</a><a class="lien" href="valmont/rapports/suivi-demarches-2026-12-05.html">Rapport Démarches en ligne</a></p>
+      </div>
+    </li><li class="ex rev" style="--d:70ms">
+      <img class="picto picto--ex" src="pictos/community.svg" alt="" width="80" height="80">
+      <div class="ex-corps">
+        <p class="etiquette">Rapport Ara public</p>
+        <h3><a href="domifa/">DomiFa et Mon DomiFa</a></h3>
+        <p>Deux applications d'un même produit, auditées séparément.</p>
+        <dl><div><dt>DomiFa</dt><dd><strong>46 %</strong> à l'audit Ara · 38 critères à traiter</dd></div><div><dt>Mon DomiFa</dt><dd><strong>55 %</strong> à l'audit Ara · 23 critères à traiter</dd></div></dl>
+        <p class="ex-liens"><a class="btn" href="domifa/">Ouvrir le suivi<span class="sr"> de DomiFa et Mon DomiFa</span></a><a class="lien" href="domifa/rapports/suivi-domifa-2026-12-05.html">Rapport DomiFa</a><a class="lien" href="domifa/rapports/suivi-mon-domifa-2026-12-05.html">Rapport Mon DomiFa</a></p>
+      </div>
+    </li><li class="ex rev" style="--d:140ms">
+      <img class="picto picto--ex" src="pictos/contract.svg" alt="" width="80" height="80">
+      <div class="ex-corps">
+        <p class="etiquette">Rapport Ara public</p>
+        <h3><a href="docs/">Docs (La Suite numérique)</a></h3>
+        <p>Un site, un audit récent, des captures jointes aux remarques.</p>
+        <dl><div><dt>Docs</dt><dd><strong>63 %</strong> à l'audit Ara · 24 critères à traiter</dd></div></dl>
+        <p class="ex-liens"><a class="btn" href="docs/">Ouvrir le suivi<span class="sr"> de Docs</span></a><a class="lien" href="docs/rapports/suivi-docs-2026-12-05.html">Rapport Docs</a></p>
+      </div>
+    </li><li class="ex rev" style="--d:210ms">
+      <img class="picto picto--ex" src="pictos/ecosystem.svg" alt="" width="80" height="80">
+      <div class="ex-corps">
+        <p class="etiquette">Rapport Ara public</p>
+        <h3><a href="tacct/">TACCT (ADEME)</a></h3>
+        <p>Un site proche de la conformité.</p>
+        <dl><div><dt>TACCT</dt><dd><strong>91 %</strong> à l'audit Ara · 8 critères à traiter</dd></div></dl>
+        <p class="ex-liens"><a class="btn" href="tacct/">Ouvrir le suivi<span class="sr"> de TACCT</span></a><a class="lien" href="tacct/rapports/suivi-tacct-2026-12-05.html">Rapport TACCT</a></p>
+      </div>
+    </li><li class="ex rev" style="--d:280ms">
+      <img class="picto picto--ex" src="pictos/padlock.svg" alt="" width="80" height="80">
+      <div class="ex-corps">
+        <p class="etiquette">Rapport Ara public</p>
+        <h3><a href="basegun/">BaseGun (ministère de l'Intérieur)</a></h3>
+        <p>Un site avec une vingtaine de critères à traiter.</p>
+        <dl><div><dt>BaseGun</dt><dd><strong>63 %</strong> à l'audit Ara · 21 critères à traiter</dd></div></dl>
+        <p class="ex-liens"><a class="btn" href="basegun/">Ouvrir le suivi<span class="sr"> de BaseGun</span></a><a class="lien" href="basegun/rapports/suivi-basegun-2026-12-05.html">Rapport BaseGun</a></p>
+      </div>
+    </li></ul>
+  <p class="note rev"><strong>À lire avant de conclure quoi que ce soit.</strong> Les exemples réels montrent chaque audit tel qu'il a été publié sur Ara, à sa date : ni les corrections faites depuis, ni le suivi des équipes concernées. Leurs tickets sont des squelettes créés par l'outil. Ce que vous saisissez ici reste dans votre navigateur.</p>
+</div></section>
+
+<section id="demarrer"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Démarrer</p><h2>Cinq questions, cinq commandes</h2>
+  <p>La skill pose les questions, écrit la configuration et lance les commandes. Vous pouvez aussi tout faire à la main.</p></div>
+  <div class="deux">
+    <div class="pas rev"><h3>Ce que la skill vous demande</h3>
+      <ol class="questions"><li>Combien de sites faut-il suivre ?</li><li>Un rapport Ara existe-t-il pour chacun ?</li><li>Sinon, un audit ultra11y ?</li><li>Où se vérifient les corrections ?</li><li>Le suivi est-il tenu à plusieurs ?</li></ol>
+      <p>Pas encore d'audit ? Demandez à votre agent : « audite ce site selon le RGAA ». <a class="lien" href="https://github.com/SocialGouv/ultra11y">ultra11y</a> s'installe dans Claude Code, Codex et OpenCode.</p></div>
+    <div class="pas rev" style="--d:110ms"><h3>Ce qu'elle lance</h3>
+<pre><code><span class="c"># dans un dossier vide</span>
+node suivi.mjs init       <span class="c"># le dossier de suivi</span>
+node suivi.mjs ara        <span class="c"># importe les rapports Ara</span>
+node suivi.mjs tickets    <span class="c"># un ticket par critère</span>
+node suivi.mjs serve      <span class="c"># le suivi, en local</span>
+node suivi.mjs rapport    <span class="c"># un rapport par site</span></code></pre>
+      <p>Pour essayer sans rien configurer : <code>node suivi.mjs init --exemple</code>.</p></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="cadre rev">
+  <h2>Votre audit mérite une suite.</h2>
+  <p class="actions"><a class="btn btn--blanc" href="valmont/">Ouvrir l'exemple Valmont</a><a class="btn btn--fil" href="https://github.com/pYassine/ultra11y/tree/feat/suivi-a11y/skills/suivi-a11y">Voir la skill et son code</a></p>
+</div></section>
+</main>
+
+<footer><div class="cadre">
+  <p><strong>Démonstration non officielle.</strong> suivi-a11y est proposée en contribution à <a href="https://github.com/SocialGouv/ultra11y">ultra11y</a> (SocialGouv, licence MIT). Cette page n'engage ni ultra11y ni les équipes dont les rapports sont cités.</p>
+  <p>RGAA 4.1.2 © DINUM, Licence Ouverte / Etalab 2.0. Pictogrammes : Système de design de l'État (DSFR), licence MIT. Les rapports d'audit cités sont publiés par leurs auteurs sur <a href="https://ara.numerique.gouv.fr">Ara</a>.</p>
+</div></footer>
+<script>
+(() => {
+  const els = [...document.querySelectorAll(".rev")], voir = e => e.classList.add("vu");
+  if (!("IntersectionObserver" in window)) return els.forEach(voir);
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { voir(e.target); o.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  els.forEach(e => o.observe(e));
+  // filet de sécurité : rien ne doit rester invisible si l'observation ne se déclenche pas (impression, capture, onglet en arrière-plan)
+  addEventListener("beforeprint", () => els.forEach(voir));
+  setTimeout(() => els.filter(e => e.getBoundingClientRect().top < innerHeight).forEach(voir), 1200);
+})();
+</script>
+</body>
+</html>
