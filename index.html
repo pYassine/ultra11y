@@ -104,6 +104,9 @@ section{padding-block:5rem}
 .ex-corps{min-width:0;flex:1;display:flex;flex-direction:column}.ex-corps .etiquette{align-self:flex-start}
 .ex h3{font-size:1.4rem;margin-bottom:.5rem}.ex h3 a{text-decoration:none;color:var(--bleu)}.ex h3 a:hover{text-decoration:underline}
 .ex dl{margin:.3rem 0 1.2rem;display:grid;gap:.5rem}.ex dt{font-weight:700}.ex dd{margin:0;color:var(--doux);font-size:.98rem}.ex dd strong{color:var(--texte)}
+.ex-credit{font-size:.88rem;color:var(--gris);border-top:1px solid var(--trait);padding-top:.8rem;margin:0 0 1.1rem;display:grid;gap:.25rem}.ex-credit a{color:var(--bleu)}
+.credits{list-style:none;padding:0;margin:0;display:grid;gap:1.25rem}@media (min-width:52rem){.credits{grid-template-columns:1fr 1fr}}
+.credit{background:#fff;border:1px solid var(--trait);border-left:.3rem solid var(--bleu);padding:1.3rem 1.5rem}.credit h3{margin-bottom:.35rem}.credit p{margin:0 0 .4rem;color:var(--doux);font-size:1rem}.credit p:last-child{margin:0}.credit,.ex-credit{min-width:0;overflow-wrap:anywhere}.credit .depot{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
 .ex-liens{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}.ex-liens .btn{padding:.55rem 1.1rem}
 .note{background:#fff;border-left:.3rem solid var(--bleu);padding:1rem 1.25rem;margin:2rem 0 0;font-size:1rem;color:var(--doux)}.note strong{color:var(--texte)}
 
@@ -127,7 +130,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
   <div class="cadre barre">
     <a class="marque" href="#contenu">ultra<b>11y</b> <span>· suivi</span></a>
     <nav aria-label="Sommaire"><ul>
-      <li><a href="#pourquoi">Pourquoi</a></li><li><a href="#comment">Comment</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#exemples">Exemples</a></li><li><a href="#demarrer">Démarrer</a></li>
+      <li><a href="#pourquoi">Pourquoi</a></li><li><a href="#comment">Comment</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#exemples">Exemples</a></li><li><a href="#demarrer">Démarrer</a></li><li><a href="#credits">Crédits</a></li>
     </ul></nav>
   </div>
   <div class="cadre accroche">
@@ -208,6 +211,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
         <h3><a href="valmont/">Commune de Valmont</a></h3>
         <p>Projet fictif et complet : tickets rédigés, recette en cours, un bug signalé.</p>
         <dl><div><dt>Démarches en ligne</dt><dd><strong>87 %</strong> à l'audit Ara · 10 critères à traiter</dd></div><div><dt>Agenda</dt><dd><strong>90 %</strong> à l'audit ultra11y · 6 critères à traiter</dd></div></dl>
+        <p class="ex-credit">Commune, sites et rapport inventés pour la démonstration.</p>
         <p class="ex-liens"><a class="btn" href="valmont/">Ouvrir le suivi<span class="sr"> de Valmont</span></a><a class="lien" href="valmont/rapports/suivi-agenda-2026-12-05.html">Rapport Agenda</a><a class="lien" href="valmont/rapports/suivi-demarches-2026-12-05.html">Rapport Démarches en ligne</a></p>
       </div>
     </li><li class="ex rev" style="--d:70ms">
@@ -217,6 +221,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
         <h3><a href="domifa/">DomiFa et Mon DomiFa</a></h3>
         <p>Deux applications d'un même produit, auditées séparément.</p>
         <dl><div><dt>DomiFa</dt><dd><strong>46 %</strong> à l'audit Ara · 38 critères à traiter</dd></div><div><dt>Mon DomiFa</dt><dd><strong>55 %</strong> à l'audit Ara · 23 critères à traiter</dd></div></dl>
+        <p class="ex-credit"><span>Service : Fabrique numérique des ministères sociaux, code <a href="https://github.com/SocialGouv/domifa">SocialGouv/domifa</a>.</span> <span>Audit de DomiFa, publié le 29 octobre 2026 : <a href="https://ara.numerique.gouv.fr/rapport/pB1YPgPNy5lyZEjhQUOHH">rapport Ara<span class="sr"> de DomiFa</span></a>. Audit de Mon DomiFa par Temesis, publié le 17 septembre 2026 : <a href="https://ara.numerique.gouv.fr/rapport/ZX0P55eVBZ2BJweJXBtGO">rapport Ara<span class="sr"> de Mon DomiFa</span></a>.</span></p>
         <p class="ex-liens"><a class="btn" href="domifa/">Ouvrir le suivi<span class="sr"> de DomiFa et Mon DomiFa</span></a><a class="lien" href="domifa/rapports/suivi-domifa-2026-12-05.html">Rapport DomiFa</a><a class="lien" href="domifa/rapports/suivi-mon-domifa-2026-12-05.html">Rapport Mon DomiFa</a></p>
       </div>
     </li><li class="ex rev" style="--d:140ms">
@@ -226,6 +231,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
         <h3><a href="docs/">Docs (La Suite numérique)</a></h3>
         <p>Un site, un audit récent, des captures jointes aux remarques.</p>
         <dl><div><dt>Docs</dt><dd><strong>63 %</strong> à l'audit Ara · 24 critères à traiter</dd></div></dl>
+        <p class="ex-credit"><span>Service : La Suite numérique (DINUM), code <a href="https://github.com/suitenumerique/docs">suitenumerique/docs</a>.</span> <span>Audit de Docs par DINUM - Pôle Accessibilité et Design, publié le 5 mai 2026 : <a href="https://ara.numerique.gouv.fr/rapport/NQm_a0q0oJUVhg9_jVjUE">rapport Ara<span class="sr"> de Docs</span></a>.</span></p>
         <p class="ex-liens"><a class="btn" href="docs/">Ouvrir le suivi<span class="sr"> de Docs</span></a><a class="lien" href="docs/rapports/suivi-docs-2026-12-05.html">Rapport Docs</a></p>
       </div>
     </li><li class="ex rev" style="--d:210ms">
@@ -235,6 +241,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
         <h3><a href="tacct/">TACCT (ADEME)</a></h3>
         <p>Un site proche de la conformité.</p>
         <dl><div><dt>TACCT</dt><dd><strong>91 %</strong> à l'audit Ara · 8 critères à traiter</dd></div></dl>
+        <p class="ex-credit"><span>Service : ADEME, code <a href="https://github.com/incubateur-ademe/tacct">incubateur-ademe/tacct</a>.</span> <span>Audit de TACCT, publié le 19 mai 2026 : <a href="https://ara.numerique.gouv.fr/rapport/6ZZBkg91BcH9nw0tj8Sgw">rapport Ara<span class="sr"> de TACCT</span></a>.</span></p>
         <p class="ex-liens"><a class="btn" href="tacct/">Ouvrir le suivi<span class="sr"> de TACCT</span></a><a class="lien" href="tacct/rapports/suivi-tacct-2026-12-05.html">Rapport TACCT</a></p>
       </div>
     </li><li class="ex rev" style="--d:280ms">
@@ -244,6 +251,7 @@ footer{background:var(--alt);color:var(--doux);padding-block:2.5rem;font-size:.9
         <h3><a href="basegun/">BaseGun (ministère de l'Intérieur)</a></h3>
         <p>Un site avec une vingtaine de critères à traiter.</p>
         <dl><div><dt>BaseGun</dt><dd><strong>63 %</strong> à l'audit Ara · 21 critères à traiter</dd></div></dl>
+        <p class="ex-credit"><span>Service : ministère de l'Intérieur, code <a href="https://github.com/dnum-mi/basegun">dnum-mi/basegun</a>.</span> <span>Audit de BaseGun, publié le 25 juillet 2024 : <a href="https://ara.numerique.gouv.fr/rapport/e-uhDrQCFchYzD0bU3EQx">rapport Ara<span class="sr"> de BaseGun</span></a>.</span></p>
         <p class="ex-liens"><a class="btn" href="basegun/">Ouvrir le suivi<span class="sr"> de BaseGun</span></a><a class="lien" href="basegun/rapports/suivi-basegun-2026-12-05.html">Rapport BaseGun</a></p>
       </div>
     </li></ul>
@@ -266,6 +274,19 @@ node suivi.mjs serve      <span class="c"># le suivi, en local</span>
 node suivi.mjs rapport    <span class="c"># un rapport par site</span></code></pre>
       <p>Pour essayer sans rien configurer : <code>node suivi.mjs init --exemple</code>.</p></div>
   </div>
+</div></section>
+
+<section id="credits" class="pale"><div class="cadre">
+  <div class="intro rev"><p class="surtitre">Crédits</p><h2>Qui a fait quoi</h2>
+  <p>Cette démonstration s'appuie sur le travail d'autres équipes. Rien ici n'existerait sans elles.</p></div>
+  <ul class="credits">
+    <li class="credit rev"><h3>ultra11y</h3><p>L'audit RGAA 4.1.2 mené par un agent de code. Conçu et maintenu par <a class="lien" href="https://github.com/maxgfr">maxgfr</a>, avec les contributions de <a class="lien" href="https://github.com/devthejo">devthejo</a>, <a class="lien" href="https://github.com/Viczei">Viczei</a> et <a class="lien" href="https://github.com/LucasCharrier">LucasCharrier</a>, dans l'organisation SocialGouv.</p><p class="depot"><a class="lien" href="https://github.com/SocialGouv/ultra11y">github.com/SocialGouv/ultra11y</a> · licence MIT</p></li>
+    <li class="credit rev" style="--d:110ms"><h3>suivi-a11y</h3><p>La skill de suivi présentée ici, proposée en contribution à ultra11y par <a class="lien" href="https://github.com/pYassine">pYassine</a>. Elle est née du suivi de DomiFa et de Mon DomiFa, recettés par une auditrice.</p><p class="depot"><a class="lien" href="https://github.com/pYassine/ultra11y/tree/feat/suivi-a11y">github.com/pYassine/ultra11y</a>, branche feat/suivi-a11y</p></li>
+    <li class="credit rev"><h3>Ara</h3><p>L'outil d'audit RGAA de l'État, d'où viennent les rapports des exemples réels. Conçu par la DINUM. Chaque rapport appartient à son auteur ou à son autrice, nommé sur le rapport lui-même.</p><p class="depot"><a class="lien" href="https://github.com/DISIC/Ara">github.com/DISIC/Ara</a> · <a class="lien" href="https://ara.numerique.gouv.fr">ara.numerique.gouv.fr</a></p></li>
+    <li class="credit rev" style="--d:110ms"><h3>RGAA 4.1.2</h3><p>Le référentiel général d'amélioration de l'accessibilité, publié par la DINUM sous Licence Ouverte / Etalab 2.0.</p><p class="depot"><a class="lien" href="https://github.com/DISIC/accessibilite.numerique.gouv.fr">github.com/DISIC/accessibilite.numerique.gouv.fr</a></p></li>
+    <li class="credit rev"><h3>Système de design de l'État</h3><p>Les pictogrammes de cette page et l'interface du suivi viennent du DSFR, conçu par le Service d'information du Gouvernement.</p><p class="depot"><a class="lien" href="https://github.com/GouvernementFR/dsfr">github.com/GouvernementFR/dsfr</a> · licence MIT</p></li>
+    <li class="credit rev" style="--d:110ms"><h3>Les services cités en exemple</h3><p>DomiFa et Mon DomiFa : Fabrique numérique des ministères sociaux, <a class="lien" href="https://github.com/SocialGouv/domifa">SocialGouv/domifa</a>. Docs : La Suite numérique (DINUM), <a class="lien" href="https://github.com/suitenumerique/docs">suitenumerique/docs</a>. TACCT : ADEME, <a class="lien" href="https://github.com/incubateur-ademe/tacct">incubateur-ademe/tacct</a>. BaseGun : ministère de l'Intérieur, <a class="lien" href="https://github.com/dnum-mi/basegun">dnum-mi/basegun</a>.</p><p>Leurs équipes ne sont pas associées à cette démonstration.</p></li>
+  </ul>
 </div></section>
 
 <section class="final"><div class="cadre rev">
