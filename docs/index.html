@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="fr" data-fr-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi RGAA</title>
+<!-- Gabarit de la page de suivi : recopié tel quel à côté de data.json et suivi.json, ou servi par le serveur local. Tout ce qui dépend du projet vient de data.json. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/utility/utility.min.css">
+<style>
+  /* Échelle typographique unique (alignée DSFR : 12 / 14 / 16 / 20 / 24 px, chiffres clés 32 / 40 px) */
+  :root { --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-num:2rem; --fs-hero:2.5rem; }
+  :root { --c-ok:#18753c; --c-ok-bg:#b8fec9; --c-nc:#ce0500; --c-nc-bg:#ffe9e9; --c-na:#e5e5e5; --c-q:#b34000; --c-q-bg:#ffe9e6; }
+  body { background: var(--background-default-grey); }
+  main { padding-bottom: 4rem; }
+  .view { display: none; } .view.on { display: block; }
+  .imp-B { color: var(--c-nc); font-weight: 700; } .imp-M { color: var(--c-q); font-weight: 700; } .imp-m { color: #666; }
+  /* remarques */
+  .tbl-wrap { overflow-x: auto; background:#fff; }
+  table.it { width: 100%; border-collapse: collapse; font-size:var(--fs-sm); }
+  table.it th, table.it td { border-bottom: 1px solid var(--border-default-grey); padding: .35rem .5rem; vertical-align: top; text-align: left; }
+  table.it thead th { background: var(--background-contrast-grey); position: sticky; top: 0; }
+  table.it select { font-size:var(--fs-xs); padding: .1rem; max-width: 11rem; }
+  table.it tr.done td { opacity: .55; }
+  .linkish { background: none; border: 0; padding: 0; color: var(--text-action-high-blue-france); text-decoration: underline; cursor: pointer; text-align: left; font: inherit; }
+  dialog { max-width: 56rem; width: 94vw; border: 0; padding: 0; box-shadow: 0 6px 18px rgba(0,0,18,.3); }
+  dialog::backdrop { background: rgba(22,22,22,.6); }
+  dialog .dlg { padding: 1.5rem 2rem; max-height: 85vh; overflow: auto; }
+  dialog pre { white-space: pre-wrap; background: #f6f6f6; padding: .5rem; font-size:var(--fs-xs); }
+  .chcard { background:#fff; border:1px solid var(--border-default-grey); padding:1rem 1.25rem; height:100%; }
+  .chcard h3 { font-size:var(--fs-lg); margin-bottom:.5rem; }
+  .muted { color: var(--text-mention-grey); }
+  .sticky-filters { position: sticky; top: 0; z-index: 5; background: var(--background-default-grey); padding-top:.5rem; border-bottom:1px solid var(--border-default-grey); }
+  .fr-select, .fr-input { font-size:var(--fs-sm); }
+  .small { font-size:var(--fs-sm); }
+  /* ---- fenêtres d'un critère et d'une cellule (page × critère) ---- */
+  .delta { font-size:var(--fs-sm); font-weight:800; padding:0 .4rem; border-radius:.2rem; background:#e3e3fd; color:#000091; }
+  .delta.zero { background:#eee; color:#666; }
+  .e-badge { display:inline-flex; align-items:center; gap:.25rem; font-size:var(--fs-xs); font-weight:700; padding:.05rem .45rem; border-radius:.2rem; border:1px solid; white-space:nowrap; }
+  .e-traite, .e-corrige { background:#e3e3fd; color:#000091; border-color:#000091; }
+  .e-partiel { background:#fff0e6; color:#b34000; border-color:#b34000; }
+  .e-present { background:#ffe9e9; color:#ce0500; border-color:#ce0500; }
+  .e-a-verifier { background:#fef9e0; color:#716043; border-color:#b59200; }
+  .e-inconnu { background:#f6f6f6; color:#666; border-color:#ccc; }
+  .e-a-livrer { background:#e8edff; color:#3a3a3a; border-color:#6a6af4; border-style:dashed; }
+  .ccloud { display:flex; flex-wrap:wrap; gap:.2rem; }
+  .cc { font:inherit; font-size:var(--fs-xs); font-weight:700; min-width:2.5rem; padding:.1rem .25rem; border-radius:.2rem; border:1px solid transparent; text-align:center; line-height:1.2rem; }
+  button.cc { cursor:pointer; } button.cc:focus-visible { outline:2px solid #0a76f6; outline-offset:1px; }
+  .cc.C { background:#dffee6; color:#18753c; } .cc.NC { background:#ffe9e9; color:#ce0500; border-color:#ce0500; }
+  .cc.FIX { background:#e3e3fd; color:#000091; border-color:#000091; } .cc.PART { background:#fff0e6; color:#b34000; border-color:#b34000; }
+  .cc.NA { background:#f6f6f6; color:#999; } .cc.Q { background:#ffe9e6; color:#b34000; }
+  .pc { font:inherit; font-size:var(--fs-xs); font-weight:700; padding:.1rem .35rem; border-radius:.2rem; border:1px solid transparent; max-width:9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  button.pc { cursor:pointer; }
+  .pc.C { background:#dffee6; color:#18753c; } .pc.NC { background:#ffe9e9; color:#ce0500; border-color:#ce0500; } .pc.FIX { background:#e3e3fd; color:#000091; border-color:#000091; } .pc.PART { background:#fff0e6; color:#b34000; border-color:#b34000; } .pc.Q { background:#ffe9e6; color:#b34000; }
+  .ev { font-size:var(--fs-xs); color:#3a3a3a; background:#f6f6f6; padding:.35rem .5rem; border-left:3px solid #ccc; margin:.25rem 0 0; }
+  .lanes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
+  @media (max-width: 48em) { .lanes { grid-template-columns:1fr; } }
+  .lane { border-radius:.3rem; padding:.6rem .7rem; border-top:4px solid; background:#fafafa; min-width:0; }
+  .lane h4 { font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:.03em; margin:0 0 .35rem; display:flex; gap:.3rem; align-items:center; }
+  .lane .big { font-size:var(--fs-xl); font-weight:800; line-height:1.1; }
+  .lane .big small { font-size:var(--fs-xs); font-weight:600; color:#666; }
+  .lane.l-audit { border-color:#3a3a3a; } .lane.l-audit h4 { color:#3a3a3a; }
+  .lane.l-fix { border-color:#000091; background:#f5f5fe; } .lane.l-fix h4, .lane.l-fix .big { color:#000091; }
+  .lane.l-rest { border-color:#ce0500; background:#fff7f7; } .lane.l-rest h4, .lane.l-rest .big { color:#ce0500; }
+  .lane .ccloud { margin-top:.4rem; }
+  .lane .none { font-size:var(--fs-xs); color:#666; font-style:italic; }
+  .um { position:relative; display:flex; justify-content:flex-end; } .um-chevron { margin-left:.35rem; } #um-btn[aria-expanded="true"] .um-chevron { transform:rotate(180deg); }
+  .um-panel { position:absolute; right:0; top:calc(100% + .25rem); z-index:2000; width:19rem; max-width:calc(100vw - 2rem); background:#fff; padding:1rem 1.25rem 1.25rem; box-shadow:0 6px 18px rgba(0,0,18,.16); border:1px solid #ddd; text-align:left; }
+  .um-etq { display:block; color:#666; margin-bottom:.15rem; } .um-nom strong { display:block; }
+  .sync-bar { background:var(--background-alt-grey); border-bottom:1px solid var(--border-default-grey); }
+  .sync-msg { margin:0; padding:.4rem 0; font-size:var(--fs-xs); color:var(--text-mention-grey); }
+  .sync-msg.sync-warning { color:var(--text-default-warning); }
+  .kpi-card { height:100%; display:flex; flex-direction:column; gap:.4rem; padding:1.25rem 1.5rem; background:var(--background-default-grey); border:1px solid var(--border-default-grey); border-radius:.25rem; }
+  .kpi-card.kpi-main { box-shadow:inset 0 4px 0 var(--border-action-high-blue-france); }
+  .kpi-lbl { margin:0; font-size:var(--fs-sm); font-weight:700; color:var(--text-mention-grey); }
+  .kpi-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem .75rem; margin:0; }
+  .kpi-val { font-size:2.5rem; line-height:1.1; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text-title-grey); }
+  .kpi-delta { font-size:var(--fs-sm); font-weight:700; padding:.1rem .55rem; border-radius:1rem; white-space:nowrap; background:var(--background-contrast-grey); color:var(--text-mention-grey); }
+  .kpi-delta.up { background:var(--background-contrast-success); color:var(--text-default-success); }
+  .kpi-delta.down { background:var(--background-contrast-error); color:var(--text-default-error); }
+  .kpi-delta.info { background:var(--background-contrast-info); color:var(--text-default-info); }
+  .kpi-desc { margin:0; font-size:var(--fs-sm); color:var(--text-mention-grey); }
+  .kpi-desc .fr-select-group { margin-top:.5rem; }
+  .sp-band { height:6px; background:var(--sp-c, #000091); } /* --sp-c : couleur de l'espace affiché, posée par setSpace() */
+  /* ---- livraisons ---- */
+  .liv-sum { display:grid; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); gap:1rem; }
+  .liv-kpi { background:#fff; border:1px solid var(--border-default-grey); padding:1rem 1.25rem; }
+  .liv-rates { display:flex; align-items:flex-end; gap:.9rem; flex-wrap:wrap; }
+  .liv-rates span { display:flex; flex-direction:column; } .liv-rates small { font-size:var(--fs-xs); color:#666; text-transform:uppercase; letter-spacing:.03em; }
+  .liv-rates b { font-size:var(--fs-num); line-height:1.1; font-weight:800; color:#3a3a3a; } .liv-rates .now b { color:#000091; }
+  .liv-arrow { font-size:var(--fs-xl); color:#929292; padding-bottom:.3rem; }
+  .liv-gain { align-self:center; font-weight:800; font-size:var(--fs-sm); color:#000091; background:#e3e3fd; border-radius:1rem; padding:.15rem .7rem; }
+  .liv-gain.zero { color:#666; background:#eee; }
+  .liv-track { position:relative; height:.6rem; background:#eee; border-radius:.3rem; margin-top:.8rem; overflow:hidden; }
+  .liv-track i { position:absolute; top:0; bottom:0; } .liv-track .b0 { left:0; background:#929292; } .liv-track .b1 { background:#000091; }
+  .liv-track .t50 { position:absolute; left:50%; top:-2px; bottom:-2px; width:2px; background:#3a3a3a; }
+  .liv-meta { grid-column:1/-1; margin:0; }
+  .liv-list .liv { grid-template-columns:8rem 1fr auto !important; align-items:start; }
+  .liv-list .liv.jalon { padding-top:.6rem; padding-bottom:.6rem; color:#666; } .liv-list .liv.jalon::before { background:#929292 !important; border-color:#929292 !important; width:.6rem; height:.6rem; left:-.45rem; top:.95rem; }
+  .liv-delta { display:flex; flex-direction:column; align-items:flex-end; gap:.25rem; }
+  .liv-pill { font-size:var(--fs-sm); font-weight:700; color:#000091; background:#e3e3fd; border-radius:1rem; padding:.15rem .7rem; white-space:nowrap; } .liv-pill b { font-weight:800; }
+  @media (max-width: 48em) { .liv-list .liv { grid-template-columns:1fr !important; } .liv-delta { align-items:flex-start; } }
+  .liv-list { list-style:none; padding:0; margin:0; border-left:3px solid var(--sp-c, #000091); }
+  .liv-list .liv { display:grid; grid-template-columns:8rem 1fr; gap:1rem; padding:.9rem 0 .9rem 1.25rem; position:relative; border-bottom:1px solid #eee; }
+  .liv-list .liv::before { content:""; position:absolute; left:-.55rem; top:1.15rem; width:.8rem; height:.8rem; border-radius:50%; background:#fff; border:3px solid var(--sp-c, #000091); }
+  .liv-when { display:flex; flex-direction:column; }
+  .liv-c { font-size:var(--fs-sm); padding:.2rem .5rem; } .liv-n { font-weight:400; font-size:var(--fs-xs); margin-left:.25rem; }
+  @media (max-width: 48em) { .liv-list .liv { grid-template-columns:1fr; } }
+  /* ---- tickets ---- */
+  .v-red { --v:#ce0500; --vb:#ffe9e9; } .v-orange { --v:#b34000; --vb:#fff0e6; } .v-blue { --v:#0063cb; --vb:#e8edff; } .v-green { --v:#18753c; --vb:#e6feec; }
+  .tk-top { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:1.25rem; }
+  #sync[hidden] { display:none !important; }
+  .tk-vbar { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:.5rem 1rem; padding:.75rem 1.5rem; border-bottom:1px solid #e5e5e5; background:#f6f6f6; }
+  .tk-more { position:relative; } .tk-more summary { font-size:var(--fs-sm); color:var(--text-action-high-blue-france); cursor:pointer; line-height:2rem; }
+  .tk-more-in { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; padding:.5rem 0 0; }
+  .scr-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:.5rem 2rem; font-size:var(--fs-sm); }
+  .scr-cols ul { margin:0; padding-left:1.1rem; } .scr-cols li { margin:0 0 .15rem; } .scr-cols code { font-size:var(--fs-sm); }
+  .scr-note { font-size:var(--fs-xs); color:#666; margin:.5rem 0 0; grid-column:1 / -1; }
+  .scr-cols a, .tk-route a, .rc-where a { font-family:monospace; font-size:var(--fs-sm); color:var(--text-action-high-blue-france); --underline-img: linear-gradient(0deg, currentColor, currentColor); }
+  .scr-h { font-weight:700; margin:0 0 .25rem; } .tk-scrwrap { padding:1rem 1.5rem 0; }
+  .tk-hd { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1rem; } .tk-hd h1 { margin-bottom:0; }
+  .tk-top { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end; justify-content:space-between; }
+  .tk-sels { display:flex; flex-wrap:wrap; gap:.75rem; } .tk-sel .fr-label { font-size:var(--fs-xs); margin-bottom:.15rem; } .tk-sel .fr-select { font-size:var(--fs-sm); padding-top:.25rem; padding-bottom:.25rem; min-height:2rem; width:auto; max-width:16rem; }
+  .et-afaire { --v:#666; --vb:#f6f6f6; } .et-dev { --v:#0063cb; --vb:#e8edff; } .et-preprod { --v:#3558a2; --vb:#eef3ff; } .et-livre { --v:#0078f3; --vb:#e8f1ff; } .et-pret { --v:#6e445a; --vb:#fee7fc; } .et-cours { --v:#b34000; --vb:#fff4ec; } .et-ok { --v:#18753c; --vb:#e3fdeb; } .et-ko { --v:#ce0500; --vb:#ffe9e9; }
+  .et-pill { display:inline-flex; align-items:center; gap:.25rem; font-size:var(--fs-xs); font-weight:700; color:var(--v); background:var(--vb); border:1px solid var(--v); border-radius:.25rem; padding:0 .4rem; line-height:1.5rem; white-space:nowrap; }
+  .et-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; padding:.75rem 1.5rem; background:var(--vb); border-bottom:1px solid #e5e5e5; } .et-bar p { flex:1 1 16rem; margin:0; font-size:var(--fs-sm); }
+  .rc-test--guide { grid-template-columns:auto 1fr auto; }
+  .sh-more summary { font-size:var(--fs-sm); color:var(--text-action-high-blue-france); cursor:pointer; margin-top:.5rem; }
+  .tk-top-etats { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1rem; margin-bottom:1rem; }
+  .tk-etats { display:flex; flex-wrap:wrap; gap:.5rem; }
+  
+  .or-audit { --v:#000091; --vb:#e3e3fd; } .or-ajout { --v:#6e445a; --vb:#fee7fc; }
+  .tk-tag { display:inline-block; width:max-content; font-size:var(--fs-xs); font-weight:700; line-height:1.5; letter-spacing:.01em; padding:0 .4rem; margin-bottom:.2rem; border-radius:.2rem; color:var(--v); background:var(--vb); border:1px solid var(--v); }
+  .tk-head .tk-tag { margin:0 0 .25rem; }
+  .tk-badge.aj { background:#fee7fc; color:#6e445a; }
+  .tk-layout { display:grid; grid-template-columns:minmax(17rem,22rem) 1fr; gap:1.5rem; align-items:start; }
+  @media (max-width: 62em) { .tk-layout { grid-template-columns:1fr; } }
+  .tk-list { position:sticky; top:.5rem; max-height:calc(100vh - 1rem); overflow:auto; }
+  .tk-detail { background:#fff; border:1px solid var(--border-default-grey); border-radius:.5rem; overflow:hidden; outline:none; }
+  .tk-head { display:flex; gap:.9rem; align-items:center; padding:.75rem 1.5rem; background:var(--vb); border-bottom:4px solid var(--v); }
+  .tk-pill { display:inline-block; background:var(--v); color:#fff; font-weight:700; font-size:var(--fs-sm); border-radius:1rem; padding:.15rem .75rem; margin-bottom:.4rem; }
+  .tk-head h3 { font-size:var(--fs-md); line-height:1.35; margin:0 0 .2rem; }
+  .tk-bref { font-size:var(--fs-md); line-height:1.55; padding:1.25rem 1.5rem 0; margin:0; }
+  .tk-sec { padding:1.25rem 1.5rem 0; }
+  .tk-sec > h4, .tk-off > summary { display:flex; align-items:center; gap:.5rem; font-size:var(--fs-md); margin:0 0 .75rem; padding-top:1rem; border-top:1px solid #eee; }
+  .tk-ref { margin-left:auto; font-size:var(--fs-xs); font-weight:400; color:#666; font-family:monospace; }
+  .tk-finds { display:grid; gap:.6rem; }
+  .tk-find { display:flex; gap:1rem; justify-content:space-between; border:1px solid #e5e5e5; border-left:4px solid #000091; border-radius:.25rem; padding:.6rem .85rem; font-size:var(--fs-sm); } .tk-find.na { border-left-color:#ce0500; }
+  .tk-route { font-weight:700; } .tk-badge { font-size:var(--fs-xs); font-weight:700; border-radius:.2rem; padding:0 .4rem; background:#e3e3fd; color:#000091; } .tk-badge.na { background:#ffe9e9; color:#ce0500; }
+  .tk-audits { display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.6rem; }
+  .tk-audits > div { background:#f6f6f6; border-radius:.35rem; padding:.5rem .75rem; } .tk-audits small { display:block; font-size:var(--fs-xs); color:#666; } .tk-audits b { font-size:var(--fs-sm); }
+  .tk-todo { list-style:none; padding:0; margin:0; display:grid; gap:.45rem; }
+  .tk-todo li { display:flex; gap:.6rem; align-items:flex-start; background:#f9f9f9; border-radius:.25rem; padding:.5rem .75rem; } .tk-todo label { flex:1; }
+  .tk-fref { flex:none; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; width:1.75rem; height:1.75rem; border:1px solid #ddd; border-radius:.25rem; background:#fff; color:#666; cursor:pointer; }
+  .tk-fref:hover { color:#000091; border-color:#000091; } .tk-fref.ok { color:#18753c; border-color:#18753c; }
+  .tk-h-act { margin-left:auto; display:inline-flex; align-items:center; gap:.5rem; font-weight:400; } .tk-sec h4 { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .5rem; }
+  .tk-todo input { width:1.1rem; height:1.1rem; margin-top:.2rem; accent-color:#000091; flex:none; } .tk-todo input:checked + label { text-decoration:line-through; color:#666; }
+  .tk-tests { display:grid; gap:.6rem; }
+  .tk-res { display:flex; border:1px solid #929292; border-radius:.35rem; overflow:hidden; }
+  .tk-res button { font:inherit; font-size:var(--fs-sm); font-weight:500; min-height:2rem; padding:0 .75rem; border:0; background:#fff; cursor:pointer; color:#3a3a3a; } .tk-res button + button { border-left:1px solid #929292; }
+  .tk-res .on.rk-todo { background:#3a3a3a; color:#fff; } .tk-res .on.rk-ok { background:#18753c; color:#fff; } .tk-res .on.rk-ko { background:#ce0500; color:#fff; }
+  .tk-off { padding-bottom:0; } .tk-off > summary { cursor:pointer; } .tk-ot { background:#f6f6f6; border-radius:.35rem; padding:.6rem .8rem; margin-bottom:.5rem; font-size:var(--fs-sm); }
+  .tk-links { padding:1rem 1.5rem 0; border-top:1px solid #eee; margin:1rem 0 0; }
+  .tk-detail > :last-child { margin-bottom:1.5rem; }
+  /* ---- recette ---- */
+  .rc-st-todo { --v:#3a3a3a; --vb:#f6f6f6; } .rc-st-cours { --v:#0063cb; --vb:#e8edff; } .rc-st-ok { --v:#18753c; --vb:#e6feec; } .rc-st-ko { --v:#ce0500; --vb:#ffe9e9; }
+  .rc-step { display:inline-grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%; background:#000091; color:#fff; font-weight:700; font-size:var(--fs-sm); flex:none; }
+  .rc-test { display:grid; grid-template-columns:auto 1fr auto; gap:.9rem; align-items:start; border:1px solid #e5e5e5; border-radius:.4rem; padding:.75rem .9rem; }
+  @media (max-width: 48em) { .rc-test { grid-template-columns:auto 1fr; } .rc-test .tk-res { grid-column:1 / -1; justify-self:start; } }
+  .rc-test.r-ok { border-color:#18753c; background:#f3fef6; } .rc-test.r-ko { border-color:#ce0500; background:#fff4f3; }
+  .rc-where { font-weight:700; color:#000091; font-size:var(--fs-sm); }
+  .rc-att { margin:.4rem 0 0; padding:.45rem .7rem; background:#e6feec; color:#18753c; border-radius:.3rem; font-size:var(--fs-sm); font-weight:700; }
+  .rc-dec { margin:1.25rem 1.5rem 1.5rem; padding-top:1rem; border-top:1px solid #eee; }
+  .rc-dec h4 { display:flex; align-items:center; gap:.5rem; font-size:var(--fs-md); margin:0 0 .75rem; }
+  .rc-notes { list-style:none; padding:0; margin:0 0 .75rem; display:grid; gap:.5rem; } .rc-notes li::marker, .rc-notes li::before { content:none; }
+  .rc-note { background:#fffbe6; border:1px solid #f0e2a0; border-left:4px solid var(--v); border-radius:.35rem; padding:.55rem .8rem; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .rc-nh { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; margin:0 0 .25rem; font-size:var(--fs-xs); } .rc-nd { color:#666; } .rc-nt { color:var(--v); font-weight:700; }
+  .rc-nb { margin:0; font-size:var(--fs-sm); }
+  .rc-new { display:flex; gap:.5rem; align-items:flex-end; } .rc-new textarea { flex:1; margin:0; } .rc-new .fr-btn { flex:none; }
+  @media (max-width: 48em) { .rc-new { flex-direction:column; align-items:stretch; } }
+  .rc-dec .tk-res { display:inline-flex; } 
+  .rc-dec .tk-res .on.rk-cours { background:#0063cb; color:#fff; }
+  .sig-form { max-width:44rem; } .sig-liste { max-width:56rem; } .exp-liste { display:grid; gap:1rem; max-width:48rem; } .exp-liste .fr-hint-text { margin-top:.25rem; }
+  .rc-outils { display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; margin-top:.35rem; }
+  .rc-meta { font-size:var(--fs-sm); color:#666; margin:.5rem 0 0; }
+  .sh-grid { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(9rem, 1fr)); gap:.75rem; }
+  .sh-grid li { padding:0; margin:0; }
+  .sh-a { display:block; width:100%; padding:0; border:1px solid #dddddd; border-radius:.4rem; overflow:hidden; background:#f6f6f6; cursor:zoom-in; transition:box-shadow .15s, transform .15s; }
+  .sh-a:hover { box-shadow:0 4px 14px rgba(0,0,145,.18); transform:translateY(-2px); } .sh-a:focus-visible { outline:3px solid #0a76f6; outline-offset:2px; }
+  .sh-a img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:center; }
+  #shdlg { border:0; padding:0; width:min(96vw,1400px); max-height:94vh; border-radius:.5rem; background:#161616; color:#fff; overflow:hidden; }
+  #shdlg::backdrop { background:rgba(0,0,0,.75); }
+  .shd-img { display:flex; align-items:center; justify-content:center; background:#000; max-height:calc(94vh - 3.5rem); overflow:auto; }
+  .shd-img img { max-width:100%; max-height:calc(94vh - 3.5rem); object-fit:contain; display:block; }
+  .shd-bar { display:flex; align-items:center; gap:.75rem; padding:.6rem .9rem; font-size:var(--fs-sm); }
+  .shd-cap { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .shd-cap .linkish, .shd-cap code { color:#cacafb; background:none; }
+  .shd-bar button.shd-b { background:#2a2a2a; color:#fff; border:0; border-radius:.25rem; min-height:2rem; padding:0 .75rem; cursor:pointer; font:inherit; font-size:var(--fs-sm); } .shd-bar button.shd-b:disabled { opacity:.35; cursor:default; }
+  @media print { .sh-a img { aspect-ratio:auto; max-height:12rem; object-fit:contain; } }
+  .nt-ok { font-size:var(--fs-sm); color:#18753c; font-weight:700; }
+  .tk-valid { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 1.5rem 0; padding:.7rem 1rem; border:1px dashed #929292; border-radius:.4rem; }
+  .tk-vstep { display:inline-flex; align-items:center; gap:.3rem; font-size:var(--fs-sm); border-radius:1rem; padding:.15rem .65rem; }
+  .tk-vstep.ok { background:#e6feec; color:#18753c; } .tk-vstep.warn { background:#fff0e6; color:#b34000; } .tk-vstep.ko { background:#ffe9e9; color:#ce0500; }
+  .tk-vnote { width:100%; color:#3a3a3a; }
+  .ara-shot { display:inline-block; margin:.5rem 0; border:1px solid var(--border-default-grey); border-radius:.3rem; overflow:hidden; max-width:100%; }
+  .ara-shot img { display:block; max-width:100%; max-height:22rem; object-fit:contain; background:#f6f6f6; }
+  .ara-note { background:#f6f6f6; border-left:3px solid #6a6af4; padding:.5rem .75rem; margin:.5rem 0; font-size:var(--fs-sm); }
+  @media print { .no-print, .sticky-filters { display: none !important; } .view { display: block !important; page-break-after: always; } }
+
+  /* ---- grille par critère (détail de l'audit) ---- */
+  .gr-layout { display:grid; grid-template-columns: 15rem 1fr; gap:2rem; align-items:start; }
+  @media (max-width: 62em) { .gr-layout { grid-template-columns: 1fr; } .gr-side { position:static !important; } }
+  .gr-side { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; }
+  .gr-th { list-style:none; padding:0; margin:0; } .gr-th li { padding:0; }
+  .gr-th button { background:none; border:0; text-align:left; width:100%; padding:.3rem .25rem; font-size:var(--fs-sm); cursor:pointer; color:#000091; }
+  .gr-th button:disabled { color:#929292; cursor:default; } .gr-th button:hover:not(:disabled) { background:#f6f6f6; }
+  .gr-crit { border:1px solid var(--border-default-grey); margin:.5rem 0; background:#fff; }
+  .gr-crit > summary { display:grid; grid-template-columns: 3.2rem 1fr auto; gap:.75rem; align-items:center; padding:.6rem .9rem; cursor:pointer; }
+  .gr-crit[open] > summary { border-bottom:1px solid var(--border-default-grey); background:#f6f6f6; }
+  .gr-num { font-weight:700; color:#000091; } .gr-t { font-size:var(--fs-sm); } .gr-tags { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; justify-content:flex-end; }
+  @media (max-width: 48em) { .gr-crit > summary { grid-template-columns: 3rem 1fr; } .gr-tags { grid-column: 1 / -1; justify-content:flex-start; } }
+  .gr-in { padding:0 .9rem .9rem; } .gr-rem { border-left:3px solid #ce0500; padding:.25rem 0 .25rem .75rem; margin:.5rem 0; }
+  .gr-est { margin:.25rem 0 0; } .gr-est.est-traite, .gr-est.est-corrige { color:#18753c; } .gr-est.est-partiel, .gr-est.est-a-verifier { color:#b34000; } .gr-est.est-present { color:#ce0500; }
+  .gr-test { border-top:1px solid #eee; padding-top:.4rem; }
+  @media print { .gr-side { display:none; } .gr-layout { display:block; } }
+  /* ---- suivi par critère : seul le cercle est custom (pas d'équivalent DSFR), couleurs = jetons DSFR ---- */
+  .cr-dots { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; margin:0; padding:0; } .cr-dots li { padding:0; }
+  .cr-dot { width:3rem; height:3rem; border-radius:50%; border:2px solid transparent; display:inline-flex; align-items:center; justify-content:center; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .cr-dot:focus-visible { outline:2px solid var(--border-active-blue-france); outline-offset:2px; }
+  .cr-dot.dim { opacity:.15; }
+  .fr-tag .cr-dot, .fr-modal .cr-dot { width:1rem; height:1rem; font-size:0; margin-right:.4rem; cursor:inherit; }
+  .st-c { background:var(--background-contrast-success); border-color:var(--border-plain-success); color:var(--text-default-success); }
+  .st-ok { background:var(--background-flat-success); color:var(--text-inverted-success); }
+  .st-rec { background:var(--background-flat-blue-france); color:var(--text-inverted-blue-france); }
+  .st-cours { background:var(--background-contrast-warning); border-color:var(--border-plain-warning); border-style:dashed; color:var(--text-default-warning); }
+  .st-nc { background:var(--background-flat-error); color:var(--text-inverted-error); }
+  .st-ko { background:var(--background-default-grey); border:3px solid var(--border-plain-error); color:var(--text-default-error); }
+  .st-na { background:var(--background-alt-grey); border:2px dashed var(--border-default-grey); color:var(--text-mention-grey); font-weight:400; }
+  dialog.fr-modal { max-width:none; max-height:none; width:100%; height:100%; margin:0; padding:0; border:0; inset:0; } /* reset du dialog natif (ouvert sans dsfr.js) */
+  .tk-card--sel { box-shadow:inset 0 0 0 2px var(--border-active-blue-france); background:var(--background-alt-blue-france); }
+  .tk-fcard:has([aria-pressed="true"]) { box-shadow:inset 0 0 0 2px var(--border-active-blue-france); background:var(--background-alt-blue-france); }
+  .tk-list .fr-card__title { font-size:.9rem; line-height:1.4; }
+  dialog.fr-modal::backdrop { background:transparent; }
+  @media print { .cr-dot { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+  /* Écran de chargement : affiché tant que data.json et le suivi ne sont pas lus */
+  .boot { max-width:36rem; margin:3rem auto 6rem; padding:2rem; background:var(--background-default-grey); border:1px solid var(--border-default-grey); border-top:4px solid var(--border-action-high-blue-france); }
+  .boot h1 { font-size:var(--fs-xl); line-height:1.3; margin-bottom:.5rem; }
+  .boot-lead { color:var(--text-mention-grey); font-size:var(--fs-sm); margin-bottom:1.5rem; }
+  .boot-steps { list-style:none; padding:0; margin:0 0 1.25rem; }
+  .boot-steps li { display:flex; gap:.75rem; align-items:flex-start; padding:.5rem 0; border-bottom:1px solid var(--border-default-grey); }
+  .boot-steps li:last-child { border-bottom:0; }
+  .boot-ic { flex:none; width:1.25rem; height:1.25rem; margin-top:.15rem; border-radius:50%; border:2px solid var(--border-default-grey); }
+  .boot-steps [data-etat="cours"] .boot-ic { border-color:var(--border-action-high-blue-france); border-right-color:transparent; animation:boot-spin .8s linear infinite; }
+  .boot-steps [data-etat="ok"] .boot-ic { border-color:var(--border-plain-success); background:var(--background-flat-success); }
+  .boot-steps [data-etat="ok"] .boot-ic::after { content:""; display:block; width:.35rem; height:.65rem; margin:.1rem 0 0 .38rem; border:solid var(--text-inverted-success); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .boot-steps [data-etat="ko"] .boot-ic { border-color:var(--border-plain-error); background:var(--background-flat-error); }
+  .boot-t { display:block; font-weight:700; font-size:var(--fs-sm); }
+  .boot-d { display:block; color:var(--text-mention-grey); font-size:var(--fs-xs); }
+  .boot progress { width:100%; height:.5rem; accent-color:var(--background-action-high-blue-france); }
+  .boot-err { margin-top:1rem; }
+  .boot--fin { opacity:0; transition:opacity .25s ease-out; }
+  @keyframes boot-spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .boot-steps [data-etat="cours"] .boot-ic { animation:none; border-style:dotted; } .boot--fin { transition:none; } }
+</style>
+</head>
+<body>
+<div class="sp-band no-print" aria-hidden="true"></div>
+<header role="banner" class="fr-header no-print">
+  <div class="fr-header__body"><div class="fr-container"><div class="fr-header__body-row">
+    <div class="fr-header__brand fr-enlarge-link"><div class="fr-header__brand-top"><div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div></div>
+      <div class="fr-header__service"><a href="#suivi" id="sp-accueil" title="Accueil — Suivi RGAA"><p class="fr-header__service-title" id="sp-title">Suivi RGAA</p></a>
+      <p class="fr-header__service-tagline" id="sp-tagline">Pilotage de la mise en conformité</p></div></div>
+    <div class="fr-header__tools"><div class="um">
+      <button type="button" class="fr-btn fr-btn--tertiary fr-icon-account-circle-line fr-btn--icon-left" id="um-btn" aria-expanded="false" aria-controls="um-panel"><span id="um-lib">Mon compte</span><span class="fr-icon-arrow-down-s-line fr-icon--sm um-chevron" aria-hidden="true"></span></button>
+      <div class="um-panel" id="um-panel" hidden>
+        <p class="um-nom fr-mb-1w"><span class="fr-text--xs um-etq">Votre nom</span><strong id="qui-nom-aff">Non renseigné</strong></p>
+        <button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-icon-edit-line fr-btn--icon-left" id="qui-btn" data-qui>Changer de nom</button>
+        <fieldset class="fr-fieldset fr-mt-3w fr-mb-0" id="sp-switch"><legend class="fr-fieldset__legend--regular fr-fieldset__legend fr-text--xs um-etq">Espace de suivi</legend>
+        </fieldset><!-- un bouton radio par espace de data.json, ajouté par l'application ; retiré s'il n'y a qu'un espace -->
+      </div>
+    </div></div>
+  </div></div></div>
+  <div class="fr-header__menu"><div class="fr-container">
+    <nav class="fr-nav" role="navigation" aria-label="Menu principal"><ul class="fr-nav__list" id="nav"></ul></nav>
+  </div></div>
+</header>
+<div class="sync-bar no-print" hidden><div class="fr-container"><p id="sync" class="sync-msg" aria-live="polite"></p></div></div>
+
+<main id="main" class="fr-container fr-pt-4w" aria-busy="true">
+
+<!-- ================= CHARGEMENT ================= -->
+<section class="boot" id="boot" aria-labelledby="boot-t">
+  <h1 id="boot-t">Chargement du suivi RGAA</h1>
+  <p class="boot-lead">Lecture des audits et du suivi de l'équipe synchronisé avec Grist. Cela prend quelques secondes.</p>
+  <div role="status" aria-live="polite">
+    <ul class="boot-steps">
+      <li data-step="data" data-etat="cours"><span class="boot-ic" aria-hidden="true"></span><span><span class="boot-t">Audits, critères et tickets</span><span class="boot-d">En cours…</span></span></li>
+      <li data-step="suivi" data-etat="cours"><span class="boot-ic" aria-hidden="true"></span><span><span class="boot-t">Suivi de l'équipe (Grist)</span><span class="boot-d">En cours…</span></span></li>
+      <li data-step="app" data-etat="attente"><span class="boot-ic" aria-hidden="true"></span><span><span class="boot-t">Préparation de l'affichage</span><span class="boot-d">En attente</span></span></li>
+    </ul>
+  </div>
+  <label class="fr-sr-only" for="boot-p">Progression du chargement</label>
+  <progress id="boot-p" max="100"></progress>
+  <div class="boot-err" id="boot-err" hidden></div>
+</section>
+
+<!-- ================= SUIVI PAR CRITÈRE (cercles, vue PO) ================= -->
+<section class="view" id="v-suivi">
+  <h1>Suivi par critère</h1>
+  <p class="fr-text--lead">Les <span id="cr-n"></span> critères RGAA de <span class="cr-sp"></span>, groupés par thématique comme dans l'audit. Un cercle = un critère : cliquez pour voir ce qui bloque et le ticket.</p>
+  <div class="fr-grid-row fr-grid-row--gutters" id="cr-kpis"></div>
+  <ul class="fr-tags-group fr-mt-3w no-print" id="cr-legend" aria-label="Filtrer les critères par état"></ul>
+  <div class="fr-grid-row fr-grid-row--gutters fr-mt-1w" id="cr-themes"></div>
+  <p class="fr-text--sm fr-mt-3w" id="cr-foot"></p>
+</section>
+<dialog id="crdlg" class="fr-modal"><div class="fr-container fr-container--fluid fr-container-md"><div class="fr-grid-row fr-grid-row--center"><div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+  <div class="fr-modal__body"><div class="fr-modal__header"><button class="fr-btn--close fr-btn" title="Fermer la fenêtre" aria-controls="crdlg" data-crclose>Fermer</button></div><div id="crd"></div></div>
+</div></div></div></dialog>
+
+<!-- ================= LIVRAISONS ================= -->
+<section class="view" id="v-signaler">
+  <h1>Signaler un bug</h1>
+  <p class="fr-text--lead">Un problème d'accessibilité vu pendant la recette, qui n'est dans aucun ticket. Il s'ajoute à la liste ci-dessous, sans modifier l'audit ni les taux.</p>
+  <div id="sig"></div>
+</section>
+<section class="view" id="v-exporter">
+  <h1>Exporter</h1>
+  <p class="fr-text--lead">Les fichiers à télécharger, pour l'espace affiché.</p>
+  <div id="exp"></div>
+</section>
+<section class="view" id="v-modifs">
+  <h1>Dernières modifications</h1>
+  <p class="fr-text--lead">Ce qui a changé dans le suivi : statuts des remarques, recette des tickets, notes et bugs signalés.</p>
+  <div id="modifs"></div>
+</section>
+<section class="view" id="v-livraisons">
+  <h1>Suivi des livraisons</h1>
+  <p class="fr-text--lead">Ce que chaque mise en production a corrigé, critère par critère, et l'effet sur le taux de conformité.</p>
+  <div id="liv-chart"></div>
+  <div id="liv-list" class="fr-mt-4w"></div>
+</section>
+
+<!-- ================= TICKETS ================= -->
+<section class="view" id="v-tickets">
+  <div class="tk-hd"><h1>Tickets</h1></div>
+  <p class="fr-text--lead" id="tk-lead"></p>
+  <div id="tk"></div>
+</section>
+
+<dialog id="shdlg" aria-label="Capture de l'audit"><div class="shd-img"><img src="" alt=""></div>
+  <div class="shd-bar"><button class="shd-b shd-prev" aria-label="Capture précédente">←</button><button class="shd-b shd-next" aria-label="Capture suivante">→</button><span class="shd-cap"></span><button class="shd-b shd-close">Fermer ✕</button></div></dialog>
+
+
+
+<!-- ================= REMARQUES ================= -->
+<section class="view" id="v-remarques">
+  <h1>Remarques (non-conformités)</h1>
+  <div class="sticky-filters no-print">
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-6 fr-col-md-2"><label class="fr-label" for="f-src">Audit</label><select class="fr-select" id="f-src"><option value="">Tous</option></select></div>
+      <div class="fr-col-6 fr-col-md-3"><label class="fr-label" for="f-page">Page</label><select class="fr-select" id="f-page"><option value="">Toutes</option></select></div>
+      <div class="fr-col-6 fr-col-md-2"><label class="fr-label" for="f-crit">Critère</label><input class="fr-input" id="f-crit" placeholder="ex. 11.10 ou 11."></div>
+      <div class="fr-col-6 fr-col-md-2"><label class="fr-label" for="f-imp">Impact</label><select class="fr-select" id="f-imp"><option value="">Tous</option><option value="B">Bloquant</option><option value="M">Majeur</option><option value="m">Mineur</option><option value="-">Non renseigné</option></select></div>
+      <div class="fr-col-6 fr-col-md-2"><label class="fr-label" for="f-st">Statut</label><select class="fr-select" id="f-st"><option value="">Tous</option></select></div>
+      <div class="fr-col-6 fr-col-md-3"><label class="fr-label" for="f-q">Recherche</label><input class="fr-input" id="f-q" placeholder="texte, id, fichier…"></div>
+      <div class="fr-col-12 fr-col-md-7 fr-pt-md-4w">
+        <div class="fr-checkbox-group fr-checkbox-group--sm" style="display:inline-block;margin-right:1rem"><input type="checkbox" id="f-qw"><label class="fr-label" for="f-qw">Quick wins seulement</label></div>
+        <div class="fr-checkbox-group fr-checkbox-group--sm" style="display:inline-block;margin-right:1rem"><input type="checkbox" id="f-renvoi" checked><label class="fr-label" for="f-renvoi">Masquer les renvois « voir éléments transverses » et les entrées vides</label></div>
+        <div class="fr-checkbox-group fr-checkbox-group--sm" style="display:inline-block"><input type="checkbox" id="f-adv"><label class="fr-label" for="f-adv">Masquer les recommandations ultra11y</label></div>
+      </div>
+    </div>
+    <div class="fr-grid-row fr-grid-row--middle fr-py-1w">
+      <p class="fr-mb-0 fr-mr-2w" id="f-count" aria-live="polite"></p>
+      <ul class="fr-btns-group fr-btns-group--inline-sm fr-btns-group--sm fr-mb-0" style="margin-left:auto">
+        <li><button class="fr-btn fr-btn--tertiary fr-btn--sm" id="b-reset">Réinitialiser les filtres</button></li>
+        <li><button class="fr-btn fr-btn--secondary fr-btn--sm" id="b-bulk">Modifier la sélection…</button></li>
+        <li><button class="fr-btn fr-btn--sm fr-icon-download-line fr-btn--icon-left" id="b-csv">CSV (filtre)</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table class="it" id="it-table"><caption class="fr-sr-only">Liste des remarques filtrées</caption><thead><tr>
+    <th scope="col">Id</th><th scope="col">Page</th><th scope="col">Critère</th><th scope="col">Impact</th><th scope="col">Remarque</th><th scope="col">Statut</th>
+  </tr></thead><tbody></tbody></table></div>
+  <nav class="fr-pagination fr-mt-2w" aria-label="Pagination des remarques"><ul class="fr-pagination__list" id="pager"></ul></nav>
+</section>
+
+<!-- ================= GRILLE PAR CRITÈRE (vue auditrice) ================= -->
+<section class="view" id="v-grille">
+  <h1>Grille par critère</h1>
+  <p class="fr-text--lead">La trame de l'audit (13 thématiques, 106 critères) : résultat de l'audit page par page, non-conformités relevées, et ce qui a été corrigé depuis, à contre-auditer.</p>
+  <div id="gr-head"></div>
+  <div class="gr-layout"><nav class="gr-side no-print" id="gr-side" aria-label="Thématiques RGAA"></nav><div id="gr-body"></div></div>
+</section>
+
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg">
+  <div class="fr-grid-row"><h2 id="dlg-t" class="fr-h5" style="flex:1"></h2><button class="fr-btn--close fr-btn" id="dlg-x" title="Fermer la fenêtre">Fermer</button></div>
+  <div id="dlg-b"></div>
+</div></dialog>
+
+<script>
+/* ---------- amorçage : lit data.json et le suivi (serveur local ou suivi.json publié), puis lance l'application ---------- */
+(() => {
+  const box = document.getElementById("boot"), bar = document.getElementById("boot-p"), t0 = Date.now();
+  const recu = { data: [0, 0], suivi: [0, 0] };
+  const mo = n => (n / 1048576).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo";
+  const etape = (k, etat, detail) => { const li = box.querySelector(`[data-step="${k}"]`); li.dataset.etat = etat; li.querySelector(".boot-d").textContent = detail; };
+  const avance = () => {
+    const [n, tot] = [recu.data[0] + recu.suivi[0], recu.data[1] && recu.suivi[1] ? recu.data[1] + recu.suivi[1] : 0];
+    if (tot) bar.value = Math.min(99, Math.round(n / tot * 100)); // sinon : barre indéterminée
+  };
+  async function lire(url, k) {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(`${url} : erreur ${r.status}`);
+    // taille connue seulement sans compression (sinon la barre reste indéterminée)
+    recu[k][1] = r.headers.get("content-encoding") ? 0 : +r.headers.get("content-length") || 0;
+    if (!r.body?.getReader) return r.json();
+    const rd = r.body.getReader(), parts = [];
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      parts.push(value); recu[k][0] += value.length; avance();
+      if (k === "data") etape("data", "cours", `${mo(recu.data[0])} reçus`);
+    }
+    const buf = new Uint8Array(recu[k][0]); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  // serveur local : /api/suivi ; page publiée : suivi.json à côté de la page. Dans les deux cas, le suivi passe par assainir().
+  async function suivi() {
+    if (location.protocol.startsWith("http")) {
+      try {
+        const r = await fetch("/api/suivi", { cache: "no-store" });
+        if (r.ok && (r.headers.get("content-type") || "").includes("json")) {
+          const brut = await r.json(), dates = {};
+          for (const k of ["publie", "grist"]) if (typeof brut?.[k] === "string") dates[k] = brut[k];
+          return { server: true, suivi: { ...dates, ...assainir(brut) } };
+        }
+      } catch (e) {}
+    }
+    const publie = await lire("suivi.json", "suivi");
+    Object.assign(publie, assainir(publie));
+    // document Grist partagé en lecture publique (suivi.gristPublic) : la page le lit en direct, sans clé
+    if (publie.gristPublic) {
+      try { Object.assign(publie, await lireGrist(publie.gristPublic), { grist: new Date().toISOString(), gristDirect: true, gristEcriture: await gristEcriture(publie.gristPublic) }); }
+      catch (e) { console.warn("Grist illisible, suivi publié utilisé :", e.message); }
+    }
+    return { server: false, suivi: publie };
+  }
+  // Lecture du suivi dans Grist : une table par section du suivi, une colonne par champ.
+  const G_TABLES = { items: ["Remarques", [["s", "Statut"], ["c", "Chantier"]], true], tk: ["Tickets", [["todo", "A_faire", 1], ["tests", "Verifications", 1]], false],
+    rc: ["Recette", [["s", "Statut"], ["acc", "Acceptation", 1], ["draft", "Brouillon"], ["pret", "Pret"]], true], ch: ["Chantiers", [["s", "Etat"]], true] };
+  const G_JOURNAL = [["at", "Date"], ["id", "Ticket"], ["s", "Statut"], ["who", "Auteur"], ["note", "Note"], ["tests", "Verifications", 1], ["acc", "Acceptation", 1]];
+  const G_SIG = [["at", "Date"], ["sp", "Espace"], ["titre", "Titre"], ["page", "Page"], ["crit", "Critere"], ["desc", "Description"], ["who", "Auteur"]]; // table Signalements : on ajoute, on ne réécrit jamais
+  const G_PARAMS = ["obj", "p80pin", "notion"];
+  const txt = v => (v === null || v === undefined ? "" : String(v));
+  const G_LUES = {}; // dernières lignes connues de Grist, par table puis par clé : sert à n'envoyer que ce qui a changé
+  // Le document est-il ouvert en écriture au public ? Si oui, la page y enregistre le suivi, sans clé.
+  async function gristEcriture({ server, doc }) {
+    const r = await fetch(`${server}/api/docs/${encodeURIComponent(doc)}`, { cache: "no-store" });
+    return r.ok && ["editors", "owners"].includes((await r.json()).access);
+  }
+  /** Envoie à Grist les entrées du suivi qui diffèrent de ce qu'on y a lu. Rien n'est jamais supprimé. Renvoie le nombre de lignes envoyées. */
+  window.__RGAA_GRIST_ECRIRE = async function (S, journal) {
+    const { server, doc } = window.__RGAA.suivi.gristPublic, envoi = {}, maintenant = new Date().toISOString();
+    const meme = (x, y) => y && Object.keys(x).every(c => c === "Maj" || txt(x[c]) === txt(y[c]));
+    const prevoir = (t, f) => { if (!meme(f, G_LUES[t]?.[f.Cle])) (envoi[t] ??= []).push(f); };
+    for (const [sec, [t, cols, atPropre]] of Object.entries(G_TABLES)) for (const [k, v] of Object.entries(S[sec] || {})) {
+      const reste = { ...(v || {}) }, f = { Cle: k }; delete reste.at;
+      for (const [p, col, estJson] of cols) {
+        const x = reste[p];
+        if (x === undefined) f[col] = ""; else if (estJson) f[col] = JSON.stringify(x); else if (typeof x === "string") f[col] = x; else continue;
+        delete reste[p];
+      }
+      f.Autres = Object.keys(reste).length ? JSON.stringify(reste) : "";
+      f.Maj = (atPropre && v?.at) || maintenant;
+      prevoir(t, f);
+    }
+    for (const sec of G_PARAMS) for (const [k, v] of Object.entries(S[sec] || {})) prevoir("Parametres", { Cle: `${sec}:${k}`, Valeur: JSON.stringify(v), Maj: maintenant });
+    for (const e of journal || []) {
+      const f = { Cle: `${e.at}|${e.id}` };
+      for (const [p, col, estJson] of G_JOURNAL) f[col] = estJson ? JSON.stringify(e[p] || {}) : txt(e[p]);
+      if (!G_LUES.Journal_recette?.[f.Cle]) (envoi.Journal_recette ??= []).push(f);
+    }
+    for (const e of S.sigLog || []) {
+      const f = { Cle: `${e.at}|${e.sp}` };
+      for (const [p, col] of G_SIG) f[col] = txt(e[p]);
+      if (!G_LUES.Signalements?.[f.Cle]) (envoi.Signalements ??= []).push(f);
+    }
+    let n = 0;
+    for (const [t, lignes] of Object.entries(envoi)) for (let i = 0; i < lignes.length; i += 200) {
+      const lot = lignes.slice(i, i + 200);
+      const r = await fetch(`${server}/api/docs/${encodeURIComponent(doc)}/tables/${t}/records`, { method: "PUT", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ records: lot.map(f => ({ require: { Cle: f.Cle }, fields: f })) }) });
+      if (!r.ok) throw new Error(`Grist ${t} : HTTP ${r.status}`);
+      for (const f of lot) (G_LUES[t] ??= {})[f.Cle] = f;
+      n += lot.length;
+    }
+    return n;
+  };
+  async function lireGrist({ server, doc }) {
+    const TABLES = G_TABLES, JOURNAL = G_JOURNAL;
+    const json = (x, defaut) => { try { return JSON.parse(x); } catch (e) { return defaut; } };
+    const table = async t => {
+      const r = await fetch(`${server}/api/docs/${encodeURIComponent(doc)}/tables/${t}/records`, { cache: "no-store" });
+      if (!r.ok) throw new Error(`${t} : HTTP ${r.status}`);
+      return (await r.json()).records.map(x => x.fields).filter(f => f.Cle);
+    };
+    const noms = [...Object.values(TABLES).map(d => d[0]), "Parametres", "Journal_recette"];
+    const lues = Object.fromEntries(await Promise.all(noms.map(async t => [t, await table(t)])));
+    for (const t of noms) G_LUES[t] = Object.fromEntries(lues[t].map(f => [txt(f.Cle), f]));
+    const sig = await table("Signalements").catch(() => []); // table plus récente : absente d'un ancien document, la page marche sans
+    G_LUES.Signalements = Object.fromEntries(sig.map(f => [txt(f.Cle), f]));
+    const S = { items: {}, tk: {}, rc: {}, ch: {}, obj: {}, p80pin: {}, notion: {}, maj: {}, recette: [] };
+    for (const [sec, [t, cols, atPropre]] of Object.entries(TABLES)) for (const f of lues[t]) {
+      const v = f.Autres ? json(f.Autres, {}) : {};
+      for (const [p, col, estJson] of cols) { const x = txt(f[col]); if (x === "") continue; if (!estJson) v[p] = x; else { const o = json(x); if (o !== undefined) v[p] = o; } }
+      if (f.Maj) { if (atPropre) v.at = txt(f.Maj); else S.maj[`${sec}:${f.Cle}`] = txt(f.Maj); }
+      S[sec][txt(f.Cle)] = v;
+    }
+    for (const f of lues.Parametres) {
+      const cle = txt(f.Cle), i = cle.indexOf(":"), sec = cle.slice(0, i), val = json(txt(f.Valeur));
+      if (["obj", "p80pin", "notion"].includes(sec) && val !== undefined) { S[sec][cle.slice(i + 1)] = val; if (f.Maj) S.maj[cle] = txt(f.Maj); }
+    }
+    S.recette = lues.Journal_recette.map(f => Object.fromEntries(JOURNAL.map(([p, col, estJson]) => [p, estJson ? json(txt(f[col]) || "{}", {}) : txt(f[col])])))
+      .sort((x, y) => x.at.localeCompare(y.at));
+    S.signalements = sig.map(f => Object.fromEntries(G_SIG.map(([p, col]) => [p, txt(f[col])])));
+    return assainir(S);
+  }
+  // Le document Grist peut être modifiable par n'importe qui : on ne garde que des valeurs de la forme attendue
+  // (statuts connus, identifiants simples, dates ISO, booléens). Tout le reste est écarté avant d'atteindre la page.
+  // Recopie exacte de assainir() du serveur (lib/regles.mjs) : un test vérifie qu'elles donnent le même résultat.
+  function assainir(S) {
+    S = S && typeof S === "object" ? S : {};
+    const cle = k => typeof k === "string" && /^[\w.:-]{1,80}$/.test(k) && !["__proto__", "constructor", "prototype"].includes(k);
+    const iso = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T[\d:.]{5,15}Z$/.test(v);
+    const parmi = (v, liste) => liste.includes(v) ? v : undefined;
+    const ident = v => typeof v === "string" && /^[a-z0-9-]{1,40}$/.test(v) ? v : undefined;
+    const texte = (v, max) => typeof v === "string" ? v.slice(0, max) : undefined;
+    const cases = (o, valeur) => Object.fromEntries(Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {})
+      .filter(([k]) => /^\d{1,3}$/.test(k)).map(([k, v]) => [k, valeur(v)]).filter(([, v]) => v !== undefined));
+    const bool = v => typeof v === "boolean" ? v : undefined, essai = v => parmi(v, ["", "ok", "ko"]);
+    const garder = (o, f) => { const r = {}; for (const [k, v] of Object.entries(o && typeof o === "object" && !Array.isArray(o) ? o : {})) { if (!cle(k) || !v || typeof v !== "object") continue; const x = f(v); for (const p of Object.keys(x)) if (x[p] === undefined) delete x[p]; r[k] = x; } return r; };
+    const RC = ["", "cours", "ok", "ko"];
+    const out = {
+      items: garder(S.items, v => ({ s: parmi(v.s, ["a-faire", "a-qualifier", "en-cours", "a-verifier", "corrige", "ecarte"]), c: ident(v.c), at: iso(v.at) ? v.at : undefined, par: texte(v.par, 80) })),
+      tk: garder(S.tk, v => ({ todo: cases(v.todo, bool), tests: cases(v.tests, essai), par: texte(v.par, 80) })),
+      rc: garder(S.rc, v => ({ s: parmi(v.s, RC), acc: cases(v.acc, bool), draft: texte(v.draft, 5000), pret: iso(v.pret) ? v.pret : undefined, at: iso(v.at) ? v.at : undefined, par: texte(v.par, 80) })),
+      ch: garder(S.ch, v => ({ s: parmi(v.s, ["", "na", "obsolete"]), at: iso(v.at) ? v.at : undefined })),
+      obj: {}, p80pin: {}, notion: {}, maj: {}, recette: [], signalements: [],
+    };
+    for (const [k, v] of Object.entries(S.obj && typeof S.obj === "object" ? S.obj : {})) if (ident(k) && typeof v === "number" && v >= 0 && v <= 100) out.obj[k] = Math.round(v);
+    for (const [k, v] of Object.entries(S.maj && typeof S.maj === "object" ? S.maj : {})) if (cle(k) && iso(v)) out.maj[k] = v;
+    for (const e of Array.isArray(S.recette) ? S.recette : []) {
+      if (!e || !iso(e.at) || typeof e.id !== "string" || !/^[A-Z]{2,6}-[\d.]{1,8}$/.test(e.id)) continue;
+      out.recette.push({ at: e.at, id: e.id, s: parmi(e.s, RC) ?? "", who: texte(e.who, 80) ?? "", note: texte(e.note, 5000) ?? "", tests: cases(e.tests, essai), acc: cases(e.acc, bool) });
+    }
+    for (const e of Array.isArray(S.signalements) ? S.signalements : []) {
+      if (!e || !iso(e.at) || !ident(e.sp) || typeof e.titre !== "string" || !e.titre.trim()) continue;
+      out.signalements.push({ at: e.at, sp: e.sp, titre: e.titre.slice(0, 200), page: texte(e.page, 300) ?? "", crit: typeof e.crit === "string" && /^\d{1,2}\.\d{1,2}$/.test(e.crit) ? e.crit : "", desc: texte(e.desc, 5000) ?? "", who: texte(e.who, 80) ?? "" });
+    }
+    return out;
+  }
+  const date = iso => iso ? new Date(iso).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) : "";
+  function echec(e) {
+    bar.hidden = true;
+    const err = document.getElementById("boot-err"); err.hidden = false;
+    const fichier = location.protocol === "file:";
+    err.innerHTML = `<div class="fr-alert fr-alert--error fr-alert--sm"><p>${fichier ? "Ouverte comme simple fichier, la page ne peut pas lire ses données. Lancez le serveur local du suivi ou ouvrez la version publiée." : "Les données n'ont pas pu être chargées."}</p><p class="fr-text--xs fr-mb-0"></p></div><button class="fr-btn fr-btn--sm fr-mt-2w fr-icon-refresh-line fr-btn--icon-left" type="button">Réessayer</button>`;
+    err.querySelector(".fr-text--xs").textContent = "Détail : " + (e?.message || e);
+    err.querySelector("button").onclick = () => location.reload();
+    err.querySelector("button").focus();
+  }
+  window.__RGAA_ECHEC = e => { etape("app", "ko", "Échec"); echec(e); };
+  window.__RGAA_PRET = () => {
+    // un minimum d'affichage pour ne pas faire clignoter l'écran, puis on le retire
+    const fin = () => { box.classList.add("boot--fin"); setTimeout(() => { box.remove(); document.getElementById("main").removeAttribute("aria-busy"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250); };
+    etape("app", "ok", "Prêt"); bar.value = 100;
+    setTimeout(fin, Math.max(0, 600 - (Date.now() - t0)));
+  };
+  Promise.all([
+    lire("data.json", "data").then(d => { etape("data", "ok", `${(d.items || []).length} remarques, ${(d.tickets || []).length} tickets`); return d; }, e => { etape("data", "ko", "Échec"); throw e; }),
+    suivi().then(s => { const g = s.suivi.grist || s.suivi.publie; etape("suivi", "ok", g ? `Synchronisé le ${date(g)}` : "Suivi local"); return s; }, e => { etape("suivi", "ko", "Échec"); throw e; }),
+  ]).then(([data, s]) => {
+    window.__RGAA = { DATA: data, ...s };
+    etape("app", "cours", "En cours…");
+    // l'application s'exécute ici : une erreur de démarrage s'affiche dans l'écran de chargement
+    const onErr = ev => { etape("app", "ko", "Échec"); echec(ev.error || ev.message); };
+    addEventListener("error", onErr, { once: true });
+    const app = document.createElement("script");
+    app.textContent = document.getElementById("app-src").textContent;
+    document.body.appendChild(app);
+    removeEventListener("error", onErr);
+  }).catch(echec);
+})();
+</script>
+<script type="text/plain" id="app-src">
+const BOOT = window.__RGAA;
+const DATA = BOOT.DATA;
+/* ---------- utilitaires ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fr = n => n.toLocaleString("fr-FR");
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const cmpCrit = (a, b) => { const [a1,a2]=a.split(".").map(Number), [b1,b2]=b.split(".").map(Number); return a1-b1 || a2-b2; };
+// données attendues de data.json ; ce qui peut manquer est ramené à une valeur vide pour que la page ne plante jamais
+DATA.espaces ||= []; DATA.audits ||= {}; DATA.pages ||= {}; DATA.items ||= []; DATA.tickets ||= []; DATA.themes ||= []; DATA.criteria ||= [];
+const SRC = Object.fromEntries(Object.entries(DATA.audits).map(([k, a]) => [k, a.label || a.name || k])); // nom court de chaque audit
+const srcNom = k => SRC[k] || k;
+const IMP = { B: "Bloquant", M: "Majeur", m: "Mineur" };
+const STATUTS = [
+  ["a-faire", "À faire"], ["a-qualifier", "À qualifier"], ["en-cours", "En cours"], ["a-verifier", "Corrigé, à vérifier"],
+  ["corrige", "Corrigé et vérifié"], ["ecarte", "Écarté (doublon, faux positif, dérogation)"]];
+const ST = Object.fromEntries(STATUTS);
+const RESOLVED = new Set(["corrige", "ecarte"]);
+const CRIT = Object.fromEntries(DATA.criteria.map(c => [c.id, c]));
+const pageLabel = k => DATA.pages[k]?.label || k;
+// route d'une page à partir de sa clé (« <espace>:<route> », « <audit>:transverse », « <audit>:source »)
+const routeDe = k => DATA.pages[k]?.route || (/:(transverse|source)$/.test(k) ? k.slice(k.lastIndexOf(":") + 1) : String(k).replace(/^[A-Za-z0-9-]+:(?=\/)/, ""));
+
+/* ---------- espaces : un par site décrit dans data.json (DATA.espaces), le premier est affiché par défaut ---------- */
+const SP = Object.assign(Object.create(null), Object.fromEntries(DATA.espaces.map(e => [e.id, e])));
+const SP_VIDE = { id: "", label: "", sub: "", prefixe: "", audits: [], ref: "", recette: "", prod: "" };
+const SP_COULEURS = ["#000091", "#a558a0", "#009081", "#b34000", "#465f9d", "#716043"]; // bandeau de l'espace affiché
+const TITRE = DATA.projet?.titre || "Suivi RGAA";
+let SPACE = DATA.espaces[0]?.id || "";
+const ESP = () => SP[SPACE] || SP_VIDE;
+const spLabel = id => SP[id]?.label || id;
+const AUD = () => (ESP().audits || []).filter(k => DATA.audits[k]);
+/** Audit de référence d'un espace : celui que désigne `ref`, sinon le premier audit connu de l'espace. */
+const REF = (sp = SPACE) => { const e = SP[sp] || SP_VIDE; return DATA.audits[e.ref] ? e.ref : (e.audits || []).find(k => DATA.audits[k]) || ""; };
+const ITEMS = () => DATA.items.filter(i => AUD().includes(i.src));
+// en-tête : titre du projet, et un bouton radio par espace dans le menu utilisateur (aucun choix s'il n'y a qu'un espace)
+document.title = TITRE; $("#sp-title").textContent = TITRE; $("#sp-accueil").title = "Accueil — " + TITRE;
+{ const noms = DATA.espaces.map(e => e.label).filter(Boolean);
+  $("#sp-tagline").textContent = "Pilotage de la mise en conformité" + (noms.length ? " — " + (noms.length > 1 ? noms.slice(0, -1).join(", ") + " et " + noms.at(-1) : noms[0]) : "");
+  const maj = s => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
+  if (DATA.espaces.length < 2) $("#sp-switch").remove();
+  else $("#sp-switch").insertAdjacentHTML("beforeend", DATA.espaces.map((e, i) => `<div class="fr-fieldset__element${i === DATA.espaces.length - 1 ? " fr-mb-0" : ""}"><div class="fr-radio-group fr-radio-group--sm"><input value="${esc(e.id)}" type="radio" id="sp-r${i}" name="space"${i ? "" : " checked"}><label class="fr-label" for="sp-r${i}">${esc(e.label)} <span class="fr-hint-text">${esc(maj(e.sub))}</span></label></div></div>`).join("")); }
+function setSpace(sp) {
+  if (!SP[sp] || sp === SPACE && document.documentElement.dataset.space) return;
+  SPACE = sp; document.documentElement.dataset.space = sp;
+  document.documentElement.style.setProperty("--sp-c", SP_COULEURS[Math.max(0, DATA.espaces.findIndex(e => e.id === sp)) % SP_COULEURS.length]);
+  document.querySelectorAll('input[name="space"]').forEach(r => { r.checked = r.value === sp; });
+  if (typeof F !== "undefined") F = blankF();
+  // changement d'espace : les filtres et le ticket ouvert de l'autre espace ne s'appliquent plus (sinon la liste peut rester vide)
+  try { RC_F = undefined; TK_SEL = null; TK_F = ""; TK_O = ""; } catch (e) {}
+}
+
+/* ---------- état de suivi (localStorage) ---------- */
+// une clé par dossier publié : deux suivis servis par le même hôte ne se mélangent pas dans ce navigateur
+const KEY = "suivi-a11y-suivi-v1:" + location.pathname.replace(/[^/]*$/, "");
+let S = { items: {} };
+try { S = JSON.parse(localStorage.getItem(KEY)) || S; } catch (e) {}
+let SERVER = false, GRIST_DIRECT = false, saveTimer = null;
+// Page publiée : toute entrée modifiée ici est notée dans S.attente tant qu'elle n'est pas enregistrée dans Grist.
+// Au chargement suivant, ces entrées l'emportent sur ce qu'on relit (Grist ou suivi publié) : rien n'est perdu
+// si Grist est injoignable, en lecture seule, ou si la page est fermée avant l'envoi.
+const SECTIONS_SUIVI = ["items", "tk", "rc", "ch", "obj", "p80pin", "notion"];
+let VU = null; // dernier état connu de chaque entrée, pour repérer ce qui vient de changer
+const empreinte = () => { const o = {}; for (const sec of SECTIONS_SUIVI) for (const [k, v] of Object.entries(S[sec] || {})) o[sec + "\n" + k] = JSON.stringify(v); return o; };
+// Avec le serveur local, rien n'attend : on signe seulement l'entrée modifiée (colonne « Qui » des dernières modifications).
+const noterAttente = () => { if (!VU) return; const e = empreinte(); if (!SERVER) S.attente ??= {}; let signe = false;
+  for (const k of Object.keys(e)) if (e[k] !== VU[k]) { if (!SERVER) S.attente[k] = 1; const i = k.indexOf("\n"), v = S[k.slice(0, i)]?.[k.slice(i + 1)];
+    if (NOM && v && typeof v === "object" && !Array.isArray(v) && ["items", "tk", "rc", "ch"].includes(k.slice(0, i)) && v.par !== NOM) { v.par = NOM; signe = true; } }
+  VU = signe ? empreinte() : e; };
+// tkS() et rcS() créent une entrée vide dès qu'un ticket est affiché : elle n'est enregistrée que si quelqu'un y a mis quelque chose
+// (sinon chaque ticket simplement consulté apparaîtrait dans les dernières modifications).
+const sansVides = () => {
+  for (const [k, v] of Object.entries(S.tk || {})) if (!Object.keys(v?.todo || {}).length && !Object.keys(v?.tests || {}).length && !v?.par) delete S.tk[k];
+  for (const [k, v] of Object.entries(S.rc || {})) if (!v?.s && !Object.keys(v?.acc || {}).length && !v?.draft && !v?.pret && !v?.at && !v?.par) delete S.rc[k];
+};
+const save = () => {
+  sansVides(); noterAttente();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (GRIST_DIRECT) { // page publiée, document Grist ouvert en écriture : on y envoie ce qui a changé
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      sansVides();
+      const envoyees = Object.keys(S.attente || {});
+      window.__RGAA_GRIST_ECRIRE(S, S.rcLog || [])
+        .then(n => {
+          for (const k of envoyees) delete S.attente[k]; // enregistrées : Grist fait foi désormais
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+          setSync("", true);
+        })
+        .catch(e => setSync("Enregistrement dans Grist impossible (" + e.message + ") : la modification est gardée dans ce navigateur et sera renvoyée au prochain chargement.", false));
+    }, 800);
+    return;
+  }
+  if (!SERVER) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => fetch("/api/suivi", { method: "PUT", headers: { "content-type": "application/json" }, body: (sansVides(), JSON.stringify(S)) })
+    .then(r => setSync(r.ok ? "Suivi enregistré dans data/suivi.json" : "Erreur d'enregistrement", r.ok))
+    .catch(() => setSync("Serveur injoignable : suivi gardé dans le navigateur", false)), 400);
+};
+// on n'affiche plus l'état quand tout va bien : seulement une erreur d'enregistrement ou le mode « navigateur seul »
+const setSync = (msg, ok, type = "warning") => { const e = document.getElementById("sync"); if (!e) return; e.textContent = ok ? "" : msg; e.className = "sync-msg sync-" + type; e.closest(".sync-bar").hidden = ok; };
+async function init() {
+  // suivi chargé par l'amorçage : serveur local (data/suivi.json) ou suivi.json publié, tous deux synchronisés avec Grist
+  const { recette = [], signalements = [], gristEtat, publie, grist, gristDirect, gristEcriture, gristPublic, maj, ...srv } = BOOT.suivi;
+  srv.items ??= {}; MAJ = maj || {};
+  const loc = S, quand = iso => new Date(iso).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+  // l'entrée la plus récente gagne (rattrape un suivi fait dans ce navigateur)
+  Object.entries(loc.items || {}).forEach(([k, v]) => { if (!srv.items[k] || (v.at || "") > (srv.items[k].at || "")) srv.items[k] = v; });
+  if (BOOT.server) {
+    SERVER = true;
+    srv.ch = { ...(loc.ch || {}), ...(srv.ch || {}) }; S = srv; VU = empreinte(); save();
+    RC_LOG = recette; SIG = [...signalements]; delete S.sigLog;
+    setSync("Suivi partagé : data/suivi.json", true);
+  } else {
+    // notes de recette de ce navigateur pas encore dans le journal lu (Grist ou suivi publié)
+    const dejaNotees = new Set(recette.map(e => `${e.at}|${e.id}`));
+    // entrées modifiées dans ce navigateur et pas encore enregistrées dans Grist : elles l'emportent sur ce qu'on vient de lire
+    const attente = {};
+    for (const k of Object.keys(loc.attente || {})) {
+      const i = k.indexOf("\n"), sec = k.slice(0, i), cle = k.slice(i + 1);
+      if (!SECTIONS_SUIVI.includes(sec) || loc[sec]?.[cle] === undefined) continue;
+      (srv[sec] ??= {})[cle] = loc[sec][cle]; attente[k] = 1;
+    }
+    S = { ...loc, ...srv, items: srv.items, attente, rcLog: (loc.rcLog || []).filter(e => !dejaNotees.has(`${e.at}|${e.id}`)),
+      sigLog: (loc.sigLog || []).filter(e => !signalements.some(x => x.at === e.at && x.sp === e.sp)) };
+    GRIST_DIRECT = !!(gristDirect && gristEcriture); VU = empreinte(); save();
+    RC_LOG = [...recette, ...(S.rcLog || [])]; SIG = [...signalements, ...S.sigLog];
+    const d = grist || publie;
+    const nAtt = Object.keys(attente).length, gardees = nAtt ? ` ${nAtt} modification(s) faite(s) ici attendent d'être enregistrées dans Grist : elles sont gardées dans ce navigateur.` : "";
+    if (GRIST_DIRECT) setSync("", true); else
+    setSync(gardees.trimStart() + (gardees ? " " : "") + `${gristDirect ? "Suivi lu en direct dans Grist" : grist ? "Suivi synchronisé avec Grist" : "Version publiée"}${d ? " le " + quand(d) : ""}. Les modifications que vous faites ici sont gardées dans ce navigateur, pas partagées${gristDirect || grist ? " : faites-les dans Grist pour les partager" : ""}.`, false, "info");
+  }
+  route();
+  window.__RGAA_PRET?.();
+  quiMaj(); let vu = false; try { vu = !!sessionStorage.getItem("suivi-a11y-qui-vu"); } catch (e) {}
+  if (!NOM && !vu) setTimeout(quiOuvrir, 700);
+}
+const st = it => (S.items[it.id] || {});
+const status = it => st(it).s || (DATA.audits[it.src]?.type === "ultra11y" && it.advisory ? "a-qualifier" : "a-faire");
+const setIt = (id, patch) => { S.items[id] = { ...(S.items[id] || {}), ...patch, at: new Date().toISOString() }; save(); };
+const resolved = it => RESOLVED.has(status(it));
+
+
+/* ---------- navigation ---------- */
+const ROLES = {
+  po: { label: "Suivi", home: "suivi", nav: [["suivi", "Critères"], ["recette", "Tickets"], ["livraisons", "Suivi des livraisons"], ["modifs", "Dernières modifications"], ["signaler", "Signaler un bug"], ["exporter", "Exporter"]] },
+};
+const ROLE = "po";
+// pages affichables : celles du menu, plus deux pages ouvertes par un lien (détail de l'audit d'un critère, liste des remarques)
+const VUES = { suivi: () => rSuivi(), tickets: () => rTickets(), livraisons: () => rLiv(), modifs: () => rModifs(), signaler: () => rSignaler(), exporter: () => rExporter(), grille: () => rGrille(), remarques: () => rIt() };
+/** Lit l'adresse : « #espace/page/ticket », ou « #page » pour l'espace affiché. */
+function lireHash() {
+  const p = (location.hash || "").slice(1).split("?")[0].split("/");
+  if (p.length > 1 && SP[p[0]]) return { sp: p[0], v: p[1] || "", id: p[2] };
+  if (p[0] === "recette" || Object.hasOwn(VUES, p[0])) return { sp: "", v: p[0] };
+  return SP[p[0]] ? { sp: p[0], v: "" } : { sp: "", v: "" };
+}
+function setRole() {
+  $("#nav").innerHTML = ROLES[ROLE].nav.map(([k, l]) => `<li class="fr-nav__item"><a class="fr-nav__link" data-v="${k}" href="#${SPACE}/${k}">${l}</a></li>`).join("");
+}
+function route() {
+  const h0 = lireHash();
+  setSpace(h0.sp || SPACE);
+  if (!$("#nav a")) setRole();
+  // « recette » et « tickets » désignent la même page (la liste des tickets et la fiche de recette)
+  let v = h0.v === "recette" ? "tickets" : h0.v;
+  if (!Object.hasOwn(VUES, v)) v = ROLES[ROLE].home;
+  if (v === "tickets" && h0.id) { try { TK_SEL = decodeURIComponent(h0.id); } catch (e) {} }
+  const navKey = v === "tickets" ? "recette" : v;
+  $$("#nav a").forEach(a => { a.setAttribute("href", "#" + SPACE + "/" + a.dataset.v); a.dataset.v === navKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  VUES[v]();
+  const h = $("#v-" + v + " h1"); if (h && document.activeElement?.closest?.("#nav")) { h.setAttribute("tabindex", "-1"); h.focus(); }
+}
+window.addEventListener("hashchange", route);
+document.querySelectorAll('input[name="space"]').forEach(r => r.addEventListener("change", e => { location.hash = "#" + e.target.value + "/" + lireHash().v; }));
+
+/** Carte de chiffre : libellé, valeur et écart sur la même ligne, puis description. */
+const kpiCard = ({ label, value, delta = "", tone = "", desc = "", main = false }) => `<div class="fr-col-12 fr-col-sm-6 fr-col-lg-3"><div class="kpi-card${main ? " kpi-main" : ""}">
+  <p class="kpi-lbl">${label}</p><p class="kpi-row"><span class="kpi-val">${value}</span>${delta ? `<span class="kpi-delta ${tone}">${delta}</span>` : ""}</p><div class="kpi-desc">${desc}</div></div></div>`;
+const ptsTxt = g => `${g > 0 ? "+" : ""}${g} pt${Math.abs(g) > 1 ? "s" : ""}`;
+
+/* ---------- MISES EN PROD ET HISTORIQUE ---------- */
+const frDate = d => d ? d.slice(0, 10).split("-").reverse().join("/") : "";
+function rLiv() {
+  const E = DATA.estimations;
+  if (!E?.deploys?.length || !AUD().length) { $("#liv-chart").innerHTML = "<p>Aucune livraison enregistrée pour l'instant.</p>"; $("#liv-list").innerHTML = ""; return; }
+  const deps = E.deploys, idx = t => deps.findIndex(d => d.tag === t);
+  const isFix = x => x && (x.est === "corrige" || x.est === "partiel") && x.fixedIn;
+  const snapAt = k => ({ items: Object.fromEntries(Object.entries(EST_LIVE).map(([id, x]) => [id, isFix(x) && idx(x.fixedIn) <= k ? x.est : "present"])) });
+  const state = k => withSnap(snapAt(k), () => AUD().map(sr => { const r = auditEst(sr); return { s: sr, rate: r.rEst, flipped: r.flipped.slice() }; }));
+  const ids = new Set(ITEMS().filter(i => !i.renvoi).map(i => i.id));
+  const first = state(-1);
+  let prev = first;
+  const events = [];
+  deps.forEach((d, k) => {
+    const fixed = [...ids].filter(id => isFix(EST_LIVE[id]) && EST_LIVE[id].fixedIn === d.tag);
+    if (!fixed.length) return;
+    const after = state(k), byCrit = {};
+    fixed.forEach(id => { const it = ITEM[id]; const g = (byCrit[it.src + "|" + it.crit] ??= { src: it.src, crit: it.crit, pages: new Set() }); g.pages.add(it.page); });
+    events.push({ kind: "liv", auteurs: [...new Set(fixed.flatMap(id => EST_LIVE[id].auteurs || []))], date: d.date, tag: d.tag, before: prev, after, crits: Object.values(byCrit).sort((a, b) => cmpCrit(a.crit, b.crit)) });
+    prev = after;
+  });
+  AUD().forEach(sr => { const a = DATA.audits[sr];
+    if (a.created) events.push({ kind: "jalon", date: a.created, label: `Début de l'audit ${srcNom(sr)}` });
+    if (a.published && a.published !== a.created) events.push({ kind: "jalon", date: a.published, label: `Publication du rapport ${srcNom(sr)}` }); });
+  events.sort((a, b) => b.date.localeCompare(a.date) || (a.kind === "jalon") - (b.kind === "jalon"));
+  const last = prev, nLiv = events.filter(e => e.kind === "liv").length;
+  // corrections relues dans le code mais pas encore en production : à vérifier, gain attendu une fois livrées
+  const pend = [...ids].filter(id => EST_LIVE[id]?.horsProd);
+  if (pend.length) {
+    const proj = withSnap({ items: Object.fromEntries(Object.entries(EST_LIVE).map(([id, x]) => [id, (isFix(x) || x.horsProd) && ["corrige", "partiel"].includes(x.est) ? x.est : "present"])) },
+      () => AUD().map(sr => { const r = auditEst(sr); return { s: sr, rate: r.rEst, flipped: r.flipped.slice() }; }));
+    const byCrit = {};
+    pend.forEach(id => { const it = ITEM[id]; const g = (byCrit[it.src + "|" + it.crit] ??= { src: it.src, crit: it.crit, n: 0 }); g.n++; });
+    events.push({ kind: "verif", auteurs: [...new Set(pend.flatMap(id => EST_LIVE[id].auteurs || []))], date: (E.revue || E.generated || "").slice(0, 10), before: last, after: proj, n: pend.length, crits: Object.values(byCrit).sort((a, b) => cmpCrit(a.crit, b.crit)) });
+  }
+  const nVerif = pend.length;
+
+  $("#liv-chart").innerHTML = `<div class="liv-sum">${AUD().map((sr, a) => { const d0 = first[a].rate, d1 = last[a].rate, gain = d1 - d0;
+    return `<div class="liv-kpi"><p class="small fr-mb-1v"><strong>${esc(srcNom(sr))}</strong></p>
+      <div class="liv-rates"><span><small>à l'audit</small><b>${d0} %</b></span><span class="liv-arrow" aria-hidden="true">→</span><span class="now"><small>en production</small><b>${d1} %</b></span>
+      <span class="liv-gain ${gain ? "" : "zero"}">${gain ? `+${gain} pt${gain > 1 ? "s" : ""}` : "inchangé"}</span></div>
+      <div class="liv-track" aria-hidden="true"><i class="b0" style="width:${d0}%"></i><i class="b1" style="left:${d0}%;width:${Math.max(0, gain)}%"></i><span class="t50" title="50 % : partiellement conforme"></span></div></div>`; }).join("")}
+    <p class="small muted liv-meta">En production : ${esc(E.prod || "")} du ${frDate(E.prodDate)} · ${nLiv} livraison${nLiv > 1 ? "s" : ""} sur ${deps.length} ont corrigé des remarques de ${esc(ESP().label)}${nVerif ? ` · <span class="e-badge e-a-livrer">⧗ ${nVerif} remarque${nVerif > 1 ? "s" : ""} mise${nVerif > 1 ? "s" : ""} à jour, à vérifier</span>` : ""}</p></div>`;
+
+  $("#liv-list").innerHTML = `<ol class="liv-list">${events.map(e => e.kind === "jalon"
+    ? `<li class="liv jalon"><div class="liv-when"><strong>${frDate(e.date)}</strong></div><div class="liv-body"><p class="fr-mb-0"><span class="fr-icon-flag-line fr-icon--sm" aria-hidden="true"></span> ${esc(e.label)}</p></div></li>`
+    : e.kind === "verif"
+    ? `<li class="liv verif"><div class="liv-when"><strong>${frDate(e.date)}</strong><span class="fr-badge fr-badge--sm fr-badge--new fr-mt-1v">À vérifier</span></div>
+      <div class="liv-body"><p class="small fr-mb-1w"><strong>Mis à jour, pas encore en production :</strong> ${e.n} remarque${e.n > 1 ? "s" : ""} relue${e.n > 1 ? "s" : ""} dans le code et estimée${e.n > 1 ? "s" : ""} corrigée${e.n > 1 ? "s" : ""}. À vérifier en préproduction, puis en recette une fois livrées. Elles ne comptent pas encore dans le taux.${e.auteurs.length ? ` Corrigé par : <strong>${e.auteurs.map(esc).join(", ")}</strong>.` : ""}</p>
+        <div class="ccloud">${e.crits.map(c => `<button class="cc e-a-livrer liv-c" data-crit="${esc(c.src)}|${esc(c.crit)}" title="${esc(CRIT[c.crit]?.title || "")}">⧗ ${esc(c.crit)} <span class="liv-n">${AUD().length > 1 ? esc(srcNom(c.src)) + " · " : ""}${c.n} remarque${c.n > 1 ? "s" : ""}</span></button>`).join("")}</div></div>
+      <div class="liv-delta">${e.after.map((x, a) => { const g = x.rate - e.before[a].rate; return `<span class="liv-pill">${AUD().length > 1 ? esc(srcNom(x.s)) + " " : ""}${g ? `si livré : +${g} pt${g > 1 ? "s" : ""}` : "taux inchangé"} <b>→ ${x.rate} %</b></span>`; }).join("")}</div></li>`
+    : `<li class="liv"><div class="liv-when"><strong>${frDate(e.date)}</strong><span class="small muted">${esc(e.tag)}</span></div>
+      <div class="liv-body"><div class="ccloud">${e.crits.map(c => { const a = AUD().indexOf(c.src); const flip = e.after[a].flipped.includes(c.crit) && !e.before[a].flipped.includes(c.crit);
+          return `<button class="cc ${flip ? "FIX" : "PART"} liv-c" data-crit="${esc(c.src)}|${esc(c.crit)}" title="${esc(CRIT[c.crit]?.title || "")}">${flip ? "✓" : "◐"} ${esc(c.crit)} <span class="liv-n">${flip ? "conforme" : `${c.pages.size} écran${c.pages.size > 1 ? "s" : ""}`}</span></button>`; }).join("")}</div>${e.auteurs.length ? `<p class="small muted fr-mb-0 fr-mt-1v">Corrigé par : ${e.auteurs.map(esc).join(", ")}</p>` : ""}</div>
+      <div class="liv-delta">${e.after.map((x, a) => { const g = x.rate - e.before[a].rate; return g ? `<span class="liv-pill">${AUD().length > 1 ? esc(srcNom(x.s)) + " " : ""}+${g} pt${g > 1 ? "s" : ""} <b>→ ${x.rate} %</b></span>` : ""; }).join("")}</div></li>`).join("")}</ol>
+    <p class="small muted">✓ critère devenu conforme sur tout l'échantillon · ◐ critère corrigé sur certains écrans · ⧗ mis à jour dans le code, pas encore en production : à vérifier. Les livraisons qui n'ont corrigé aucune remarque ne sont pas listées.</p>`;
+}
+
+
+/* ---------- ESTIMATIONS (analyse du code) ---------- */
+let EST = DATA.estimations?.items || {}, NO_SUIVI = false;
+const EST_LIVE = EST;
+/** Évalue fn avec les estimations d'un instantané de l'historique (sans le suivi), puis restaure l'état courant. */
+function withSnap(snap, fn) {
+  EST = Object.fromEntries(Object.entries(snap.items).map(([id, v]) => { const [e, t] = v.split("@"); return [id, { est: e === "audit" ? "present" : e, fixedIn: t }]; }));
+  NO_SUIVI = true;
+  try { return fn(); } finally { EST = EST_LIVE; NO_SUIVI = false; }
+}
+const EST_LBL = { traite: "Traité (suivi)", corrige: "Corrigé (estimé)", partiel: "Partiellement corrigé", "a-livrer": "Mis à jour, à vérifier", present: "Toujours présent", "a-verifier": "Code modifié, à vérifier", inconnu: "Non localisé" };
+const EST_ICO = { traite: "✓", corrige: "✓", partiel: "◐", "a-livrer": "⧗", present: "✕", "a-verifier": "?", inconnu: "·" };
+// « a-livrer » : corrigé dans un commit pas encore déployé en prod (horsProd) — ne compte pas dans le taux estimé
+function estOf(it) { if (!NO_SUIVI && resolved(it)) return "traite"; const x = EST[it.id]; if (x?.horsProd) return "a-livrer"; return x?.est || (NO_SUIVI ? "present" : "inconnu"); }
+const fixedEst = it => ["traite", "corrige"].includes(estOf(it));
+const usefulCell = (src, page, crit) => ITEMS().filter(i => i.src === src && i.page === page && i.crit === crit && !i.renvoi);
+// une cellule NC est estimée corrigée si toutes ses remarques utiles le sont ; un renvoi suit la cellule transverse
+function cellState(src, page, crit, depth = 0) {
+  const a = DATA.audits[src], v = a.grid[crit]?.[page];
+  if (!v) return "none";
+  if (v[0] !== "NC") return v[0] === "?" ? "Q" : v[0];
+  const its = usefulCell(src, page, crit);
+  if (its.length) return its.every(fixedEst) ? "FIX" : its.some(fixedEst) || its.some(i => estOf(i) === "partiel") ? "PART" : "NC";
+  const hasRenvoi = ITEMS().some(i => i.src === src && i.page === page && i.crit === crit && i.renvoi && !i.vide);
+  const tk = `${src}:transverse`;
+  if (hasRenvoi && depth === 0 && page !== tk) { const t = cellState(src, tk, crit, 1); return t === "FIX" || t === "C" || t === "none" ? "FIX" : "NC"; }
+  return "NC";
+}
+function critRates(src, crit) {
+  const a = DATA.audits[src]; let app = 0, c = 0, fix = 0;
+  for (const p of a.pages) { const s = cellState(src, p, crit); if (s === "C") { app++; c++; } else if (s === "NC" || s === "PART") app++; else if (s === "FIX") { app++; fix++; } }
+  return { app, c, fix, base: pct(c, app), est: pct(c + fix, app), global: a.global[crit] };
+}
+function auditEst(src) {
+  const a = DATA.audits[src], g = Object.values(a.global || {}), conformes = g.filter(x => x === "C").length;
+  // critères conformes et applicables : ceux que l'audit annonce, sinon ceux qu'on compte dans sa grille
+  const base = (a.type === "ultra11y" ? a.counts?.base : undefined) ?? a.counts?.compliant ?? conformes;
+  const app = a.counts?.applicable ?? conformes + g.filter(x => x === "NC").length;
+  const nc = Object.entries(a.global || {}).filter(([, g]) => g === "NC").map(([k]) => k);
+  const flipped = nc.filter(cr => a.pages.every(p => cellState(src, p, cr) !== "NC" && cellState(src, p, cr) !== "PART"));
+  return { app, base, flipped, rBase: pct(base, app), rEst: pct(base + flipped.length, app) };
+}
+const delta = (b, e) => `<span class="delta ${e === b ? "zero" : ""}">${e >= b ? "+" : ""}${e - b} pt${Math.abs(e - b) > 1 ? "s" : ""}</span>`;
+const shortName = (src, k) => DATA.audits[src]?.sampleNames?.[k] || pageLabel(k);
+
+/* ---------- ÉCRANS ⇄ CRITÈRES ---------- */
+const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const auditWhen = src => { const d = DATA.audits[src].created || DATA.audits[src].published; return d ? MONTHS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4) : ""; };
+const LANE = {
+  audit: src => `<span class="fr-icon-search-line fr-icon--sm" aria-hidden="true"></span>Ce que dit l'audit (${auditWhen(src)})`,
+  fix: () => `<span class="fr-icon-check-line fr-icon--sm" aria-hidden="true"></span>Ce qu'on pense avoir corrigé`,
+  rest: () => `<span class="fr-icon-time-line fr-icon--sm" aria-hidden="true"></span>Ce qu'il reste à faire`,
+};
+function critStats(src, crit) {
+  const a = DATA.audits[src], its = ITEMS().filter(i => i.src === src && i.crit === crit && !i.renvoi);
+  const fx = its.filter(fixedEst).length, pa = its.filter(i => estOf(i) === "partiel").length;
+  const cells = a.pages.map(p => ({ p, s: cellState(src, p, crit) }));
+  return { its, n: its.length, fx, pa, cells, r: critRates(src, crit) };
+}
+function openCrit(src, crit) {
+  const st = critStats(src, crit), r = st.r;
+  const fx = st.cells.filter(x => x.s === "FIX" || x.s === "PART"), lf = st.cells.filter(x => x.s === "NC" || x.s === "PART"), ok = st.cells.filter(x => x.s === "C");
+  const chip = x => `<button class="pc ${x.s}" data-cell="${esc(src)}|${esc(x.p)}|${esc(crit)}">${x.s === "FIX" ? "✓ " : x.s === "PART" ? "◐ " : ""}${esc(shortName(src, x.p))}</button>`;
+  $("#dlg-t").textContent = `Critère ${crit}`;
+  $("#dlg-b").innerHTML = `<p>${esc(CRIT[crit]?.title || "")}</p>
+    <div class="lanes">
+      <div class="lane l-audit"><h4>${LANE.audit(src)}</h4><div class="big">${r.base} %</div><p class="small">${r.c}/${r.app} écrans conformes · ${st.n} remarques</p><div class="ccloud">${st.cells.filter(x => ["NC", "FIX", "PART"].includes(x.s)).map(x => chip({ ...x, s: "NC" })).join("")}</div></div>
+      <div class="lane l-fix"><h4>${LANE.fix()}</h4><div class="big">${r.est} % <small>${delta(r.base, r.est)}</small></div><p class="small">${st.fx} remarques${st.pa ? ` · ${st.pa} en partie` : ""}</p><div class="ccloud">${fx.length ? fx.map(chip).join("") : `<span class="none">Rien d'estimé corrigé</span>`}</div></div>
+      <div class="lane l-rest"><h4>${LANE.rest()}</h4><div class="big">${lf.length} <small>écrans</small></div><p class="small">${st.n - st.fx} remarques</p><div class="ccloud">${lf.length ? lf.map(x => chip({ ...x, s: "NC" })).join("") : `<span class="none">Critère entièrement corrigé</span>`}</div></div>
+    </div>
+    ${ok.length ? `<p class="small muted">Déjà conforme sur : ${ok.map(x => esc(shortName(src, x.p))).join(", ")}</p>` : ""}
+    <p><a class="fr-btn fr-btn--sm fr-btn--secondary" href="#${SPACE}/remarques" id="crit-go">Voir les ${st.n} remarques</a></p>`;
+  $("#crit-go").onclick = () => { Object.assign(F, blankF(), { src, crit }); $("#dlg").close(); };
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-crit]"); if (b) { const [s, c] = b.dataset.crit.split("|"); openCrit(s, c); } });
+function openCell(src, page, crit) {
+  const its = usefulCell(src, page, crit), s = cellState(src, page, crit);
+  const ren = ITEMS().filter(i => i.src === src && i.page === page && i.crit === crit && i.renvoi);
+  $("#dlg-t").textContent = `${crit} — ${shortName(src, page)}`;
+  $("#dlg-b").innerHTML = `<p class="small muted">${esc(CRIT[crit]?.title || "")}</p>
+    <p class="small"><strong>${esc(srcNom(src))}</strong> · état estimé de la cellule : <strong>${{ FIX: "corrigé", PART: "en partie corrigé", NC: "non conforme" }[s] || s}</strong></p>
+    ${its.map(i => { const e = estOf(i), x = EST[i.id] || {}; return `<div class="chcard fr-mb-1w"><p class="fr-mb-1w"><span class="e-badge e-${e}">${EST_ICO[e]} ${EST_LBL[e]}</span> ${i.impact ? `<span class="imp-${i.impact} small">${IMP[i.impact]}</span>` : ""} <code class="small">${esc(i.id)}</code></p>
+      <p class="fr-mb-1w"><strong>${esc(i.title || i.text.slice(0, 140))}</strong></p>
+      ${x.fixedIn ? `<p class="small fr-mb-1v"><span class="fr-badge fr-badge--sm fr-badge--info">Livré en prod : ${esc(x.fixedIn)}${(() => { const d = (DATA.estimations?.deploys || []).find(z => z.tag === x.fixedIn); return d ? " · " + d.date.split("-").reverse().join("/") : ""; })()}</span></p>` : ""}${x.horsProd ? `<p class="small fr-mb-1v"><span class="fr-badge fr-badge--sm fr-badge--new">Mis à jour, à vérifier · pas encore en prod</span></p>` : ""}${x.auteurs?.length ? `<p class="small fr-mb-1v">Corrigé par : <strong>${x.auteurs.map(esc).join(", ")}</strong></p>` : ""}${x.preuve ? `<p class="ev"><strong>${x.src === "humain" ? "Revue humaine" : "Revue IA du code"}${x.confiance ? ` · confiance ${esc(x.confiance)}` : ""}${x.revue === "inconnu" ? " · non tranché" : ""} :</strong> ${esc(x.preuve)}</p>` : ""}
+      ${x.commits?.length && e !== "traite" ? `<details class="small"><summary>${x.nCommits} commit(s) sur ces fichiers depuis l'audit</summary><ul>${x.commits.map(c => `<li><code>${esc(c.h)}</code> ${esc(c.d)} — ${esc(c.s)}</li>`).join("")}</ul><p class="muted">Fichiers : ${(x.files || []).map(f => `<code>${esc(f)}</code>`).join(", ")}</p></details>` : x.files?.length ? `<p class="small muted">Fichiers inchangés : ${x.files.map(f => `<code>${esc(f)}</code>`).join(", ")}</p>` : ""}
+      <p class="fr-mb-0"><button class="linkish small" data-open="${esc(i.id)}">Détail et suivi</button></p></div>`; }).join("")}
+    ${(() => { const cm = DATA.audits[src].comments?.[crit]?.[page]; return cm && (cm.c || cm.na) ? `<div class="ara-note"><strong>Commentaire de l'audit :</strong>${cm.c || ""}${cm.na || ""}</div>` : ""; })()}
+    ${!its.length && ren.length ? `<p class="small">Uniquement ${ren.length} renvoi(s) vers les éléments transverses ou entrée(s) vide(s) : l'état suit la cellule transverse.</p>` : ""}`;
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cell]"); if (b) { const [s, p, c] = b.dataset.cell.split("|"); openCell(s, p, c); return; }
+  const o = e.target.closest("#dlg [data-open]"); if (o) openItem(o.dataset.open);
+});
+
+
+/* ---------- REMARQUES ---------- */
+const blankF = () => ({ src: "", page: "", crit: "", imp: "", st: "", q: "", qw: false, renvoi: true, adv: false, p: 1 });
+let F = blankF();
+function fillItSelects() {
+  if ($("#f-src").dataset.sp === SPACE) return;
+  $("#f-src").dataset.sp = SPACE;
+  ["#f-src", "#f-page"].forEach(x => { const e = $(x); while (e.options.length > 1) e.remove(1); });
+  AUD().forEach(k => $("#f-src").add(new Option(srcNom(k), k)));
+  const pk = [...new Set(ITEMS().map(i => i.page))].sort((a, b) => pageLabel(a).localeCompare(pageLabel(b)));
+  pk.forEach(k => $("#f-page").add(new Option(`${pageLabel(k)} (${routeDe(k)})`, k)));
+  if ($("#f-st").options.length === 1) STATUTS.forEach(([k, v]) => $("#f-st").add(new Option(v, k)));
+}
+function filtered() {
+  const q = F.q.toLowerCase();
+  return ITEMS().filter(i => (!F.src || i.src === F.src) && (!F.page || i.page === F.page)
+    && (!F.crit || i.crit === F.crit || (F.crit.endsWith(".") && i.crit.startsWith(F.crit)))
+    && (!F.imp || (F.imp === "-" ? !i.impact : i.impact === F.imp)) && (!F.st || status(i) === F.st)
+    && (!F.qw || i.qw) && (!F.renvoi || !i.renvoi) && (!F.adv || !i.advisory)
+    && (!q || (i.id + " " + i.title + " " + i.text + " " + (i.file || "")).toLowerCase().includes(q)));
+}
+const PER = 50;
+function rIt() {
+  fillItSelects();
+  const map = { "#f-src": "src", "#f-page": "page", "#f-crit": "crit", "#f-imp": "imp", "#f-st": "st", "#f-q": "q" };
+  Object.entries(map).forEach(([s, k]) => $(s).value = F[k]);
+  $("#f-qw").checked = F.qw; $("#f-renvoi").checked = F.renvoi; $("#f-adv").checked = F.adv;
+  const list = filtered(), pages = Math.max(1, Math.ceil(list.length / PER)); F.p = Math.min(F.p, pages);
+  const done = list.filter(resolved).length;
+  $("#f-count").textContent = `${fr(list.length)} remarque(s) — ${done} traitée(s), ${list.filter(i => i.impact === "B").length} bloquante(s)`;
+  const stOpts = sel => STATUTS.map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${v}</option>`).join("");
+  $("#it-table tbody").innerHTML = list.slice((F.p - 1) * PER, F.p * PER).map(i => `<tr class="${resolved(i) ? "done" : ""}">
+    <td class="small"><code>${esc(i.id)}</code><br><span class="muted">${esc(srcNom(i.src))}</span></td>
+    <td class="small">${esc(pageLabel(i.page))}</td>
+    <td><span title="${esc(CRIT[i.crit]?.title || "")}">${esc(i.crit)}</span></td>
+    <td class="small">${i.impact ? `<span class="imp-${i.impact}">${IMP[i.impact]}</span>` : `<span class="muted">—</span>`}${i.qw ? `<br><span class="fr-badge fr-badge--sm fr-badge--green-emeraude">quick win</span>` : ""}${i.advisory ? `<br><span class="fr-badge fr-badge--sm">reco.</span>` : ""}</td>
+    <td><button class="linkish" data-open="${esc(i.id)}">${esc(i.title || (i.text || "").slice(0, 120) || "(sans titre)")}</button></td>
+    <td><label class="fr-sr-only" for="s-${esc(i.id)}">Statut de ${esc(i.id)}</label><select id="s-${esc(i.id)}" data-st="${esc(i.id)}">${stOpts(status(i))}</select></td></tr>`).join("");
+  let pg = ""; for (let n = 1; n <= pages; n++) if (n === 1 || n === pages || Math.abs(n - F.p) <= 2) pg += `<li><a class="fr-pagination__link" href="#${SPACE}/remarques" data-p="${n}" ${n === F.p ? 'aria-current="page"' : ""} title="Page ${n}">${n}</a></li>`; else if (Math.abs(n - F.p) === 3) pg += `<li><span class="fr-pagination__link">…</span></li>`;
+  $("#pager").innerHTML = pg;
+}
+const ITEM = Object.fromEntries(DATA.items.map(i => [i.id, i]));
+Object.entries({ "#f-src": "src", "#f-page": "page", "#f-imp": "imp", "#f-st": "st" }).forEach(([s, k]) => $(s).addEventListener("change", e => { F[k] = e.target.value; F.p = 1; rIt(); }));
+[["#f-crit", "crit"], ["#f-q", "q"]].forEach(([s, k]) => $(s).addEventListener("input", e => { F[k] = e.target.value.trim(); F.p = 1; rIt(); }));
+[["#f-qw", "qw"], ["#f-renvoi", "renvoi"], ["#f-adv", "adv"]].forEach(([s, k]) => $(s).addEventListener("change", e => { F[k] = e.target.checked; F.p = 1; rIt(); }));
+$("#b-reset").onclick = () => { F = blankF(); rIt(); };
+$("#pager").addEventListener("click", e => { const a = e.target.closest("[data-p]"); if (!a) return; e.preventDefault(); F.p = +a.dataset.p; rIt(); $("#it-table").scrollIntoView(); });
+$("#it-table").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.st) { setIt(t.dataset.st, { s: t.value }); t.closest("tr").classList.toggle("done", RESOLVED.has(t.value)); }
+});
+$("#it-table").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openItem(b.dataset.open); });
+
+function openItem(id) {
+  const i = ITEM[id]; if (!i) return;
+  const a = DATA.audits[i.src] || {};
+  $("#dlg-t").textContent = `${i.id} — critère ${i.crit}`;
+  // i.html vient du rapport d'audit, nettoyé à la construction de data.json
+  $("#dlg-b").innerHTML = `
+    <p class="small"><strong>${esc(srcNom(i.src))}</strong> · ${esc(a.sampleNames?.[i.page] || pageLabel(i.page))} · ${i.impact ? IMP[i.impact] || "" : "impact non renseigné"}${i.qw ? " · quick win" : ""}</p>
+    <p class="small muted">${esc(i.crit)} — ${esc(CRIT[i.crit]?.title || "")}</p>
+    <h3 class="fr-h6">${esc(i.title)}</h3><div>${i.html || ""}</div>
+    ${/^https?:\/\//.test(a.url || "") ? `<p><a class="fr-link fr-icon-external-link-line fr-link--icon-right" href="${esc(a.url)}" target="_blank" rel="noopener">Ouvrir le rapport${a.type === "ara" ? " Ara" : ""}</a></p>` : ""}
+    <hr>
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-12 fr-col-md-6"><label class="fr-label" for="d-st">Statut</label><select class="fr-select" id="d-st">${STATUTS.map(([k, v]) => `<option value="${k}"${k === status(i) ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+    </div>
+    <ul class="fr-btns-group fr-btns-group--inline-sm fr-btns-group--sm fr-mt-2w"><li><button class="fr-btn fr-btn--sm" id="d-save">Enregistrer</button></li></ul>`;
+  $("#d-save").onclick = () => { setIt(id, { s: $("#d-st").value }); $("#dlg").close(); if ($("#v-remarques.on")) rIt(); };
+  if (!$("#dlg").open) $("#dlg").showModal();
+}
+$("#dlg-x").onclick = () => $("#dlg").close();
+
+$("#b-bulk").onclick = () => {
+  const list = filtered();
+  $("#dlg-t").textContent = `Modifier les ${list.length} remarques filtrées`;
+  $("#dlg-b").innerHTML = `<p>La modification s'applique à toutes les remarques de la liste filtrée (toutes pages de pagination confondues).</p>
+    <div class="fr-grid-row fr-grid-row--gutters"><div class="fr-col-12 fr-col-md-6"><label class="fr-label" for="bk-st">Nouveau statut</label><select class="fr-select" id="bk-st"><option value="">(inchangé)</option>${STATUTS.map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div></div>
+    <ul class="fr-btns-group fr-btns-group--inline-sm fr-btns-group--sm fr-mt-2w"><li><button class="fr-btn fr-btn--sm" id="bk-go">Appliquer à ${list.length} remarques</button></li></ul>`;
+  $("#bk-go").onclick = () => { const s = $("#bk-st").value; if (s) list.forEach(i => setIt(i.id, { s })); $("#dlg").close(); rIt(); };
+  $("#dlg").showModal();
+};
+
+/* ---------- TICKETS ---------- */
+const TK_V = {
+  "a-corriger": { l: "À corriger", c: "v-red", ico: "fr-icon-error-warning-line" },
+  "a-verifier": { l: "À vérifier au rendu", c: "v-orange", ico: "fr-icon-eye-line" },
+  recommandation: { l: "Recommandation", c: "v-blue", ico: "fr-icon-lightbulb-line" },
+  rien: { l: "Rien à faire", c: "v-green", ico: "fr-icon-check-line" } };
+// verdict affiché : celui de l'audit, sauf si le ticket est corrigé (lecture du code) ou validé en recette
+const tkV = t => { const e = tkEtat(t);
+  if (e === "ok" || e === "livre") return { l: "Corrigé", c: "v-green", ico: "fr-icon-check-line", b: "fr-badge--success" };
+  if (e === "preprod") return { l: "Corrigé, pas encore en prod", c: "v-green", ico: "fr-icon-check-line", b: "fr-badge--success" };
+  return { ...TK_V[t.verdict], b: { "a-corriger": "fr-badge--error", "a-verifier": "fr-badge--warning", recommandation: "fr-badge--info", rien: "fr-badge--success" }[t.verdict] || "" }; };
+const TK_RES = [["", "À faire"], ["ok", "OK"], ["ko", "KO"]];
+let TK_SEL = null, TK_F = "";
+const tkList = () => (DATA.tickets || []).filter(t => t.espace === SPACE && t.verdict !== "rien").sort((a, b) => cmpCrit(a.critere, b.critere));
+const tkS = id => ((S.tk ??= {})[id] ??= { todo: {}, tests: {} });
+// une page est « auditée » quand elle fait partie de l'échantillon d'un audit humain (Ara) de l'espace
+// un écran est « audité » s'il fait partie de l'échantillon de l'audit de référence de l'espace, humain ou outillé
+const ecranAudite = r => (DATA.audits[REF()]?.pages || []).includes(SPACE + ":" + r);
+const tkScreens = t => { const m = new Map(); t.constatsCode.forEach(c => m.set(c.route, c.audite)); t.tests.forEach(x => { if (x.ecran.startsWith("/") && !m.has(x.ecran)) m.set(x.ecran, ecranAudite(x.ecran)); }); return [...m]; };
+const tkProg = t => { const st = tkS(t.id); return { todo: Object.values(st.todo).filter(Boolean).length, nTodo: t.actions.length, ok: Object.values(st.tests).filter(v => v === "ok").length, ko: Object.values(st.tests).filter(v => v === "ko").length, nTests: t.tests.length }; };
+// Origine d'un ticket par rapport à l'audit de référence de son espace : relevé par cet audit, ou ajouté en plus
+const TK_ORIG = {
+  audit: ["Relevé par l'audit", "or-audit", "fr-icon-file-text-line", "L'audit de référence a jugé ce critère non conforme sur au moins une page. Les constats marqués « ajouté » ont été trouvés en plus de l'audit.", "Audit"],
+  ajout: ["Ajouté, hors audit", "or-ajout", "fr-icon-add-circle-line", "L'audit de référence a jugé ce critère conforme ou non applicable : tout ce ticket vient de l'analyse ultra11y, de la lecture du code (écrans non audités compris) ou de la seconde passe.", "Ajout"] };
+const tkOrig = t => Object.values(DATA.audits[REF(t.espace)]?.grid?.[t.critere] || {}).some(v => v?.[0] === "NC") ? "audit" : "ajout";
+const cAjout = c => /seconde passe|non relevé par/i.test(c.constat);
+let TK_O = "";
+const origTag = t => { const k = tkOrig(t), o = TK_ORIG[k], type = DATA.audits[REF(t.espace)]?.type;
+  return o ? `<span class="tk-tag ${o[1]}" title="${esc(o[0] + " : " + o[3])}"><span class="fr-sr-only">Origine : </span>${k === "audit" ? (type === "ara" ? "Audit Ara" : "Audit ultra11y") : o[4]}</span>` : ""; };
+
+const TK_VUE = "po"; // une seule fiche : celle de la recette (la partie « Pour corriger » y est repliée)
+const TK_LEAD = { dev: "Un ticket par critère RGAA : ce que disent les audits, ce qu'on trouve dans le code en production (écrans non audités compris), ce qu'il faut faire et comment le tester.",
+  po: "Pour les personnes qui relisent et valident les corrections : ce qui posait problème, où le vérifier, comment, et le résultat attendu. Sans code." };
+// sélecteur Vue Dév / Vue PO + menu d'export, en tête du panneau du ticket
+// liens vers le site de recette de l'espace (DATA.espaces[].recette), paramètres de route remplacés par des valeurs fictives.
+// Sans site de recette, les routes s'affichent en texte.
+const recetteBase = () => { const u = String(ESP().recette || ""); return /^https?:\/\/[^\s"'<>]+$/.test(u) ? u.replace(/\/+$/, "") : ""; };
+const FAUX = { id: "12345", region: "11", uuid: "00000000-0000-0000-0000-000000000000" };
+const preprodUrl = r => { const base = recetteBase(), p = String(r).split(" ")[0]; if (!base || !p.startsWith("/")) return ""; return base + p.replace(/:([a-zA-Z]+)/g, (m, k) => FAUX[k] || FAUX.id); };
+const scrLink = (r, txt = r) => { const u = preprodUrl(r); const label = String(txt).replace(/:([a-zA-Z]+)/g, (m, k) => FAUX[k] || FAUX.id);
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(label)} (site de recette) - nouvelle fenêtre">${esc(label)}</a>` : `<code>${esc(txt)}</code>`; };
+// remplace chaque route trouvée dans un texte par un lien vers le site de recette (HTML) ou par l'URL complète (exports texte)
+const ROUTE_RE = /(\/[a-z0-9\-\/:]*[a-z0-9:])/gi;
+const routesHtml = str => { let out = "", last = 0; String(str).replace(ROUTE_RE, (m, r, i) => { out += esc(String(str).slice(last, i)) + scrLink(r); last = i + m.length; return m; }); return out + esc(String(str).slice(last)); };
+const routesTxt = str => String(str).replace(ROUTE_RE, (m, r) => preprodUrl(r) || m);
+// nom de la page, lié au site de recette ; sans site de recette : le nom, puis la route en texte
+const scrNom = r => r === "*" ? "Toutes les pages du site" : recetteBase() || !scrLabel(r) ? scrLink(r, scrLabel(r) || r) : `${esc(scrLabel(r))} <code>${esc(r)}</code>`;
+const fauxNote = list => recetteBase() && list.some(([r]) => /:[a-zA-Z]/.test(r)) ? `<p class="scr-note">Liens vers le site de recette. Les identifiants (${FAUX.id}…) sont fictifs : remplacez-les par ceux d'un jeu de test.</p>` : "";
+const scrCols = (list, fmt) => { const a = list.filter(x => x[1]), n = list.filter(x => !x[1]);
+  return `<div class="scr-cols">${[[a, "Écrans audités", "fr-icon-eye-line"], [n, "Pages non mentionnées dans l'audit" + (DATA.audits[REF()]?.type === "ara" && AUD().some(k => DATA.audits[k].type === "ultra11y") ? ", trouvées par ultra11y" : ""), "fr-icon-eye-off-line"]].filter(x => x[0].length).map(([l, h, i]) => `<div><p class="scr-h"><span class="${i} fr-icon--sm" aria-hidden="true"></span> ${h} (${l.length})</p><ul>${l.map(fmt).join("")}</ul></div>`).join("")}</div>`; };
+const vueBar = (t, exports) => `<div class="tk-vbar">
+  <details class="tk-more"><summary>Copier</summary><div class="tk-more-in">
+    ${t ? `<button class="fr-btn fr-btn--sm fr-btn--tertiary fr-icon-clipboard-line fr-btn--icon-left" data-ntcopy="${esc(t.id)}|${TK_VUE === "po" ? "rc" : "dev"}">Copier ce ticket pour Notion</button><span class="nt-ok" aria-live="polite" id="ntok-${TK_VUE === "po" ? "rc" : "dev"}-${esc(t.id)}"></span>` : ""}
+    ${exports}</div></details></div>`;
+function rTickets() {
+  $("#tk-lead").textContent = TK_LEAD[TK_VUE];
+  rTk();
+}
+
+document.addEventListener("change", e => { const fs_ = e.target.closest("[data-fsel]"); if (fs_) { const k = fs_.dataset.fsel; if (k === "verdict") TK_F = fs_.value; else if (k === "orig") TK_O = fs_.value; else RC_G = fs_.value; rTk(); return; } });
+
+// UNE seule liste de tickets ; la vue (Dév / PO) ne change que la fiche affichée à droite
+function rTk() {
+  const all = tkList();
+  if (!all.length) { $("#tk").innerHTML = `<p class="muted">Aucun ticket pour ${esc(ESP().label)} pour l'instant.</p>`; return; }
+  // à la première ouverture, on montre d'abord ce qui attend une recette (s'il y en a)
+  if (RC_F === undefined) RC_F = all.some(t => RC_GROUPES.arecetter[1].includes(tkEtat(t))) ? "arecetter" : null;
+  const L = all.filter(t => (!TK_F || t.verdict === TK_F) && (!TK_O || tkOrig(t) === TK_O) && (rcDansFiltre(t) || t.id === TK_SEL)).sort((x, y) => RC_F === null ? 0 : (PRIO[x.priorite] ?? 3) - (PRIO[y.priorite] ?? 3));
+  const nG = etats => all.filter(t => etats.includes(tkEtat(t))).length;
+  const filtreEtat = `<div class="tk-etats" role="group" aria-label="Filtrer les tickets par état">${[...Object.entries(RC_GROUPES).map(([k, [l, e]]) => [k, l, nG(e)]), ["", "Tous", all.length]]
+    .map(([k, l, n]) => `<button type="button" class="fr-tag" data-rcf="${k}" aria-pressed="${(RC_F ?? "") === k}">${l} (${n})</button>`).join("")}</div>`;
+  if (!L.find(t => t.id === TK_SEL)) TK_SEL = L[0]?.id || null;
+  RC_SEL = TK_SEL;
+  const nE = k => all.filter(t => tkEtat(t) === k).length, nOk = nE("ok");
+  const etats = `<div class="fr-grid-row fr-grid-row--gutters">${Object.entries(ETATS).map(([k, v]) => `<div class="fr-col-6 fr-col-md-4 fr-col-lg-2"><div class="fr-card fr-card--sm fr-enlarge-button fr-card--no-icon tk-fcard"><div class="fr-card__body"><div class="fr-card__content">
+      <p class="fr-card__title fr-h2 fr-mb-0"><button type="button" data-rcf="${k}" aria-pressed="${RC_F === k}">${nE(k)}<span class="fr-sr-only"> ${v[0]}</span></button></p>
+      <p class="fr-card__desc fr-mt-0" aria-hidden="true">${etatBadge(k)}</p></div></div></div></div>`).join("")}</div>`;
+  const opt = (cur, list) => list.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("");
+  const selects = `<div class="tk-sel"><label class="fr-label" for="f-verdict">Verdict</label><select class="fr-select" id="f-verdict" data-fsel="verdict">${opt(TK_F, [["", "Tous"], ...Object.entries(TK_V).filter(([k]) => k !== "rien").map(([k, v]) => [k, `${v.l} (${all.filter(t => t.verdict === k).length})`])])}</select></div>
+    <div class="tk-sel"><label class="fr-label" for="f-orig">Origine</label><select class="fr-select" id="f-orig" data-fsel="orig">${opt(TK_O, [["", "Toutes"], ...Object.entries(TK_ORIG).filter(([k]) => all.some(t => tkOrig(t) === k)).map(([k, o]) => [k, `${o[0]} (${all.filter(t => tkOrig(t) === k).length})`])])}</select></div>`;
+  const VB = { "a-corriger": "fr-badge--error", "a-verifier": "fr-badge--warning", recommandation: "fr-badge--info", rien: "fr-badge--success" };
+  const item = t => `<li class="fr-mb-1w"><div class="fr-card fr-card--sm fr-enlarge-link fr-card--no-icon tk-card${t.id === TK_SEL ? " tk-card--sel" : ""}"><div class="fr-card__body"><div class="fr-card__content">
+      <h3 class="fr-card__title"><a href="#${SPACE}/recette/${encodeURIComponent(t.id)}" data-tk="${esc(t.id)}"${t.id === TK_SEL ? ' aria-current="true"' : ""}>${esc(t.critere)} · ${esc(t.titre)}</a></h3>
+      <div class="fr-card__start"><ul class="fr-badges-group"><li><p class="fr-badge fr-badge--sm fr-badge--no-icon ${tkV(t).b}">${tkV(t).l}</p></li><li>${etatBadge(tkEtat(t))}</li></ul></div>
+    </div></div></div></li>`;
+  let groups;
+  if (RC_G === "ecran") { const m = new Map(); L.forEach(t => rcScreens(t).forEach(([r]) => { const k = r === "*" ? "*" : r; (m.get(k) || m.set(k, []).get(k)).push(t); }));
+    groups = [...m].sort((a, b) => (a[0] === "*") - (b[0] === "*") || b[1].length - a[1].length).map(([k, ts]) => { ts = [...new Set(ts)]; return [k === "*" ? `Toutes les pages (${ts.length})` : `${scrLabel(k) || k} (${ts.length})`, ts, k]; }); }
+  else groups = [...new Set(L.map(t => +t.critere.split(".")[0]))].map(th => [`${th}. ${DATA.themes[th - 1]}`, L.filter(t => +t.critere.split(".")[0] === th)]);
+  const sel = all.find(t => t.id === TK_SEL);
+  const exports = "";
+  $("#tk").innerHTML = `<div class="tk-top tk-top-etats">${filtreEtat}</div>
+    <div class="tk-top"><div class="tk-sels">${selects}</div></div>
+    <div class="tk-layout">
+      <nav class="tk-list" aria-label="Liste des tickets">${groups.map(([g, ts, r]) => `<h2 class="fr-h6 fr-mt-2w fr-mb-1w">${esc(g)}${r && r !== "*" ? " " + scrLink(r) : ""}</h2><ul class="fr-raw-list">${ts.map(item).join("")}</ul>`).join("") || '<p>Aucun ticket pour ce filtre.</p>'}</nav>
+      <div class="tk-detail" id="tk-detail" tabindex="-1">${vueBar(sel, exports)}${sel ? rcDetail(sel) : `<p class="fr-p-3w muted">Aucun ticket pour ce filtre.</p>`}</div>
+    </div>`;
+}
+const EXP = {
+  md: all => dl(`tickets-rgaa-${SPACE}-${DATA.built}.md`, all.map(tkMd).join("\n\n---\n\n"), "text/markdown"),
+  recette: (L, RC_F) => {
+    const H = ["Ticket", "Critère RGAA", "Titre", "État", "Site de recette", "N°", "Écran à vérifier", "Ce qu'il faut faire", "Outil", "Résultat attendu", "Résultat", "Critères d'acceptation", "Notes de recette"];
+    const RES = { ok: "OK", ko: "KO" };
+    const rows = L.flatMap(t => {
+      const notes = RC_LOG.filter(e => e.id === t.id).map(e => `${new Date(e.at).toLocaleDateString("fr-FR")} : ${e.note}`).join("\n");
+      const debut = [t.id, t.critere, t.titre, ETATS[tkEtat(t)]?.[0] || "", recetteBase()];
+      const lignes = t.tests.length ? t.tests.map((x, i) => [i + 1, routesTxt(x.ecran), x.comment, x.outil, x.attendu, RES[tkS(t.id).tests[i]] || "À faire"]) : [["", rcScreens(t).map(([r]) => rcRouteTxt(r)).join("\n"), "", "", "", ""]];
+      return lignes.map(l => [...debut, ...l, t.acceptation.join("\n"), notes]);
+    });
+    dl(`recette-rgaa-${SPACE}-${RC_F || "tous"}-${new Date().toISOString().slice(0, 10)}.csv`, "\ufeff" + [H, ...rows].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv");
+  },
+  tickets: all => { const H = ["ID", "Espace", "Critère", "Titre", "Verdict", "Origine", "Priorité", "Charge", "Résumé", "À faire", "Tests", "Critères d'acceptation", "Constats code", "Remarques d'audit"];
+    const rows = all.map(t => [t.id, spLabel(t.espace), t.critere, t.titre, TK_V[t.verdict].l, TK_ORIG[tkOrig(t)]?.[0] || "", t.priorite, t.effort, t.resume, t.actions.join("\n"), t.tests.map(x => `[${x.ref}] ${routesTxt(x.ecran)} — ${x.comment} (${x.outil}) → ${x.attendu}`).join("\n"), t.acceptation.join("\n"), t.constatsCode.map(c => `${c.route} (${c.audite ? "audité" : "non audité"}) ${c.fichier}:${c.ligne} — ${c.constat}`).join("\n"), t.constatsAudit.join(", ")]);
+    dl(`tickets-rgaa-${SPACE}-${DATA.built}.csv`, "\ufeff" + [H, ...rows].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv"); },
+  bilan: all => { const H = ["Critère", "Ticket", "Verdict initial", "Origine", "Priorité", "État de recette", "Date", "Dernier commentaire", "Vérifications OK", "Vérifications KO", "Critères d'acceptation cochés", "Détail des vérifications"];
+    const rows = all.map(t => { const r = rcS(t.id), ts = tkS(t.id).tests; return [t.critere, t.titre, TK_V[t.verdict].l, TK_ORIG[tkOrig(t)]?.[0] || "", t.priorite, RC_ST[rcSt(t)][0], r.at ? r.at.slice(0, 10) : "", (RC_LOG.filter(e => e.id === t.id).at(-1) || {}).note || "",
+      Object.values(ts).filter(x => x === "ok").length + "/" + t.tests.length, Object.values(ts).filter(x => x === "ko").length, Object.values(r.acc).filter(Boolean).length + "/" + t.acceptation.length,
+      t.tests.map((x, i) => `[${({ ok: "OK", ko: "KO" })[ts[i]] || "à faire"}] ${routesTxt(x.ecran)} : ${x.comment} → ${x.attendu}`).join("\n")]; });
+    dl(`recette-rgaa-${SPACE}-${new Date().toISOString().slice(0, 10)}.csv`, "\ufeff" + [H, ...rows].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv"); },
+};
+const rRc = () => rTk();
+const TK_CONTRE = { supported: ["Confirmé", "ok"], partial: ["Confirmé avec réserve", "warn"], refuted: ["Contredit", "ko"], unsupported: ["Non tranché", "warn"] };
+function tkValid(t) {
+  const v = t.validation; if (!v) return "";
+  const c = TK_CONTRE[v.contre];
+  return `<div class="tk-valid">${c ? `<span class="tk-vstep ${c[1]}"><span class="${c[1] === "ok" ? "fr-icon-check-line" : c[1] === "ko" ? "fr-icon-close-line" : "fr-icon-question-line"}" aria-hidden="true"></span> Analyse revérifiée : <b>${c[0]}</b></span>` : `<span class="tk-vstep warn"><span class="fr-icon-time-line" aria-hidden="true"></span> Contre-vérification à faire</span>`}
+    ${v.note ? `<p class="small fr-mb-0 tk-vnote">${esc(v.note)}</p>` : ""}</div>`;
+}
+const FILE_RE = /^([\w.\-\/]+\.(?:html|ts|scss|css|json|mjs)(?:\s+l\.\s?[\d\-–, et]+)?)\s*:\s*/;
+const fref = (path, ligne) => { const v = ligne ? path + ":" + ligne : path; return `<button type="button" class="tk-fref" data-copyref="${esc(v)}" title="${esc(v)} (cliquer pour copier)"><span class="fr-icon-code-s-slash-line fr-icon--sm" aria-hidden="true"></span><span class="fr-sr-only">Copier l'emplacement dans le code : ${esc(v)}</span></button>`; };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-copyref]"); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copyref); b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 1200); } catch (x) {} });
+const splitFile = a => { const m = FILE_RE.exec(a); return m ? [m[1], a.slice(m[0].length)] : ["", a]; };
+// texte à coller dans un agent de code : le ticket avec les fichiers précis
+function agentMd(t) {
+  return [`Corrige le ticket RGAA ${t.id} (critère ${t.critere}) du site « ${spLabel(t.espace)} ».${t.ref ? ` Code de référence : ${t.ref} (production).` : ""}`, "",
+    `Titre : ${t.titre}`, "", `Problème : ${t.resume}`, "",
+    "Constats (fichier:ligne, écran) :", ...t.constatsCode.map(c => `- ${c.fichier}:${c.ligne} (${routesTxt(c.route)}) : ${c.constat}`), "",
+    "À faire :", ...t.actions.map(a => `- ${a}`), "",
+    "Vérifier ensuite sur le site de recette :", ...t.tests.map(x => `- ${routesTxt(x.ecran)} : ${x.comment} Outil : ${x.outil}. Attendu : ${x.attendu}`), "",
+    ...(t.acceptation.length ? ["Critères d'acceptation :", ...t.acceptation.map(a => `- ${a}`)] : [])].join("\n");
+}
+// en-tête identique en vue Dév et en vue PO
+const tkHeader = t => { const v = tkV(t); return `<header class="tk-head ${v.c}">
+      <div class="tk-ht"><p class="tk-pill"><span class="${v.ico}" aria-hidden="true"></span> ${v.l}</p>
+        ${origTag(t)}<h3>${esc(t.titre)}</h3><p class="small fr-mb-0">RGAA ${esc(t.critere)} — ${esc(CRIT[t.critere]?.title || "")}</p></div>
+    </header>`; };
+function tkDetail(t, embed = false) {
+  if (!t) return "";
+  const v = TK_V[t.verdict], st = tkS(t.id), p = tkProg(t), ref = DATA.referentiel?.[t.critere];
+  const screens = tkScreens(t);
+  const sec = (ico, title, body, extra = "") => `<section class="tk-sec"><h4><span class="${ico}" aria-hidden="true"></span>${title}${extra}</h4>${body}</section>`;
+  return `${embed ? "" : tkHeader(t) + etatBar(t, "dev") + `<p class="tk-bref">${esc(t.resume)}</p>`}
+    ${screens.length ? `<div class="tk-scrwrap">${scrCols(screens, ([r]) => `<li>${scrNom(r)}</li>`)}${fauxNote(screens)}</div>` : ""}
+    ${embed ? "" : rcDecision(t, true)}
+    ${t.actions.length ? sec("fr-icon-todo-line", "À faire" + (p.nTodo ? ` (${p.todo}/${p.nTodo})` : ""), `<ul class="tk-todo">${t.actions.map((a, i) => { const [f, txt] = splitFile(a); return `<li><input type="checkbox" id="td-${esc(t.id)}-${i}" data-tktodo="${esc(t.id)}|${i}" ${st.todo[i] ? "checked" : ""}><label for="td-${esc(t.id)}-${i}">${esc(txt.charAt(0).toUpperCase() + txt.slice(1))}</label>${f ? fref(f) : ""}</li>`; }).join("")}</ul>`, ` <span class="tk-h-act"><button class="fr-btn fr-btn--sm fr-btn--tertiary fr-icon-clipboard-line fr-btn--icon-left" data-ntcopy="${esc(t.id)}|agent" title="Copie le ticket avec les fichiers et lignes, à coller dans un agent de code">Copier pour un agent</button><span class="nt-ok" aria-live="polite" id="ntok-agent-${esc(t.id)}"></span></span>`) : ""}
+    ${t.tests.length ? sec("fr-icon-test-tube-line", "Comment tester", `<p class="small fr-mb-1w">Sur le site de recette, une fois la correction déployée. Le PO refera les mêmes vérifications.</p>${testSteps(t, false)}`) : ""}
+    ${t.acceptation.length ? sec("fr-icon-checkbox-circle-line", "Critères d'acceptation", `<ul class="small">${t.acceptation.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`) : ""}
+    ${t.constatsCode.length ? sec("fr-icon-search-line", "Ce qu'on a trouvé dans le code", `<div class="tk-finds">${t.constatsCode.map(c => `<div class="tk-find ${c.audite ? "" : "na"}"><div><p class="fr-mb-1v"><span class="tk-route">${routesHtml(c.route)}</span> <span class="tk-badge ${c.audite ? "" : "na"}">${c.audite ? "écran audité" : "non mentionné dans l'audit"}</span>${cAjout(c) ? ` <span class="tk-badge aj">ajouté, hors audit</span>` : ""}</p><p class="fr-mb-0">${esc(c.constat)}</p></div>${fref(c.fichier, c.ligne)}</div>`).join("")}</div>`, ` <span class="tk-ref">${esc(t.ref)}</span>`) : ""}
+    <details class="tk-sec tk-off"><summary><span class="fr-icon-file-text-line" aria-hidden="true"></span> Preuves : audits, captures, fiabilité de l'analyse</summary>
+    ${sec("fr-icon-file-text-line", "Ce que disent les audits", `<div class="tk-audits">${Object.entries(t.audits || {}).map(([k, x]) => `<div><small>${esc(srcNom(k))}</small><b>${esc(x)}</b></div>`).join("")}</div>${t.constatsAudit.length ? `<p class="small fr-mt-1w fr-mb-0">Remarques : ${t.constatsAudit.map(id => `<button class="linkish" data-open="${esc(id)}">${esc(id)}</button> ${esc(ITEM[id]?.title?.slice(0, 80) || "")}`).join(" · ")}</p>` : ""}`)}
+    ${shotsSec(t, "Captures de l'audit")}
+    ${tkValid(t)}
+    ${t.liens.length ? `<p class="small tk-links"><strong>Lié :</strong> ${t.liens.map(l => `critère ${esc(l.critere)} — ${esc(l.note)} ${l.ids.map(id => `<button class="linkish" data-open="${esc(id)}">${esc(id)}</button>`).join(" ")}`).join("<br>")}</p>` : ""}
+    </details>
+    ${ref ? `<details class="tk-sec tk-off"><summary><span class="fr-icon-book-2-line" aria-hidden="true"></span> Tests du référentiel RGAA ${esc(t.critere)} (${ref.tests.length})</summary>${ref.tests.map(z => `<div class="tk-ot"><p class="fr-mb-1v"><b>${esc(z.id)}</b> ${esc(z.question)}</p>${z.conditions.length ? `<ul class="small">${z.conditions.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}${z.methode.length ? `<p class="small muted fr-mb-0"><strong>Méthode :</strong> ${esc(z.methode.join(" ").replace(/\*\*/g, ""))}</p>` : ""}</div>`).join("")}${ref.casParticuliers ? `<p class="small"><strong>Cas particuliers :</strong> ${esc(ref.casParticuliers)}</p>` : ""}</details>` : ""}`;
+}
+function tkMd(t) {
+  return [`# [RGAA ${t.critere}] ${t.titre}`, "",
+    `**Espace** : ${spLabel(t.espace)} · **Verdict** : ${TK_V[t.verdict].l}${TK_ORIG[tkOrig(t)] ? ` · **Origine** : ${TK_ORIG[tkOrig(t)][0]}` : ""}${t.priorite ? ` · **Priorité** : ${t.priorite}` : ""}${t.effort ? ` · **Charge** : ${t.effort}` : ""}${t.ref ? ` · **Code lu** : ${t.ref}` : ""}`, "",
+    `> RGAA ${t.critere} — ${CRIT[t.critere]?.title || ""}`, "", t.resume, "",
+    "## Ce que disent les audits", ...Object.entries(t.audits || {}).map(([k, v]) => `- ${srcNom(k)} : ${v}`), ...t.constatsAudit.map(id => `- ${id} : ${ITEM[id]?.title || ""}`), "",
+    ...(t.constatsCode.length ? ["## Constats dans le code", ...t.constatsCode.map(c => `- **${routesTxt(c.route)}** (${c.audite ? "écran audité" : "non mentionné dans l'audit"}) — ${c.constat}  \n  \`${c.fichier}:${c.ligne}\``), ""] : []),
+    ...(t.actions.length ? ["## À faire", ...t.actions.map(a => `- [ ] ${a}`), ""] : []),
+    ...(t.tests.length ? ["## Tests à effectuer", "| Test | Écran | Comment | Outil | Attendu |", "|---|---|---|---|---|", ...t.tests.map(x => `| ${x.ref} | ${routesTxt(x.ecran)} | ${x.comment.replace(/\|/g, "/")} | ${x.outil} | ${x.attendu} |`), ""] : []),
+    ...(t.acceptation.length ? ["## Critères d'acceptation", ...t.acceptation.map(a => `- ${a}`), ""] : []),
+    ...(t.liens.length ? ["## Lié", ...t.liens.map(l => `- Critère ${l.critere} : ${l.note}${l.ids.length ? " (" + l.ids.join(", ") + ")" : ""}`), ""] : []),
+    ...(tkShots(t).length ? ["## Captures de l'audit", ...tkShots(t).map(x => `- ${x.id} (${x.page}) : ${x.titre} — ${new URL(x.src, location.href).href}`)] : [])].join("\n");
+}
+document.addEventListener("click", e => {
+  const it = e.target.closest("[data-tk]"); if (it) { e.preventDefault(); TK_SEL = it.dataset.tk; history.replaceState(null, "", "#" + SPACE + "/" + (TK_VUE === "po" ? "recette" : "tickets") + "/" + TK_SEL); rTk(); if (innerWidth < 992) $("#tk-detail")?.scrollIntoView({ behavior: "smooth" }); $("#tk-detail")?.focus({ preventScroll: true }); return; }
+  const o = e.target.closest("#tk [data-open]"); if (o) openItem(o.dataset.open);
+});
+document.addEventListener("change", e => { const c = e.target.closest("[data-tktodo]"); if (c) { const [id, i] = c.dataset.tktodo.split("|"); tkS(id).todo[i] = c.checked; save(); rTk(); } });
+
+/* ---------- captures d'audit rattachées à un ticket ---------- */
+const tkRemIds = t => [...new Set([...(t.constatsAudit || []), ...(t.liens || []).flatMap(l => l.ids || [])])];
+function tkShots(t) {
+  const out = [];
+  tkRemIds(t).forEach(id => { const it = ITEM[id]; if (!it?.html) return;
+    [...it.html.matchAll(/<img src="([^"]+)"/g)].forEach(m => out.push({ src: m[1], id, page: routeDe(String(it.page || "")), titre: it.title || (it.text || "").slice(0, 90), lie: !(t.constatsAudit || []).includes(id) })); });
+  return out;
+}
+function shotsSec(t, titre) {
+  const sh = tkShots(t); if (!sh.length) return "";
+  return `<section class="tk-sec"><h4><span class="fr-icon-image-line" aria-hidden="true"></span>${titre} (${sh.length})</h4>
+    ${(() => { const li = (x, i) => `<li><button class="sh-a" data-shot="${esc(t.id)}|${i}" aria-label="Agrandir la capture ${i + 1} : ${esc(x.titre || x.id)}"><img src="${esc(x.src)}" loading="lazy" alt=""></button></li>`, N = 4;
+      return `<ul class="sh-grid">${sh.slice(0, N).map(li).join("")}</ul>${sh.length > N ? `<details class="sh-more"><summary>Voir les ${sh.length - N} autres captures</summary><ul class="sh-grid">${sh.slice(N).map((x, j) => li(x, j + N)).join("")}</ul></details>` : ""}`; })()}</section>`;
+}
+let SH = { list: [], i: 0 };
+function shShow() {
+  const x = SH.list[SH.i], d = document.getElementById("shdlg");
+  d.querySelector("img").src = x.src; d.querySelector("img").alt = `Capture de la remarque ${x.id}`;
+  d.querySelector(".shd-cap").innerHTML = `<b>${SH.i + 1} / ${SH.list.length}</b> · <button class="linkish" data-shopen="${esc(x.id)}">${esc(x.id)}</button> · <code>${esc(x.page)}</code> · ${esc(x.titre)}`;
+  d.querySelector(".shd-prev").disabled = SH.i === 0; d.querySelector(".shd-next").disabled = SH.i === SH.list.length - 1;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-shot]"); if (b) { const [id, i] = b.dataset.shot.split("|"); SH = { list: tkShots((DATA.tickets || []).find(t => t.id === id)), i: +i }; shShow(); document.getElementById("shdlg").showModal(); return; }
+  const d = document.getElementById("shdlg"); if (!d?.open) return;
+  if (e.target === d || e.target.closest(".shd-close")) d.close();
+  else if (e.target.closest(".shd-prev") && SH.i > 0) { SH.i--; shShow(); }
+  else if (e.target.closest(".shd-next") && SH.i < SH.list.length - 1) { SH.i++; shShow(); }
+  else if (e.target.closest("[data-shopen]")) { const id = e.target.closest("[data-shopen]").dataset.shopen; d.close(); openItem(id); }
+});
+document.addEventListener("keydown", e => { const n = e.target.closest?.("[data-rcnote]"); if (n && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); rcSave(n.dataset.rcnote); } });
+document.addEventListener("keydown", e => { const d = document.getElementById("shdlg"); if (!d?.open) return;
+  if (e.key === "ArrowLeft" && SH.i > 0) { SH.i--; shShow(); } if (e.key === "ArrowRight" && SH.i < SH.list.length - 1) { SH.i++; shShow(); } });
+
+const rcRouteTxt = r => r === "*" ? "Toutes les pages" : (scrLabel(r) ? `${scrLabel(r)} : ${routesTxt(r)}` : routesTxt(r));
+function rcMd(t) {
+  const scr = rcScreens(t), cell = x => String(x).replace(/\|/g, "/").replace(/\n/g, " ");
+  return [`# [RGAA ${t.critere}] ${t.titre}`, "",
+    `**Espace** : ${spLabel(t.espace)} · **Verdict** : ${TK_V[t.verdict].l}${TK_ORIG[tkOrig(t)] ? ` · **Origine** : ${TK_ORIG[tkOrig(t)][0]}` : ""}${t.priorite ? ` · **Priorité** : ${t.priorite}` : ""} · **Critère** : RGAA ${t.critere}, ${CRIT[t.critere]?.title || ""}`, "",
+    ...(t.araEnAttente ? ["> " + t.araEnAttente, ""] : []),
+    ...(t.probleme ? ["## Ce qui posait problème", "**" + t.probleme.bref + "**", "", ...t.probleme.points.map(p => "- " + p), ""] : []),
+    ...(t.probleme ? [] : ["## Ce qui posait problème", t.resume, ""]),
+    ...(scr.length ? ["## Où vérifier", ...scr.map(([r, a]) => `- ${rcRouteTxt(r)}${a ? "" : " — non mentionné dans l'audit"}${rcAcces(r) ? " — " + rcAcces(r) : ""}`), ""] : []),
+    ...(t.tests.length ? ["## Vérifications", "| # | Écran | Ce qu'il faut faire | Outil | Attendu |", "|---|---|---|---|---|", ...t.tests.map((x, i) => `| ${i + 1} | ${cell(routesTxt(x.ecran))} | ${cell(x.comment)} | ${cell(x.outil)} | ${cell(x.attendu)} |`), "", ...t.tests.map((x, i) => `- [ ] Vérification ${i + 1} OK`), ""] : []),
+    ...(t.acceptation.length ? ["## Critères d'acceptation", ...t.acceptation.map(a => `- [ ] ${a}`), ""] : []),
+    ...(tkShots(t).length ? ["## Avant correction : captures de l'audit", "_À glisser dans la page depuis l'outil de suivi (onglet Recette) :_", ...tkShots(t).map(x => `- ${x.id} (${x.page}) : ${x.titre} — ${new URL(x.src, location.href).href}`), ""] : []),
+    "## Décision de recette", "- [ ] Validé", "- [ ] Refusé : préciser ce qui reste", "", "Relu par : ", "Version testée : "].join("\n");
+}
+async function ntCopy(id, mode, btn) {
+  const t = (DATA.tickets || []).find(x => x.id === id); if (!t) return;
+  const md = (mode === "agent" ? agentMd(t) : mode === "rc" ? rcMd(t) : tkMd(t)).split("\n").map(l => l.replace(/(`[^`]*`)|(<[^<>\n]{1,80}>)/g, (m, code, tag) => code || "`" + tag + "`")).join("\n"), ok = document.getElementById(`ntok-${mode}-${id}`);
+  try { await navigator.clipboard.writeText(md); if (ok) ok.textContent = mode === "agent" ? "Copié : collez-le dans votre agent." : "Copié : collez-le dans une page Notion vide."; }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = md; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); if (ok) ok.textContent = "Copié."; }
+  setTimeout(() => { if (ok) ok.textContent = ""; }, 5000);
+}
+function notionCsv(all) {
+  const q = csvCell;
+  const H = ["Nom", "Critère", "Thème", "Espace", "Verdict", "Origine", "Priorité", "Charge", "Écrans", "Statut", "Recette", "Résumé", "Suivi RGAA"];
+  const rows = all.map(t => [`[RGAA ${t.critere}] ${t.titre}`, t.critere, `${t.critere.split(".")[0]}. ${DATA.themes[+t.critere.split(".")[0] - 1]}`, spLabel(t.espace),
+    TK_V[t.verdict].l, TK_ORIG[tkOrig(t)]?.[0] || "", t.priorite || "", t.effort || "", rcScreens(t).map(([r]) => r === "*" ? "Toutes les pages" : (scrLabel(r) || r).replace(/,/g, " ")).join(", "),
+    "À faire", RC_ST[rcSt(t)][0], t.resume, `${location.href.split("#")[0]}#${t.espace}/recette/${encodeURIComponent(t.id)}`]);
+  dl(`notion-tickets-rgaa-${SPACE}-${new Date().toISOString().slice(0, 10)}.csv`, "\ufeff" + [H, ...rows].map(r => r.map(q).join(",")).join("\n"), "text/csv");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-ntcopy]"); if (b) { const [id, mode] = b.dataset.ntcopy.split("|"); ntCopy(id, mode, b); } });
+
+/* ---------- RECETTE (vue PO / relecture) ---------- */
+// outils cités dans les tests, expliqués pour une personne qui n'est pas développeuse
+const OUTILS = [
+  [/inspecteur d'accessibilit/i, "Inspecteur d'accessibilité", "Dans Firefox : F12, onglet « Accessibilité ». Il montre ce que le lecteur d'écran reçoit pour chaque élément : son rôle (bouton, lien, titre…) et son nom."],
+  [/inspecteur|devtools|outils de développement|inspection du code|lecture du code/i, "Inspecteur du navigateur", "Faire un clic droit sur l'élément à contrôler, puis « Inspecter » (ou touche F12). Un panneau s'ouvre avec le code de l'élément surligné : on y lit ce que le test demande de vérifier, par exemple la présence de aria-hidden=\"true\". En cas de doute, faire une capture du panneau et la joindre au commentaire."],
+  [/console/i, "Console du navigateur", "Touche F12, onglet « Console ». Coller la commande indiquée dans le test (ex. document.title), puis Entrée : la réponse s'affiche juste en dessous."],
+  [/nvda/i, "NVDA", "Lecteur d'écran gratuit pour Windows (nvaccess.org). On l'utilise avec Firefox. Touches utiles : H = titre suivant, D = repère suivant, L = liste suivante, Insert+F7 = liste des titres et des liens, Tab = élément suivant."],
+  [/voiceover/i, "VoiceOver", "Lecteur d'écran intégré aux Mac (Cmd+F5) et aux iPhone (Réglages > Accessibilité > VoiceOver). On l'utilise avec Safari."],
+  [/clavier/i, "Clavier seul", "Ne pas toucher la souris : Tab pour avancer, Maj+Tab pour reculer, Entrée ou Espace pour activer, Échap pour fermer. On doit toujours voir où l'on se trouve (contour de focus) et pouvoir tout faire."],
+  [/headingsmap/i, "HeadingsMap", "Extension gratuite pour Firefox et Chrome qui affiche le plan des titres (h1, h2…) de la page, pour vérifier qu'aucun niveau ne manque."],
+  [/colour contrast|contraste/i, "Colour Contrast Analyser", "Logiciel gratuit (TPGi) : la pipette prend la couleur du texte puis celle du fond, et il donne le ratio. Il faut au moins 4,5:1 pour un texte normal, 3:1 pour un grand texte ou un bouton."],
+  [/w3c|validateur/i, "Validateur W3C", "Site validator.w3.org/nu : coller le code de la page (récupéré avec l'inspecteur : clic droit sur <html> > Copier > HTML externe) dans l'onglet « Validate by direct input »."],
+  [/arc toolkit/i, "ARC Toolkit", "Extension gratuite pour Chrome qui liste les erreurs d'accessibilité d'une page, dans un onglet des outils de développement (F12)."],
+  [/responsive|320/i, "Mode responsive", "Dans Firefox : Ctrl+Maj+M (Cmd+Option+M sur Mac). Choisir une largeur de 320 px : la page ne doit pas défiler horizontalement."],
+  [/zoom|ctrl \+/i, "Zoom", "Ctrl + (Cmd + sur Mac) jusqu'à 200 %. Dans Firefox, « Affichage > Zoom > Zoom texte seulement » agrandit le texte seul. Rien ne doit être coupé ni se chevaucher."],
+  [/aucun style|désactiver css|web developer/i, "Page sans mise en forme", "Dans Firefox : menu Affichage > Style de page > Aucun style (touche Alt pour faire apparaître le menu). L'information doit rester compréhensible."],
+  [/vocal|dragon/i, "Commande vocale", "Contrôle vocal de macOS (Réglages > Accessibilité) ou Dragon sur Windows : dire le texte visible d'un bouton doit l'activer."],
+  [/visuel|navigateur|firefox|chrome|lecture/i, "Navigateur", "Ouvrir la page et observer à l'écran ce que décrit le test."],
+];
+const outilsDe = txt => { const seen = new Set(), r = OUTILS.filter(([re, nom]) => re.test(txt) && !seen.has(nom) && seen.add(nom)); return r.length > 1 ? r.filter(([, nom]) => nom !== "Navigateur") : r; };
+// un bouton par outil reconnu : il ouvre son mode d'emploi dans une fenêtre (« Navigateur » n'en a pas besoin)
+const outilAide = txt => outilsDe(txt).filter(([, nom]) => nom !== "Navigateur").map(o => `<button type="button" class="fr-btn fr-btn--tertiary fr-btn--sm fr-icon-question-line fr-btn--icon-left" data-outil="${OUTILS.indexOf(o)}">Mode d'emploi : ${esc(o[1])}</button>`).join("");
+document.addEventListener("click", e => { const b = e.target.closest("[data-outil]"); if (!b) return; const o = OUTILS[+b.dataset.outil]; if (!o) return;
+  $("#dlg-t").textContent = o[1]; $("#dlg-b").innerHTML = `<p>${esc(o[2])}</p><button type="button" class="fr-btn fr-btn--secondary" id="outil-ok">Fermer</button>`; $("#outil-ok").onclick = () => $("#dlg").close();
+  if (!$("#dlg").open) $("#dlg").showModal(); });
+const RC_ST = { "": ["À recetter", "rc-st-todo", "fr-icon-time-line"], cours: ["En cours", "rc-st-cours", "fr-icon-refresh-line"], ok: ["Validé", "rc-st-ok", "fr-icon-check-line"], ko: ["Refusé", "rc-st-ko", "fr-icon-close-line"] };
+let SIG = [], MAJ = {}; // MAJ : date de dernière modification des entrées sans date propre ({ "tk:<ticket>": iso })
+function rModifs() {
+  const tks = Object.fromEntries((DATA.tickets || []).filter(t => t.espace === SPACE).map(t => [t.id, t])), its = Object.fromEntries(ITEMS().map(i => [i.id, i]));
+  const tkDe = crit => Object.values(tks).find(t => t.critere === crit && t.verdict !== "rien");
+  const lien = t => t ? `<a href="#${SPACE}/recette/${encodeURIComponent(t.id)}">${esc(t.critere)} · ${esc(t.titre)}</a>` : "";
+  const E = [];
+  for (const [id, v] of Object.entries(S.items || {})) { const i = its[id]; if (i && v.at) E.push({ at: v.at, qui: v.par, type: "Remarque", quoi: `${esc(id)} : ${esc(ST[v.s || "a-faire"] || v.s)}`, t: tkDe(i.crit) }); }
+  for (const [id, v] of Object.entries(S.rc || {})) { const t = tks[id]; if (t && v.at) E.push({ at: v.at, qui: v.par, type: "Ticket", quoi: esc(ETATS[tkEtat(t)]?.[0] || ""), t }); }
+  for (const [k, at] of Object.entries(MAJ)) { const t = k.startsWith("tk:") && tks[k.slice(3)]; if (!t) continue; const r = Object.values(tkS(t.id).tests || {}), n = x => r.filter(y => y === x).length;
+    if (!r.length && !tkS(t.id).par) continue; // entrée vide (ticket seulement consulté) : rien à montrer
+    E.push({ at, qui: tkS(t.id).par, type: "Vérifications", quoi: `${n("ok")} OK, ${n("ko")} KO sur ${t.tests.length}`, t }); }
+  for (const e of RC_LOG) { const t = tks[e.id]; if (t) E.push({ at: e.at, qui: e.who, type: "Note de recette", quoi: esc(e.note).replace(/\n/g, "<br>"), t }); }
+  for (const e of SIG) if (e.sp === SPACE) E.push({ at: e.at, qui: e.who, type: "Bug signalé", quoi: `<strong>${esc(e.titre)}</strong> · ${esc(e.page)}` });
+  E.sort((a, b) => b.at.localeCompare(a.at));
+  const L = E.slice(0, 200), jours = [...new Set(L.map(e => e.at.slice(0, 10)))];
+  const jour = d => new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("#modifs").innerHTML = !L.length ? `<p class="muted">Aucune modification enregistrée pour ${esc(ESP().label)}.</p>` :
+    (E.length > L.length ? `<p class="fr-text--sm">Les ${L.length} plus récentes sur ${E.length}.</p>` : "") + jours.map(d => { const du = L.filter(e => e.at.slice(0, 10) === d);
+      return `<h2 class="fr-h5 fr-mt-4w fr-mb-1w">${jour(d)} (${du.length})</h2><div class="fr-table fr-table--sm fr-mb-0"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table><caption class="fr-sr-only">Modifications du ${jour(d)}</caption>
+        <thead><tr><th scope="col">Heure</th><th scope="col">Qui</th><th scope="col">Quoi</th><th scope="col">Détail</th><th scope="col">Ticket</th></tr></thead>
+        <tbody>${du.map(e => `<tr><td>${new Date(e.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</td><td>${e.qui ? esc(e.qui) : '<span class="muted">Non renseigné</span>'}</td><td>${e.type}</td><td>${e.quoi}</td><td>${lien(e.t)}</td></tr>`).join("")}</tbody></table></div></div></div></div>`; }).join("");
+} // bugs signalés en recette, hors audit : { at, sp, titre, page, crit, desc, who }
+let RC_SEL = null, RC_F, RC_G = "theme", RC_LOG = []; // RC_F : undefined tant que le filtre par défaut n'est pas choisi, null = tous
+// filtres d'état proposés en tête de la liste des tickets : un libellé simple → les états qu'il regroupe
+const RC_GROUPES = { arecetter: ["À recetter", ["pret", "cours", "livre"]], ok: ["Validés", ["ok"]], ko: ["Refusés", ["ko"]], attente: ["Pas encore prêts", ["afaire", "dev", "preprod"]] };
+const rcDansFiltre = t => RC_F === null || RC_F === undefined || (RC_GROUPES[RC_F]?.[1] || [RC_F]).includes(tkEtat(t));
+const rcS = id => ((S.rc ??= {})[id] ??= { s: "", acc: {} });
+// état de recette déduit des vérifications : aucune = à recetter, une KO = refusé, toutes OK = validé, sinon en cours
+const rcStOf = (t, tests) => { const v = t.tests.map((_, i) => tests[i] || ""); return v.some(x => x === "ko") ? "ko" : v.length && v.every(x => x === "ok") ? "ok" : v.some(Boolean) ? "cours" : ""; };
+const rcSt = t => rcStOf(t, tkS(t.id).tests);
+// Avancement d'un ticket, du développeur au PO : à faire → en correction → prêt à recetter → en recette → validé / refusé
+const ETATS = { afaire: ["À faire", "et-afaire", "fr-icon-time-line"], dev: ["En correction", "et-dev", "fr-icon-code-s-slash-line"],
+  preprod: ["Corrigé en préprod", "et-preprod", "fr-icon-git-merge-line"], livre: ["Corrigé en prod, à recetter", "et-livre", "fr-icon-checkbox-circle-line"], pret: ["Prêt à recetter", "et-pret", "fr-icon-send-plane-line"],
+  cours: ["En recette", "et-cours", "fr-icon-refresh-line"], ok: ["Validé", "et-ok", "fr-icon-check-line"], ko: ["Refusé", "et-ko", "fr-icon-close-line"] };
+// sans action de l'équipe, l'état suit la lecture du code : toutes les remarques du critère corrigées → en préprod ou en prod
+const tkCode = t => {
+  const its = DATA.items.filter(i => !i.renvoi && (SP[t.espace]?.audits || []).includes(i.src) && i.crit === t.critere);
+  if (!its.length) return "";
+  const est = its.map(i => EST_LIVE[i.id] || {});
+  if (!est.every((x, k) => x.est === "corrige" || resolved(its[k]))) return "";
+  return est.some(x => x.horsProd) ? "preprod" : "livre";
+};
+const tkEtat = t => { const r = rcSt(t); if (r) return r; if (rcS(t.id).pret) return "pret"; return tkCode(t) || (Object.values(tkS(t.id).todo).some(Boolean) ? "dev" : "afaire"); };
+const ETAT_BADGE = { afaire: "", dev: "fr-badge--purple-glycine", preprod: "fr-badge--blue-cumulus", livre: "fr-badge--info", pret: "fr-badge--info", cours: "fr-badge--new", ok: "fr-badge--success", ko: "fr-badge--error" };
+const etatBadge = k => `<span class="fr-badge fr-badge--sm ${ETAT_BADGE[k]}${["afaire", "dev", "preprod"].includes(k) ? " fr-badge--no-icon" : ""}">${ETATS[k][0]}</span>`;
+const etatPill = t => etatBadge(tkEtat(t));
+const PRIO = { haute: 0, moyenne: 1, basse: 2 };
+// bandeau « où en est ce ticket et que faire maintenant », adapté à la vue
+function etatBar(t, vue) {
+  const e = tkEtat(t), r = rcS(t.id), d = r.pret ? new Date(r.pret).toLocaleDateString("fr-FR") : "";
+  const btn = (attr, ico, txt, cls = "") => `<button class="fr-btn fr-btn--sm ${cls} ${ico} fr-btn--icon-left" ${attr}="${esc(t.id)}">${txt}</button>`;
+  const M = vue === "dev" ? {
+    afaire: ["Personne n'a commencé ce ticket. Cochez les actions « À faire » au fur et à mesure, testez avec « Comment tester », puis signalez-le prêt.", btn("data-tkpret", "fr-icon-send-plane-line", "Prêt à recetter")],
+    dev: ["Correction en cours. Quand les actions sont faites et vos tests passent sur le site de recette, envoyez-le en recette.", btn("data-tkpret", "fr-icon-send-plane-line", "Prêt à recetter")],
+    preprod: ["La relecture du code estime toutes les remarques corrigées, mais la correction n'est pas encore en production. Vérifiez sur le site de recette, puis envoyez-le en recette.", btn("data-tkpret", "fr-icon-send-plane-line", "Prêt à recetter")],
+    livre: ["La relecture du code estime toutes les remarques corrigées en production. Envoyez-le en recette.", btn("data-tkpret", "fr-icon-send-plane-line", "Prêt à recetter")],
+    pret: [`Envoyé en recette le ${d}. Le PO va le vérifier.`, btn("data-tkunpret", "fr-icon-arrow-go-back-line", "Annuler l'envoi", "fr-btn--tertiary")],
+    cours: ["Le PO est en train de le vérifier.", ""],
+    ok: ["Validé en recette. Rien à faire.", ""],
+    ko: ["Refusé en recette : lisez les notes du PO plus bas, corrigez, puis renvoyez-le.", btn("data-tkpret", "fr-icon-send-plane-line", "Corrigé, renvoyer en recette")] }
+  : {
+    afaire: ["Pas encore corrigé : le développeur ne l'a pas envoyé en recette. Vous pouvez déjà regarder ce qui posait problème.", ""],
+    dev: ["Correction en cours côté développeur, pas encore prête à vérifier.", ""],
+    preprod: ["Corrigé dans le code d'après la relecture, mais pas encore en production : à vérifier sur le site de recette.", ""],
+    livre: ["Corrigé en production d'après la relecture du code : vous pouvez le recetter.", ""],
+    pret: [`Prêt à recetter depuis le ${d}. Faites les vérifications ci-dessous (OK ou KO), puis ajoutez une note.`, ""],
+    cours: ["Recette commencée : terminez les vérifications, puis ajoutez une note.", ""],
+    ok: ["Toutes les vérifications sont OK : ticket validé.", ""],
+    ko: ["Au moins une vérification est KO : ticket refusé. Expliquez ce qui reste dans une note, le développeur la verra.", ""] };
+  return `<div class="et-bar ${ETATS[e][1]}"><span class="et-pill ${ETATS[e][1]}"><span class="${ETATS[e][2]} fr-icon--sm" aria-hidden="true"></span> ${ETATS[e][0]}</span><p>${M[e][0]}</p>${M[e][1]}</div>`;
+}
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-tkpret]"); if (p) { const id = p.dataset.tkpret, ts = tkS(id).tests; Object.keys(ts).forEach(i => { if (ts[i] === "ko") ts[i] = ""; }); rcS(id).pret = new Date().toISOString(); save(); rTk(); return; }
+  const u = e.target.closest("[data-tkunpret]"); if (u) { delete rcS(u.dataset.tkunpret).pret; save(); rTk(); }
+});
+// étapes de test : avec boutons OK/KO pour le PO, en guide pour le développeur
+function testSteps(t, po) {
+  const ts = tkS(t.id).tests;
+  return `<div class="tk-tests">${t.tests.map((x, i) => { const k = ts[i] === "ok" || ts[i] === "ko" ? ts[i] : ""; const rs = rcRoutes(x.ecran); // seules valeurs admises : ok, ko, rien
+    return `<div class="rc-test r-${k || "todo"} ${po ? "" : "rc-test--guide"}"><span class="rc-step">${i + 1}</span><div>
+      <p class="rc-where fr-mb-1v">${rs.length === 1 && rs[0] !== "*" && scrLabel(rs[0]) ? esc(scrLabel(rs[0])) + " " : ""}${routesHtml(x.ecran)}</p>
+      <p class="fr-mb-1v">${esc(x.comment)}</p><div class="rc-outils"><span class="fr-icon-tools-line" aria-hidden="true"></span><span class="small"><strong>Outil :</strong> ${esc(x.outil)}</span>${outilAide(x.outil)}</div><p class="rc-att">Attendu : ${esc(x.attendu)}</p></div>
+      ${po ? `<div class="tk-res" role="group" aria-label="Résultat de la vérification ${i + 1}">${TK_RES.map(([kk, l]) => `<button class="${k === kk ? "on" : ""} rk-${kk || "todo"}" data-rctest="${esc(t.id)}|${i}|${kk}" aria-pressed="${k === kk}">${l}</button>`).join("")}</div>`
+        : k ? `<span class="et-pill ${k === "ok" ? "et-ok" : "et-ko"}">PO : ${k.toUpperCase()}</span>` : ""}</div>`; }).join("")}</div>`;
+}
+const rcRoutes = x => /toute|\/\*/.test(x) ? ["*"] : [...new Set((x.match(/\/[a-z0-9\-\/:]*/gi) || []).map(r => r.length > 1 ? r.replace(/\/$/, "") : r))];
+const rcAcces = () => "";
+const scrLabel = r => r === "*" ? "Toutes les pages" : DATA.pages[SPACE + ":" + r]?.label || (r === "/" ? "Accueil" : "");
+const rcScreens = t => { const m = new Map(); t.constatsCode.forEach(c => rcRoutes(c.route).forEach(r => m.set(r, m.get(r) || c.audite)));
+  t.tests.forEach(x => rcRoutes(x.ecran).forEach(r => { if (!m.has(r)) m.set(r, r === "*" || ecranAudite(r)); })); return [...m]; };
+// (vue PO : même liste que rTk)
+
+function pbHtml(t) {
+  if (!t.probleme) return `<p class="fr-mb-0">${esc(t.resume || t.titre || "")}</p>`;
+  return `<p class="fr-mb-1w"><strong>${esc(t.probleme.bref)}</strong></p><ul class="fr-mb-0">${t.probleme.points.map(p => { const i = p.indexOf(" : "); return `<li>${i > 0 ? `<strong>${esc(p.slice(0, i))}</strong> : ${esc(p.slice(i + 3))}` : esc(p)}</li>`; }).join("")}</ul>`;
+}
+const pbBref = t => t.probleme?.bref || t.resume || t.titre || "";
+function rcDetail(t) {
+  if (!t) return "";
+  const v = TK_V[t.verdict], r = rcS(t.id), st = RC_ST[rcSt(t)], ts = tkS(t.id).tests, scr = rcScreens(t);
+  const sec = (ico, title, body) => `<section class="tk-sec"><h4><span class="${ico}" aria-hidden="true"></span>${title}</h4>${body}</section>`;
+  return `${tkHeader(t)}
+    ${etatBar(t, "po")}
+    ${t.araEnAttente ? `<div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w"><p>${esc(t.araEnAttente)}</p></div>` : ""}
+    ${sec("fr-icon-error-warning-line", "Ce qui posait problème", pbHtml(t))}
+    ${shotsSec(t, "Avant correction : captures de l'audit")}
+    ${scr.length ? sec("fr-icon-eye-line", "Où vérifier", scrCols(scr, ([rt]) => `<li>${scrNom(rt)}${rcAcces(rt) ? ` <span class="muted">· ${rcAcces(rt)}</span>` : ""}</li>`) + (recetteBase() ? `<p class="scr-note"><strong>Site de recette :</strong> <a href="${esc(recetteBase())}" target="_blank" rel="noopener" title="${esc(recetteBase())} - nouvelle fenêtre">${esc(recetteBase())}</a>. Les liens ci-dessus y mènent.</p>` : "") + fauxNote(scr)) : ""}
+    ${t.tests.length ? sec("fr-icon-test-tube-line", `Vérifications (${Object.values(ts).filter(x => x === "ok").length}/${t.tests.length})`, testSteps(t, true)) : ""}
+    ${t.acceptation.length ? sec("fr-icon-checkbox-circle-line", "Critères d'acceptation", `<ul class="tk-todo">${t.acceptation.map((a, i) => `<li><input type="checkbox" id="rca-${esc(t.id)}-${i}" data-rcacc="${esc(t.id)}|${i}" ${r.acc[i] ? "checked" : ""}><label for="rca-${esc(t.id)}-${i}">${esc(a)}</label></li>`).join("")}</ul>`) : ""}
+    ${tkRemarques(t)}
+    <details class="tk-sec tk-off"><summary><span class="fr-icon-code-s-slash-line" aria-hidden="true"></span> Pour corriger : fichiers, à faire, preuves</summary>${tkDetail(t, true)}</details>
+    ${rcDecision(t)}`;
+}
+// remarques d'audit du critère, avec leur statut (remplace l'ancienne page Remarques)
+function tkRemarques(t) {
+  const its = DATA.items.filter(i => AUD().includes(i.src) && i.crit === t.critere && !i.renvoi);
+  if (!its.length) return "";
+  const done = its.filter(resolved).length, IB = { B: "fr-badge--error", M: "fr-badge--warning", m: "" };
+  const opts = sel => STATUTS.map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${v}</option>`).join("");
+  return `<section class="tk-sec tk-rem"><h4><span class="fr-icon-file-text-line" aria-hidden="true"></span>Remarques de l'audit (${done}/${its.length} traitées)</h4>
+    <div class="fr-table fr-table--no-caption fr-table--multiline fr-mb-0"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table>
+    <caption>Remarques de l'audit pour le critère ${esc(t.critere)}</caption>
+    <thead><tr><th scope="col">Page</th><th scope="col">Remarque</th><th scope="col">Statut</th></tr></thead><tbody>
+    ${its.map(i => `<tr><td>${esc(pageLabel(i.page))}<br><span class="fr-text--xs">${esc(srcNom(i.src))}</span></td>
+      <td><button type="button" class="fr-link fr-text--sm" data-open="${esc(i.id)}">${esc(i.title || (i.text || "").slice(0, 120) || i.id)}</button>
+        ${i.impact ? `<br><span class="fr-badge fr-badge--sm fr-badge--no-icon ${IB[i.impact]}">${IMP[i.impact]}</span>` : ""}</td>
+      <td><label class="fr-sr-only" for="trs-${esc(i.id)}">Statut de ${esc(i.id)}</label><select class="fr-select" id="trs-${esc(i.id)}" data-trst="${esc(i.id)}">${opts(status(i))}</select></td></tr>`).join("")}
+    </tbody></table></div></div></div></div></section>`;
+}
+document.addEventListener("change", e => { const id = e.target.dataset?.trst; if (id) { setIt(id, { s: e.target.value }); rTk(); } });
+document.addEventListener("click", e => { const o = e.target.closest(".tk-rem [data-open]"); if (o) openItem(o.dataset.open); });
+function rcDecision(t, lecture = false) {
+  const r = rcS(t.id), log = RC_LOG.filter(e => e.id === t.id);
+  if (lecture && !log.length) return "";
+  const bilan = e => { const v = Object.values(e.tests || {}); const ko = v.filter(x => x === "ok").length, k2 = v.filter(x => x === "ko").length; return `${ko} OK${k2 ? `, ${k2} KO` : ""} sur ${t.tests.length}`; };
+  return `<section class="rc-dec" aria-labelledby="rcd-${esc(t.id)}"><h4 id="rcd-${esc(t.id)}"><span class="fr-icon-chat-3-line" aria-hidden="true"></span>Notes de recette${log.length ? ` (${log.length})` : ""}</h4>
+      ${log.length ? `<ol class="rc-notes">${log.map(e => { const k = Object.hasOwn(RC_ST, e.s ?? "\n") ? e.s : rcStOf(t, e.tests || {}); return `<li class="rc-note ${RC_ST[k][1]}"><p class="rc-nh"><span class="rc-nd">${new Date(e.at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}${e.who ? " · " + esc(e.who) : ""}</span><span class="rc-nt">${RC_ST[k][0]} · ${bilan(e)}</span></p><p class="rc-nb">${esc(e.note).replace(/\n/g, "<br>")}</p></li>`; }).join("")}</ol>` : `<p class="rc-meta fr-mb-1w">Pas encore de note.</p>`}
+      ${lecture ? "" : `<div class="rc-new"><label class="fr-sr-only" for="rcn-${esc(t.id)}">Nouvelle note de recette</label>
+      <textarea class="fr-input" rows="2" id="rcn-${esc(t.id)}" data-rcnote="${esc(t.id)}" placeholder="Ajouter une note : ce qui a été testé, ce qui reste, version testée… (Ctrl+Entrée pour ajouter)">${esc(r.draft || "")}</textarea>
+      <button class="fr-btn fr-btn--sm fr-icon-add-line fr-btn--icon-left" data-rcsave="${esc(t.id)}">Ajouter la note</button></div>`}
+    </section>`;
+}
+async function rcSave(id) {
+  const t = (DATA.tickets || []).find(x => x.id === id), r = rcS(id), ta = $(`#rcn-${CSS.escape(id)}`), note = (ta?.value || "").trim();
+  if (!note) { ta?.focus(); return; }
+  const e = { id, s: rcStOf(t, tkS(id).tests), who: NOM, note, tests: { ...tkS(id).tests }, acc: { ...r.acc } };
+  let saved = { ...e, at: new Date().toISOString() };
+  if (SERVER) { try { const res = await fetch("/api/recette", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(e) }); if (!res.ok) throw 0; saved = await res.json(); } catch (x) { setSync("Commentaire non enregistré : serveur injoignable", false); return; } }
+  else (S.rcLog ??= []).push(saved);
+  RC_LOG.push(saved); r.draft = ""; save(); rRc();
+}
+/* ---------- signalements : un bug repéré en recette qui n'est dans aucun ticket. Hors audit : ne change aucun taux. ---------- */
+const sigList = () => SIG.filter(e => e.sp === SPACE).sort((a, b) => b.at.localeCompare(a.at));
+const sigCsv = () => dl(`bugs-signales-${SPACE}-${new Date().toISOString().slice(0, 10)}.csv`, "\ufeff" + [["Date", "Espace", "Page", "Problème", "Signalé par"], ...sigList().map(e => [new Date(e.at).toLocaleString("fr-FR"), spLabel(e.sp), e.page, e.desc || e.titre, e.who])].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv");
+function rSignaler(fait) {
+  const L = sigList(), ou = SERVER || GRIST_DIRECT ? "Il est visible par toute l'équipe." : "Il est gardé dans ce navigateur seulement : exportez la liste pour la transmettre.";
+  $("#sig").innerHTML = `${fait === true ? `<div class="fr-alert fr-alert--success fr-alert--sm fr-mb-3w" role="status" tabindex="-1" id="sig-ok"><p>Bug signalé. ${ou}</p></div>` : ""}
+    <form id="sig-form" class="sig-form">
+      <div class="fr-input-group"><label class="fr-label" for="sig-page">Sur quelle page ? <span class="fr-hint-text">Son nom ou son adresse</span></label><input class="fr-input" id="sig-page" required maxlength="300"></div>
+      <div class="fr-input-group"><label class="fr-label" for="sig-desc">Quel est le problème ? <span class="fr-hint-text">Ce que vous constatez, et avec quel outil (clavier, lecteur d'écran, zoom…)</span></label><textarea class="fr-input" id="sig-desc" rows="5" required maxlength="5000"></textarea></div>
+      <button class="fr-btn fr-icon-send-plane-line fr-btn--icon-left" type="submit">Signaler</button>
+      <p class="fr-hint-text fr-mt-2w fr-mb-0">${NOM ? `Signalé sous le nom « ${esc(NOM)} ».` : "Signalé sans nom."} <button type="button" class="fr-link fr-text--xs" data-qui>${NOM ? "Changer de nom" : "Indiquer mon nom"}</button></p>
+    </form>
+    <h2 class="fr-h5 fr-mt-5w fr-mb-1w">Bugs signalés sur ${esc(ESP().label)} (${L.length})</h2>
+    ${L.length ? `<ol class="rc-notes sig-liste">${L.map(e => `<li class="rc-note"><p class="rc-nh"><span class="rc-nd">${new Date(e.at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}${e.who ? " · " + esc(e.who) : ""}</span><span class="rc-nt">${esc(e.page)}${e.crit ? " · critère " + esc(e.crit) : ""}</span></p><p class="rc-nb">${esc(e.desc || e.titre).replace(/\n/g, "<br>")}</p></li>`).join("")}</ol>` : `<p class="muted">Aucun pour l'instant.</p>`}`;
+  $("#sig-form").onsubmit = ev => { ev.preventDefault(); sigSave(); };
+  if (fait === true) $("#sig-ok").focus();
+}
+async function sigSave() {
+  const page = $("#sig-page").value.trim(), desc = $("#sig-desc").value.trim();
+  if (!page || !desc) return;
+  const e = { sp: SPACE, titre: desc.split("\n")[0].slice(0, 200), page, crit: "", desc, who: NOM };
+  let saved = { ...e, at: new Date().toISOString() };
+  if (SERVER) { try { const res = await fetch("/api/signalement", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(e) }); if (!res.ok) throw 0; saved = await res.json(); } catch (x) { setSync("Signalement non enregistré : serveur injoignable", false); return; } }
+  else (S.sigLog ??= []).push(saved);
+  SIG.push(saved); save(); rSignaler(true);
+}
+/* ---------- page « Exporter » ---------- */
+function rExporter() {
+  const all = tkList(), aR = all.filter(t => RC_GROUPES.arecetter[1].includes(tkEtat(t))), nS = sigList().length;
+  const X = [
+    ["recette", `Tickets à recetter (${aR.length})`, "Une ligne par vérification à faire : écran, geste, outil, résultat attendu. CSV.", aR.length],
+    ["tous", `Tous les tickets, avec leurs vérifications (${all.length})`, "Même fichier, pour tous les tickets et leur résultat actuel. CSV.", all.length],
+    ["bilan", "Compte rendu de recette", "Une ligne par ticket : état, dernière note, vérifications OK et KO. CSV.", all.length],
+    ["sig", `Bugs signalés (${nS})`, "Les problèmes signalés hors tickets. CSV.", nS],
+    ["tickets", "Tickets pour les développeurs", "Résumé technique, actions, constats dans le code. CSV.", all.length],
+    ["md", "Tickets pour les développeurs, en texte", "Le même contenu, en Markdown.", all.length],
+    ["notion", "Base Notion", "Fichier à importer dans Notion (Importer, CSV).", all.length]];
+  $("#exp").innerHTML = `<ul class="fr-raw-list exp-liste">${X.map(([k, l, d, n]) => `<li><button type="button" class="fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left" data-exp="${k}"${n ? "" : " disabled"}>${esc(l)}</button><span class="fr-hint-text">${esc(d)}</span></li>`).join("")}</ul>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-exp]"); if (!b) return; const all = tkList(), k = b.dataset.exp;
+  if (k === "recette") EXP.recette(all.filter(t => RC_GROUPES.arecetter[1].includes(tkEtat(t))), "a-recetter"); else if (k === "tous") EXP.recette(all, "tous");
+  else if (k === "bilan") EXP.bilan(all); else if (k === "sig") sigCsv(); else if (k === "tickets") EXP.tickets(all); else if (k === "md") EXP.md(all); else if (k === "notion") notionCsv(all); });
+/* ---------- qui êtes-vous ? le nom est demandé une fois, puis joint aux notes de recette et aux signalements ---------- */
+let NOM = ""; try { NOM = (localStorage.getItem("suivi-a11y-nom") || "").slice(0, 80); } catch (e) {}
+const quiMaj = () => { $("#qui-btn").textContent = NOM ? "Changer de nom" : "Indiquer mon nom"; $("#qui-nom-aff").textContent = NOM || "Non renseigné"; $("#um-lib").textContent = (NOM ? NOM + " · " : "") + ESP().label || "Mon compte"; };
+// menu de l'en-tête : nom de la personne et espace de suivi
+const umFermer = retour => { if ($("#um-panel").hidden) return; $("#um-panel").hidden = true; $("#um-btn").setAttribute("aria-expanded", "false"); if (retour) $("#um-btn").focus(); };
+$("#um-btn").addEventListener("click", () => { const o = $("#um-panel").hidden; $("#um-panel").hidden = !o; $("#um-btn").setAttribute("aria-expanded", String(o)); });
+document.addEventListener("click", e => { if (!e.target.closest(".um") || e.target.closest("[data-qui]")) umFermer(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") umFermer(true); });
+document.querySelectorAll('input[name="space"]').forEach(r => r.addEventListener("change", () => setTimeout(() => { quiMaj(); umFermer(true); }, 0)));
+function quiOuvrir() {
+  $("#dlg-t").textContent = "Qui êtes-vous ?";
+  $("#dlg-b").innerHTML = `<form id="qui-form"><div class="fr-input-group"><label class="fr-label" for="qui-nom">Votre prénom et votre nom <span class="fr-hint-text">Il est joint à vos notes de recette et à vos signalements, visibles par l'équipe. Il est gardé dans ce navigateur.</span></label><input class="fr-input" id="qui-nom" maxlength="80" autocomplete="name" value="${esc(NOM)}"></div>
+    <ul class="fr-btns-group fr-btns-group--inline-sm"><li><button class="fr-btn" type="submit">Continuer</button></li><li><button class="fr-btn fr-btn--tertiary" type="button" id="qui-sans">Continuer sans nom</button></li></ul></form>`;
+  const fin = nom => { NOM = nom; try { localStorage.setItem("suivi-a11y-nom", NOM); sessionStorage.setItem("suivi-a11y-qui-vu", "1"); } catch (e) {} quiMaj(); $("#dlg").close(); if ($("#v-signaler.on")) rSignaler(); };
+  $("#qui-form").onsubmit = ev => { ev.preventDefault(); fin($("#qui-nom").value.trim().slice(0, 80)); };
+  $("#qui-sans").onclick = () => fin("");
+  if (!$("#dlg").open) $("#dlg").showModal(); $("#qui-nom").focus();
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-qui]")) quiOuvrir(); });
+const rcTouch = id => { rcS(id).at = new Date().toISOString(); save(); };
+document.addEventListener("click", e => {
+  if (!e.target.closest("#tk")) return;
+  const f = e.target.closest("[data-rcf]"); if (f) { const k = f.dataset.rcf; RC_F = k === "" || (RC_F === k && !f.classList.contains("fr-tag")) ? null : k; TK_SEL = null; rTk();
+    history.replaceState(null, "", "#" + SPACE + "/" + (TK_VUE === "po" ? "recette" : "tickets") + (TK_SEL ? "/" + TK_SEL : "")); $(`.tk-etats [data-rcf="${k}"]`)?.focus(); return; }
+  const x = e.target.closest("[data-rctest]"); if (x) { const [id, i, k] = x.dataset.rctest.split("|"); tkS(id).tests[i] = k; rcTouch(id); rRc(); return; }
+  const sv = e.target.closest("[data-rcsave]"); if (sv) rcSave(sv.dataset.rcsave);
+});
+document.addEventListener("change", e => {
+  const a = e.target.closest("[data-rcacc]"); if (a) { const [id, i] = a.dataset.rcacc.split("|"); rcS(id).acc[i] = a.checked; rcTouch(id); return; }
+  const n = e.target.closest("[data-rcnote]"); if (n) { rcS(n.dataset.rcnote).draft = n.value; rcTouch(n.dataset.rcnote); }
+});
+
+/* ================= GRILLE PAR CRITÈRE (détail de l'audit de référence) ================= */
+const GR_ST = { C: ["Conforme", "C"], NC: ["Non conforme", "NC"], NA: ["Non applicable", "NA"], "?": ["Non testé", "Q"] };
+const GR_ETAT = { fix: ["À contre-auditer", "FIX", "toutes les non-conformités sont estimées corrigées"], part: ["Corrigé en partie", "PART", "une partie des pages est estimée corrigée"],
+  nc: ["Non corrigé", "NC", "aucune page estimée corrigée"], ok: ["Conforme à l'audit", "C", ""], na: ["Non applicable", "NA", ""] };
+let GR_F = "nc", GR_PAGE = "", GR_OPEN = new Set();
+// état de chaque critère pour un audit : statut d'audit + estimation (code en prod et suivi) page par page
+function grStats(src) {
+  const a = DATA.audits[src]; if (!a) return [];
+  return DATA.criteria.map(c => {
+    const g = a.global[c.id] || "?", pages = a.pages.filter(p => a.grid[c.id]?.[p]);
+    const cells = pages.map(p => ({ p, s: a.grid[c.id][p][0], n: a.grid[c.id][p][1], e: cellState(src, p, c.id) }));
+    const ncs = cells.filter(x => x.s === "NC");
+    const etat = g === "C" ? "ok" : g === "NA" ? "na" : g !== "NC" ? "na" : ncs.every(x => x.e === "FIX") ? "fix" : ncs.some(x => x.e === "FIX" || x.e === "PART") ? "part" : "nc";
+    const items = DATA.items.filter(i => i.src === src && i.crit === c.id);
+    return { c, g, cells, ncs, etat, items, ticket: (DATA.tickets || []).find(t => t.espace === SPACE && t.critere === c.id) };
+  });
+}
+function rGrille() {
+  const src = REF(), a = DATA.audits[src], L = grStats(src);
+  if (!a) { $("#gr-head").innerHTML = `<p class="muted">Aucun audit pour ${esc(ESP().label)} pour l'instant.</p>`; $("#gr-side").innerHTML = $("#gr-body").innerHTML = ""; return; }
+  const pageName = p => a.sampleNames?.[p] || pageLabel(p);
+  const n = k => L.filter(x => k === "all" || (k === "nc" ? x.g === "NC" : k === "fix" ? x.etat === "fix" || x.etat === "part" : k === "c" ? x.g === "C" : x.etat === "na")).length;
+  const F = [["nc", "Non conformes"], ["fix", "À contre-auditer"], ["c", "Conformes"], ["na", "Non applicables"], ["all", "Tous"]];
+  const cpt = k => a.counts?.[k] ?? Object.values(a.global || {}).filter(g => g === { compliant: "C", notCompliant: "NC", notApplicable: "NA" }[k]).length;
+  $("#gr-head").innerHTML = `<p class="small">${[esc(a.kind || srcNom(src)), esc(a.procedure || ""), a.published || a.created ? `publié le ${frDate(a.published || a.created)}` : "", /^https?:\/\//.test(a.url || "") ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">rapport${a.type === "ara" ? " Ara" : ""}</a>` : ""].filter(Boolean).join(" · ")} ·
+      taux ${esc(a.rate ?? auditEst(src).rBase)} % (${cpt("compliant")} C, ${cpt("notCompliant")} NC, ${cpt("notApplicable")} NA)</p>
+    <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom no-print">
+      <div class="fr-col-12 fr-col-md-7"><fieldset class="fr-segmented fr-segmented--sm"><legend class="fr-segmented__legend">Afficher</legend><div class="fr-segmented__elements">
+        ${F.map(([k, l]) => `<div class="fr-segmented__element"><input value="${k}" type="radio" id="grf-${k}" name="grf"${GR_F === k ? " checked" : ""}><label class="fr-label" for="grf-${k}">${l} (${n(k)})</label></div>`).join("")}</div></fieldset></div>
+      <div class="fr-col-12 fr-col-md-3"><label class="fr-label" for="gr-page">Page de l'échantillon</label><select class="fr-select" id="gr-page"><option value="">Toutes</option>${a.pages.map(p => `<option value="${esc(p)}"${GR_PAGE === p ? " selected" : ""}>${esc(pageName(p))}</option>`).join("")}</select></div>
+      <div class="fr-col-12 fr-col-md-2"><button class="fr-btn fr-btn--sm fr-btn--tertiary fr-icon-download-line fr-btn--icon-left" id="gr-csv">Grille (CSV)</button></div>
+    </div>`;
+  const keep = x => (GR_F === "all" || (GR_F === "nc" ? x.g === "NC" : GR_F === "fix" ? x.etat === "fix" || x.etat === "part" : GR_F === "c" ? x.g === "C" : x.etat === "na"))
+    && (!GR_PAGE || x.cells.some(c => c.p === GR_PAGE && c.s !== "NA"));
+  const V = L.filter(keep);
+  $("#gr-side").innerHTML = `<p class="small fr-mb-1w"><strong>Thématiques</strong></p><ol class="gr-th">${DATA.themes.map((th, i) => {
+    const k = V.filter(x => x.c.theme === i + 1).length, nc = L.filter(x => x.c.theme === i + 1 && x.g === "NC").length;
+    return `<li><button type="button" data-grth="${i + 1}"${k ? "" : " disabled"}>${i + 1}. ${esc(th)} <span class="muted">${k}${nc ? ` · <span class="imp-B">${nc} NC</span>` : ""}</span></button></li>`; }).join("")}</ol>`;
+  const row = x => {
+    const st = GR_ST[x.g] || GR_ST["?"], e = GR_ETAT[x.etat], nRem = x.items.filter(i => !i.renvoi).length;
+    return `<details class="gr-crit" id="gr-${x.c.id.replace(".", "-")}" data-grc="${x.c.id}"${GR_OPEN.has(x.c.id) ? " open" : ""}><summary>
+      <span class="gr-num">${x.c.id}</span><span class="gr-t">${esc(x.c.title)}</span>
+      <span class="gr-tags"><span class="cc ${st[1]}">${st[0]}</span>${x.g === "NC" ? ` <span class="cc ${e[1]}" title="${esc(e[2])}">${e[0]}</span>` : ""}${nRem ? ` <span class="small muted">${nRem} remarque${nRem > 1 ? "s" : ""}</span>` : ""}${x.ticket && x.ticket.verdict !== "rien" ? ` ${etatPill(x.ticket)}` : ""}</span></summary>
+      <div class="gr-in">${GR_OPEN.has(x.c.id) ? grDetail(src, x) : ""}</div></details>`;
+  };
+  $("#gr-body").innerHTML = V.length ? DATA.themes.map((th, i) => { const xs = V.filter(x => x.c.theme === i + 1); return xs.length ? `<h2 class="fr-h4 fr-mt-4w" id="gr-th-${i + 1}">${i + 1}. ${esc(th)}</h2>${xs.map(row).join("")}` : ""; }).join("")
+    : `<p class="muted">Aucun critère pour ce filtre.</p>`;
+  $("#gr-csv").onclick = () => {
+    const H = ["Critère", "Intitulé", "Statut audit", "État estimé", "Pages NC", "Pages NC estimées corrigées", "Remarques", "Ticket", "État du ticket"];
+    const rows = L.map(x => [x.c.id, x.c.title, (GR_ST[x.g] || GR_ST["?"])[0], GR_ETAT[x.etat][0], x.ncs.map(c => pageName(c.p)).join(", "), x.ncs.filter(c => c.e === "FIX").map(c => pageName(c.p)).join(", "),
+      x.items.filter(i => !i.renvoi).length, x.ticket?.id || "", x.ticket && x.ticket.verdict !== "rien" ? ETATS[tkEtat(x.ticket)][0] : ""]);
+    dl(`grille-rgaa-${SPACE}-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + [H, ...rows].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv");
+  };
+}
+function grDetail(src, x) {
+  const a = DATA.audits[src], pageName = p => a.sampleNames?.[p] || pageLabel(p), ref = DATA.referentiel?.[x.c.id];
+  const E = { FIX: "✓ estimé corrigé", PART: "◐ en partie", NC: "✕ toujours présent", C: "", NA: "", Q: "" };
+  const cells = x.cells.filter(c => c.s !== "NA" && (!GR_PAGE || c.p === GR_PAGE)), nNA = x.cells.filter(c => c.s === "NA").length;
+  const byPage = new Map(); x.items.filter(i => !GR_PAGE || i.page === GR_PAGE).forEach(i => (byPage.get(i.page) || byPage.set(i.page, []).get(i.page)).push(i));
+  const com = Object.entries(a.comments?.[x.c.id] || {}).filter(([p]) => !GR_PAGE || p === GR_PAGE);
+  const remHtml = i => { const e = EST[i.id], es = estOf(i);
+    return `<div class="gr-rem"><p class="fr-mb-1v"><strong>${esc(i.title || "")}</strong> <span class="small muted">${i.id}</span>
+      ${i.impact ? ` <span class="fr-badge fr-badge--sm ${i.impact === "B" ? "fr-badge--error" : i.impact === "M" ? "fr-badge--warning" : ""}">${IMP[i.impact]}</span>` : ""}${i.qw ? ` <span class="fr-badge fr-badge--sm fr-badge--info">Facile à corriger</span>` : ""}</p>
+      ${i.renvoi ? "" : `<div class="small">${i.html || esc(i.text || "")}</div>`}
+      ${i.renvoi ? "" : `<p class="small gr-est est-${es}"><strong>${EST_ICO[es] || ""} ${EST_LBL[es] || es}</strong>${e?.preuve ? ` — ${esc(e.preuve)}` : ""}${e?.deploys?.length ? ` · livré en ${esc(e.deploys[0])}` : ""}</p>`}</div>`; };
+  return `<h3 class="fr-h6 fr-mt-2w">Résultat par page</h3>
+    <div class="tbl-wrap"><table class="it"><caption class="fr-sr-only">Résultat du critère ${x.c.id} par page</caption><thead><tr><th scope="col">Page</th><th scope="col">Audit</th><th scope="col">Remarques</th><th scope="col">Aujourd'hui</th></tr></thead><tbody>
+    ${cells.map(c => `<tr><th scope="row">${esc(pageName(c.p))}</th><td><span class="cc ${(GR_ST[c.s] || GR_ST["?"])[1]}">${c.s}</span></td><td>${c.n || ""}</td><td class="small">${E[c.e] || ""}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">Aucune page applicable.</td></tr>`}
+    </tbody></table></div>${nNA && !GR_PAGE ? `<p class="small muted">Non applicable sur ${nNA} page${nNA > 1 ? "s" : ""}.</p>` : ""}
+    ${byPage.size ? `<h3 class="fr-h6 fr-mt-2w">Non-conformités relevées</h3>${[...byPage].map(([p, its]) => `<h4 class="small fr-mb-1v fr-mt-2w">${esc(pageName(p))}</h4>${its.map(remHtml).join("")}`).join("")}` : ""}
+    ${com.length ? `<h3 class="fr-h6 fr-mt-2w">Commentaires de l'audit</h3>${com.map(([p, v]) => `<div class="ara-note"><p class="small fr-mb-1v"><strong>${esc(pageName(p))}</strong></p>${v.c || ""}</div>`).join("")}` : ""}
+    ${x.ticket && x.ticket.verdict !== "rien" ? `<p class="fr-mt-2w small"><strong>Ticket ${esc(x.ticket.id)}</strong> ${etatPill(x.ticket)} — ${esc(pbBref(x.ticket))} <a class="fr-link fr-link--sm" href="#${SPACE}/recette/${esc(x.ticket.id)}">Ouvrir en recette</a></p>` : ""}
+    ${ref?.tests?.length ? `<details class="fr-mt-2w"><summary class="small"><strong>Tests du référentiel RGAA 4.1.2 (${ref.tests.length})</strong></summary>${ref.tests.map(tt => `<div class="gr-test"><p class="small fr-mb-1v"><strong>${tt.id}</strong> ${esc(tt.question).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>${tt.methode?.length ? `<p class="small muted">${esc(tt.methode.join(" ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>` : ""}</div>`).join("")}</details>` : ""}`;
+}
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.matches?.("details.gr-crit")) return;
+  const id = d.dataset.grc; if (d.open) { GR_OPEN.add(id); const box = d.querySelector(".gr-in"); if (!box.innerHTML) { const src = REF(); box.innerHTML = grDetail(src, grStats(src).find(x => x.c.id === id)); } } else GR_OPEN.delete(id);
+}, true);
+document.addEventListener("change", e => {
+  if (e.target.name === "grf") { GR_F = e.target.value; rGrille(); }
+  if (e.target.id === "gr-page") { GR_PAGE = e.target.value; rGrille(); }
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-grth]"); if (b) document.getElementById("gr-th-" + b.dataset.grth)?.scrollIntoView({ behavior: "smooth" }); });
+
+/* ================= SUIVI PAR CRITÈRE (cercles) ================= */
+// un état par critère, du point de vue du PO : audit + estimation du code + avancement du ticket
+const CR_ST = {
+  nc: ["À corriger", "non conforme, rien de corrigé"], cours: ["En cours", "correction commencée ou partielle"],
+  rec: ["À recetter", "estimé corrigé ou livré, à vérifier"], ko: ["Refusé en recette", "la recette a échoué"],
+  ok: ["Validé", "corrigé et recetté"], c: ["Conforme à l'audit", "rien à faire"], na: ["Non applicable", "pas concerné"] };
+let CR_F = new Set();
+function crState(x) {
+  if (x.g === "C") return "c";
+  if (x.g !== "NC") return "na";
+  const t = x.ticket && x.ticket.verdict !== "rien" ? x.ticket : null, te = t ? tkEtat(t) : "";
+  if (te === "ok") return "ok";
+  if (te === "ko") return "ko";
+  if (x.etat === "fix" || te === "pret" || te === "cours" || te === "livre") return "rec";
+  if (x.etat === "part" || te === "dev" || te === "preprod") return "cours";
+  return "nc";
+}
+const crSrc = () => REF();
+function rSuivi() {
+  const src = crSrc(), a = DATA.audits[src];
+  $$(".cr-sp").forEach(e => e.textContent = ESP().label);
+  if (!a) { $("#cr-n").textContent = DATA.criteria.length; $("#cr-kpis").innerHTML = `<div class="fr-col-12"><p class="muted">Aucun audit pour ${esc(ESP().label)} pour l'instant.</p></div>`; $("#cr-legend").innerHTML = $("#cr-themes").innerHTML = ""; $("#cr-foot").textContent = ""; return; }
+  const L = grStats(src).map(x => ({ ...x, st: crState(x) }));
+  const AE = auditEst(src), n = k => L.filter(x => x.st === k).length, app = AE.app, base = AE.base, taux = a.rate ?? AE.rBase;
+  const est = AE.rEst, ok = pct(base + n("ok"), app), obj = typeof S.obj?.[SPACE] === "number" ? S.obj[SPACE] : 80;
+  $("#cr-n").textContent = L.length;
+  const reste = Math.max(0, Math.ceil(obj / 100 * app) - base - n("ok"));
+  const g = est - taux;
+  $("#cr-kpis").innerHTML = kpiCard({ label: "À l'audit", value: esc(taux) + " %", desc: `${base} critères conformes sur ${app}` })
+    + kpiCard({ label: "Estimé aujourd'hui", value: est + " %", main: true, delta: g ? ptsTxt(g) : "inchangé", tone: g > 0 ? "up" : g < 0 ? "down" : "",
+      desc: `Depuis l'audit. Corrigé dans le code en production, pas encore recetté` })
+    + kpiCard({ label: "Validé", value: ok + " %", desc: `${n("ok")} critère${n("ok") > 1 ? "s" : ""} corrigé${n("ok") > 1 ? "s" : ""} et recetté${n("ok") > 1 ? "s" : ""}` })
+    + kpiCard({ label: "Objectif", value: obj + " %", delta: ok >= obj ? "atteint" : `${obj - ok} pts à gagner`, tone: ok >= obj ? "up" : "info",
+      desc: `Encore ${reste} critère${reste > 1 ? "s" : ""} à faire valider` });
+  $("#cr-legend").innerHTML = Object.entries(CR_ST).filter(([k]) => n(k)).map(([k, [l, d]]) =>
+    `<li><button type="button" class="fr-tag" data-crf="${k}" aria-pressed="${CR_F.has(k)}" title="${d}"><span class="cr-dot st-${k}" aria-hidden="true"></span>${l} (${n(k)})</button></li>`).join("")
+    + (CR_F.size ? `<li><button type="button" class="fr-tag fr-icon-close-line fr-tag--icon-left" data-crf="">Tout afficher</button></li>` : "");
+  $("#cr-themes").innerHTML = DATA.themes.map((th, i) => {
+    const xs = L.filter(x => x.c.theme === i + 1), todo = xs.filter(x => ["nc", "cours", "ko"].includes(x.st)).length;
+    return `<div class="fr-col-12 fr-col-md-6 fr-col-xl-4"><div class="fr-card fr-card--sm"><div class="fr-card__body"><div class="fr-card__content">
+      <h2 class="fr-card__title">${i + 1}. ${esc(th)}</h2>
+      <div class="fr-card__desc"><ul class="cr-dots">${xs.map(x => `<li><button type="button" class="cr-dot st-${x.st}${CR_F.size && !CR_F.has(x.st) ? " dim" : ""}" data-crc="${x.c.id}"
+        aria-label="Critère ${x.c.id} : ${esc(CR_ST[x.st][0])} — ${esc(x.c.title)}" title="${x.c.id} · ${esc(CR_ST[x.st][0])}">${x.c.id}</button></li>`).join("")}</ul></div>
+      <div class="fr-card__start"><p class="fr-badge fr-badge--sm fr-badge--no-icon ${todo ? "fr-badge--error" : "fr-badge--success"}">${todo ? `${todo} à corriger` : "Rien à corriger"}</p></div>
+      </div></div></div></div>`; }).join("");
+  $("#cr-foot").textContent = `Audit ${srcNom(src)}${a.published || a.created ? ` publié le ${frDate(a.published || a.created)}` : ""}. « Estimé » vient de la lecture du code en production et des remarques marquées corrigées dans le suivi ; « Validé » de la recette des tickets.`;
+}
+function crOpen(id) {
+  const src = crSrc(), a = DATA.audits[src], x = grStats(src).find(y => y.c.id === id); if (!x) return;
+  const st = crState(x), t = x.ticket && x.ticket.verdict !== "rien" ? x.ticket : null, pn = p => a.sampleNames?.[p] || pageLabel(p);
+  const tr = x.ticket && x.ticket.verdict === "rien" ? x.ticket : null; // ticket « rien à faire » : on montre ce qui a été vérifié
+  const trHtml = tr ? `<h3 class="fr-h6 fr-mt-3w fr-mb-1w">Ce qu'on a vérifié dans le code</h3><p>${esc(tr.resume || "")}</p>
+      ${tr.validation?.note ? `<p class="fr-text--sm"><strong>Contre-vérification :</strong> ${esc(tr.validation.note.replace(/^\s*Contre-vérification\s*:\s*/i, ""))}</p>` : ""}
+      ${tr.tests?.length ? `<h3 class="fr-h6 fr-mb-1w">Comment le revérifier</h3><ul class="fr-text--sm">${tr.tests.map(z => `<li><strong>Test ${esc(z.ref)}</strong> · ${esc(z.ecran)} : ${esc(z.comment)} <em>(${esc(z.outil)})</em>. Attendu : ${esc(z.attendu)}</li>`).join("")}</ul>` : ""}
+      ${tr.acceptation?.length ? `<h3 class="fr-h6 fr-mb-1w">À surveiller</h3><ul class="fr-text--sm">${tr.acceptation.map(z => `<li>${esc(z)}</li>`).join("")}</ul>` : ""}` : "";
+  const PB = { FIX: ["fr-badge--success", "corrigé"], PART: ["fr-badge--warning", "en partie"], NC: ["fr-badge--error", "à corriger"] };
+  const nRem = x.items.filter(i => !i.renvoi).length;
+  $("#crd").innerHTML = `<div class="fr-modal__content">
+      <p class="fr-text--sm fr-mb-1v">Critère ${x.c.id} · ${x.c.theme}. ${esc(DATA.themes[x.c.theme - 1])}</p>
+      <h2 class="fr-modal__title" id="crd-title">${esc(x.c.title)}</h2>
+      <p><span class="cr-dot st-${st}" aria-hidden="true"></span><strong>${esc(CR_ST[st][0])}</strong> — ${esc(CR_ST[st][1])}</p>
+      ${x.ncs.length ? `<h3 class="fr-h6 fr-mb-1w">Pages non conformes à l'audit (${x.ncs.length})</h3>
+        ${t ? `<ul class="fr-tags-group">${x.ncs.map(c => { const b = PB[c.e] || PB.NC; return `<li><a class="fr-tag fr-tag--sm" href="#${SPACE}/recette/${encodeURIComponent(t.id)}" data-crclose title="Ouvrir le ticket ${esc(t.id)}">${esc(pn(c.p))} · ${b[1]}</a></li>`; }).join("")}</ul>`
+          : `<ul class="fr-badges-group">${x.ncs.map(c => { const b = PB[c.e] || PB.NC; return `<li><p class="fr-badge fr-badge--sm fr-badge--no-icon ${b[0]}">${esc(pn(c.p))} · ${b[1]}</p></li>`; }).join("")}</ul>`}` : ""}
+      ${t ? `<h3 class="fr-h6 fr-mt-2w fr-mb-1w">Ticket ${esc(t.id)} ${etatPill(t)}</h3>${pbHtml(t)}
+        ${nRem ? `<p class="fr-text--sm fr-mt-2w fr-mb-0">${nRem} remarque${nRem > 1 ? "s" : ""} d'audit</p>` : ""}`
+      : `<p class="fr-mb-0">${st === "c" ? "Conforme sur toutes les pages de l'échantillon : rien à faire." : st === "na" ? "Non applicable sur l'échantillon audité." : "Pas de ticket pour ce critère."}</p>${trHtml}`}
+    </div>
+    ${t ? `<div class="fr-modal__footer"><ul class="fr-btns-group fr-btns-group--right fr-btns-group--inline-lg">
+      <li><a class="fr-btn" href="#${SPACE}/recette/${encodeURIComponent(t.id)}" data-crclose>Ouvrir le ticket${st === "rec" ? " pour le recetter" : ""}</a></li>
+      <li><a class="fr-btn fr-btn--secondary" href="#${SPACE}/grille" data-crgr="${x.c.id}">Détail de l'audit</a></li></ul></div>` : ""}`;
+  const d = $("#crdlg"); d.setAttribute("aria-labelledby", "crd-title"); d.classList.add("fr-modal--opened"); if (!d.open) d.showModal();
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-crf]");
+  if (f) { const k = f.dataset.crf; if (!k) CR_F.clear(); else CR_F.has(k) ? CR_F.delete(k) : CR_F.add(k); rSuivi(); $(`[data-crf="${k}"]`)?.focus(); return; }
+  const c = e.target.closest("[data-crc]"); if (c) { crOpen(c.dataset.crc); return; }
+  const g = e.target.closest("[data-crgr]"); if (g) { GR_F = "all"; GR_OPEN.add(g.dataset.crgr); $("#crdlg").close(); setTimeout(() => document.getElementById("gr-" + g.dataset.crgr.replace(".", "-"))?.scrollIntoView(), 300); return; }
+  if (e.target.closest("[data-crclose]") || e.target.id === "crdlg" || (e.target.closest("#crdlg") && !e.target.closest(".fr-modal__body"))) $("#crdlg").close();
+});
+
+$("#crdlg").addEventListener("close", () => $("#crdlg").classList.remove("fr-modal--opened"));
+
+/* ---------- exports ---------- */
+// une cellule qui commence par = + - @ (ou une tabulation, un retour chariot) serait lue comme une formule par un tableur : on la neutralise par une apostrophe
+const csvCell = v => { const s = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+function dl(name, content, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function csvItems(list) {
+  const H = ["ID", "Audit", "Espace", "Page", "Route", "Critère", "Thématique", "Intitulé du critère", "Impact", "Quick win", "Statut", "Titre", "Description", "Fichier", "Lien rapport"];
+  const rows = list.map(i => { const c = CRIT[i.crit] || {};
+    return [i.id, srcNom(i.src), spLabel(DATA.audits[i.src]?.espace || ""), pageLabel(i.page), routeDe(i.page), i.crit, DATA.themes[(c.theme || 1) - 1], c.title, IMP[i.impact] || "", i.qw ? "oui" : "", ST[status(i)], i.title, i.text, i.file || "", DATA.audits[i.src]?.url || ""]; });
+  return "﻿" + [H, ...rows].map(r => r.map(csvCell).join(";")).join("\n");
+}
+$("#b-csv").onclick = () => dl(`rgaa-remarques-filtre-${DATA.built}.csv`, csvItems(filtered()), "text/csv");
+
+init().catch(e => { console.error(e); window.__RGAA_ECHEC?.(e); });
+</script>
+</body>
+</html>
