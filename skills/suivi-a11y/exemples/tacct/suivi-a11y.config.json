@@ -1,0 +1,16 @@
+{
+  "titre": "Suivi RGAA — TACCT (ADEME)",
+  "sites": [
+    {
+      "id": "tacct",
+      "nom": "TACCT",
+      "description": "trajectoires d'adaptation au changement climatique des territoires",
+      "prefixe": "TAC",
+      "ara": "https://ara.numerique.gouv.fr/rapport/6ZZBkg91BcH9nw0tj8Sgw",
+      "ultra11y": null,
+      "recette": "",
+      "prod": ""
+    }
+  ],
+  "partage": { "type": "aucun" }
+}

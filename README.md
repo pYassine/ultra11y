@@ -30,8 +30,8 @@ Documentation complète : **[socialgouv.github.io/ultra11y](https://socialgouv.g
 | **OpenCode** 1.x et 2.x | `npx ultra11y install --opencode` |
 | **Autres agents** | `npx skills add SocialGouv/ultra11y` (les skills seules, sans hook) |
 
-Le plugin apporte deux skills, `ultra11y` (l’audit complet) et `review-a11y` (la revue d’un
-changement), et un **hook** : avant `git commit`, `git push` ou `gh pr create`, il audite le
+Le plugin apporte trois skills, `ultra11y` (l’audit complet), `review-a11y` (la revue d’un
+changement) et `suivi-a11y` (le suivi de la mise en conformité), et un **hook** : avant `git commit`, `git push` ou `gh pr create`, il audite le
 diff et, s’il trouve un défaut, bloque la commande une fois pour que l’agent lance la revue.
 Sur Codex, `npx ultra11y install --codex` active les hooks ; `npx ultra11y status` dit ce qui
 est branché. Le couper : `SKIP_A11Y=1`, `ULTRA11Y_HOOK=off` ou `"hook": { "failOn": "off" }`
@@ -91,6 +91,38 @@ de la branche de base.
 Il installe le moteur à une version épinglée, rend l’échantillon de pages, fait arbitrer et
 contre-vérifier les critères par des agents en lecture seule, contrôle le résultat avec `check`
 et ouvre un ticket par critère non conforme. Voir [`references/ci.md`](skills/ultra11y/references/ci.md).
+
+**5. Suivre la mise en conformité.** Une fois l’audit fait, la skill `suivi-a11y` tient le
+suivi dans le temps, pour un ou plusieurs sites. Dans l’agent : « mets en place le suivi RGAA ».
+Elle demande combien de sites sont concernés et, pour chacun, s’il existe un **rapport Ara**
+(l’audit humain) ou un audit ultra11y, puis construit :
+
+- un **site de suivi** statique : critères, un ticket par critère à corriger, recette par une
+  auditrice ou un PO (vérifications OK/KO, notes, bugs signalés), dernières modifications,
+  exports ;
+- un **rapport de suivi daté par site**, en Markdown et en HTML imprimable.
+
+L’audit de référence d’un site fait foi : son rapport Ara s’il existe, sinon son audit
+ultra11y. Aucun constat outillé ne reclasse ce qu’il a jugé, et son taux ne change que si
+l’audit change. Le suivi affiche à côté une *estimation* et ce qui est *validé en recette*,
+toujours nommés comme tels.
+
+```sh
+SUIVI="node skills/suivi-a11y/scripts/suivi.mjs"
+$SUIVI init --exemple   # dans un dossier vide : un projet fictif complet à deux sites
+$SUIVI exemples         # les autres exemples : des projets réels, à partir de leurs rapports Ara publics
+$SUIVI serve            # le suivi en local, http://127.0.0.1:4310
+$SUIVI rapport          # un rapport de suivi par site, dans rapports/
+```
+
+L’outil est sans dépendance (Node ≥ 20) et se lance depuis le dossier de suivi. Voir
+[`skills/suivi-a11y/SKILL.md`](skills/suivi-a11y/SKILL.md) et ses références :
+[`onboarding`](skills/suivi-a11y/references/onboarding.md),
+[`sources`](skills/suivi-a11y/references/sources.md),
+[`tickets`](skills/suivi-a11y/references/tickets.md),
+[`recette`](skills/suivi-a11y/references/recette.md),
+[`rapports`](skills/suivi-a11y/references/rapports.md),
+[`publication`](skills/suivi-a11y/references/publication.md).
 
 **Ce que le navigateur enregistre.** Sur chaque page mesurée et chaque étape de parcours, le
 scan garde l’arbre d’accessibilité (`axtree.json`), ce qu’un lecteur d’écran annoncerait à
@@ -174,6 +206,7 @@ pnpm run build            # moteur (scripts/ultra11y.mjs) et bibliothèque (dist
 pnpm run check:build      # chaque artefact commité se reconstruit à l’identique
 pnpm run build:site       # régénère les chiffres du site (site/)
 pnpm run build:pack:rgaa  # reconstruit le paquet RGAA depuis la source DINUM
+pnpm run build:suivi      # référentiel et projet d’exemple de la skill suivi-a11y
 ```
 
 Les versions sont publiées par semantic-release à chaque push sur `main`, selon les

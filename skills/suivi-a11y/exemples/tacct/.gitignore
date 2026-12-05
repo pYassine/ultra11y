@@ -1,0 +1,5 @@
+# site construit et clés : jamais versionnés
+public/
+.env
+*.token
+.DS_Store

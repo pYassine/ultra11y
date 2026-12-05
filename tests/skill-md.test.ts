@@ -13,7 +13,7 @@ import { ALL_RULES } from "../src/rules/registry.js";
 // that their docs never drift from the CLI they describe.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
-const SKILL_NAMES = ["review-a11y", "ultra11y"];
+const SKILL_NAMES = ["review-a11y", "suivi-a11y", "ultra11y"];
 const REFS_DIR = join(ROOT, "skills/ultra11y", "references");
 
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string };
@@ -29,7 +29,7 @@ const refFiles = readdirSync(REFS_DIR).filter((f) => f.endsWith(".md"));
 const refBodies = Object.fromEntries(refFiles.map((f) => [f, readFileSync(join(REFS_DIR, f), "utf8")]));
 
 describe("the skills are installable", () => {
-  it("ships exactly the two skills", () => {
+  it("ships exactly the three skills", () => {
     expect(readdirSync(join(ROOT, "skills")).sort()).toEqual(SKILL_NAMES);
   });
 
@@ -141,6 +141,9 @@ describe("skill docs stay in sync with the CLI", () => {
       "--sandbox",
       "--ask-for-approval",
       "--log-denials",
+      // suivi-a11y's own tool (skills/suivi-a11y/scripts/suivi.mjs), cited by the README.
+      // tests/suivi-a11y.test.ts holds its docs to its own --help the same way.
+      "--exemple",
     ]);
     for (const f of flags) {
       if (removed.has(f) || foreign.has(f)) continue;

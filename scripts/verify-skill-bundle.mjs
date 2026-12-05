@@ -73,6 +73,10 @@ existsSync(join(root, "SKILL.md"))
 const rootEngine = join(root, engine);
 if (!existsSync(rootEngine)) bad(`missing ${engine} at repo root — run \`pnpm run build\``);
 
+// Skills that do not embed the engine, with the files their own tool needs to run once copied alone.
+const OWN_TOOL = {
+  "suivi-a11y": ["scripts/suivi.mjs", "scripts/app/template.html", "scripts/lib/rgaa-criteres.json", "exemples/valmont/suivi-a11y.config.json"],
+};
 const skillNames = readdirSync(join(root, "skills")).filter((d) => statSync(join(root, "skills", d)).isDirectory());
 if (skillNames.length === 0) bad("skills/ contains no skill directory");
 
@@ -121,6 +125,12 @@ for (const name of skillNames) {
     for (const ref of mentioned) existsSync(join(skillDir, ref)) ? ok(`mentioned ${ref} exists`) : bad(`skills/${name}: ${ref} is mentioned in SKILL.md but missing from the package`);
     for (const f of readdirSync(refsDir).filter((f) => f.endsWith(".md"))) raw.includes(`references/${f}`) ? null : bad(`skills/${name}: references/${f} exists but SKILL.md never mentions it`);
     ok(`references/ present (${readdirSync(refsDir).filter((f) => f.endsWith(".md")).length} playbooks)`);
+  }
+
+  // 4b. A skill that ships its own tool instead of the engine (suivi-a11y) must carry that tool whole.
+  if (OWN_TOOL[name]) {
+    for (const f of OWN_TOOL[name]) existsSync(join(skillDir, f)) ? ok(`own tool file ${f} present`) : bad(`missing skills/${name}/${f} — the skill would install without its tool`);
+    continue;
   }
 
   // 4. The embedded engine is byte-identical to the committed root bundle.

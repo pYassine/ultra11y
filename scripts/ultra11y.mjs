@@ -64943,11 +64943,12 @@ function bundledOpencodePlugin() {
 }
 function copySkillsInto(source, dest) {
   const out = [];
-  for (const name of ["ultra11y", "review-a11y"]) {
+  const fresh = { "suivi-a11y": ["SKILL.md", join27("scripts", "suivi.mjs"), join27("scripts", "app", "template.html")] };
+  for (const name of ["ultra11y", "review-a11y", "suivi-a11y"]) {
     const from = join27(source, name);
     if (!existsSync29(from)) continue;
     const to = join27(dest, name);
-    const same = ["SKILL.md", join27("scripts", "ultra11y.mjs")].every((f2) => {
+    const same = (fresh[name] ?? ["SKILL.md", join27("scripts", "ultra11y.mjs")]).every((f2) => {
       const a2 = join27(from, f2);
       const b = join27(to, f2);
       try {

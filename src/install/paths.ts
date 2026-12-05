@@ -108,11 +108,13 @@ export function bundledOpencodePlugin(): string | null {
  *  than a symlink so the skill survives the source being moved or an npx cache pruned. */
 export function copySkillsInto(source: string, dest: string): Array<{ path: string; changed: boolean }> {
   const out: Array<{ path: string; changed: boolean }> = [];
-  for (const name of ["ultra11y", "review-a11y"]) {
+  // suivi-a11y carries no engine: its own entry script and page are what go stale on an upgrade.
+  const fresh: Record<string, string[]> = { "suivi-a11y": ["SKILL.md", join("scripts", "suivi.mjs"), join("scripts", "app", "template.html")] };
+  for (const name of ["ultra11y", "review-a11y", "suivi-a11y"]) {
     const from = join(source, name);
     if (!existsSync(from)) continue;
     const to = join(dest, name);
-    const same = ["SKILL.md", join("scripts", "ultra11y.mjs")].every((f) => {
+    const same = (fresh[name] ?? ["SKILL.md", join("scripts", "ultra11y.mjs")]).every((f) => {
       const a = join(from, f);
       const b = join(to, f);
       try {

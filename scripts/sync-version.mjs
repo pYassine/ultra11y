@@ -40,6 +40,7 @@ edit("src/types.ts", (s) => s.replace(/(export const VERSION = ")[^"]+(";)/, `$1
 // `version:` — verify-skill-bundle.mjs also asserts the shape.
 edit("skills/ultra11y/SKILL.md", setVersionField);
 edit("skills/review-a11y/SKILL.md", setVersionField);
+edit("skills/suivi-a11y/SKILL.md", setVersionField);
 
 // The plugin manifests — what carries the automatic-review hook. A stale version here is
 // what makes an installed plugin report the wrong engine, so every harness's manifest is

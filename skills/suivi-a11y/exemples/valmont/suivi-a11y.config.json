@@ -1,0 +1,30 @@
+{
+  "titre": "Suivi RGAA — commune de Valmont (exemple fictif)",
+  "sites": [
+    {
+      "id": "demarches",
+      "nom": "Démarches en ligne",
+      "description": "démarches administratives des habitants",
+      "prefixe": "DEM",
+      "ara": "EXEMPLEvalmontDemarches01",
+      "ultra11y": null,
+      "recette": "https://demarches-recette.valmont.example",
+      "prod": "https://demarches.valmont.example",
+      "depot": ""
+    },
+    {
+      "id": "agenda",
+      "nom": "Agenda",
+      "description": "agenda des événements de la commune",
+      "prefixe": "AGE",
+      "ara": null,
+      "ultra11y": "sources/ultra11y/agenda",
+      "recette": "https://agenda-recette.valmont.example",
+      "prod": "https://agenda.valmont.example",
+      "depot": ""
+    }
+  ],
+  "partage": {
+    "type": "aucun"
+  }
+}

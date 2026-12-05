@@ -51,6 +51,9 @@ jobs:
       - name: Build is reproducible (committed bundles up to date)
         run: pnpm run check:build # tsup && copy-bundle && git diff --exit-code over both bundles
 
+      - name: suivi-a11y — référentiel embarqué à jour
+        run: pnpm run check:suivi
+
       - name: Test (with coverage)
         run: pnpm run test:coverage
 

@@ -1,0 +1,11 @@
+{
+ "id": "EXEMPLEvalmontDemarches01",
+ "procedure": "Démarches en ligne de Valmont (exemple fictif)",
+ "importe": "2026-03-21T08:00:00.000Z",
+ "captures": {
+  "total": 0,
+  "telechargees": 0,
+  "dejaPresentes": 0,
+  "echecs": []
+ }
+}

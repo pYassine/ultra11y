@@ -25,6 +25,7 @@
           "src/types.ts",
           "skills/ultra11y/SKILL.md",
           "skills/review-a11y/SKILL.md",
+          "skills/suivi-a11y/SKILL.md",
           ".claude-plugin/plugin.json",
           ".claude-plugin/marketplace.json",
           ".codex-plugin/plugin.json",

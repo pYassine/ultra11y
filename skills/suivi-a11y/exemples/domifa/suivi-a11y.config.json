@@ -1,0 +1,26 @@
+{
+  "titre": "Suivi RGAA — DomiFa et Mon DomiFa",
+  "sites": [
+    {
+      "id": "domifa",
+      "nom": "DomiFa",
+      "description": "application des structures domiciliataires",
+      "prefixe": "DOM",
+      "ara": "https://ara.numerique.gouv.fr/rapport/pB1YPgPNy5lyZEjhQUOHH",
+      "ultra11y": null,
+      "recette": "",
+      "prod": "https://domifa.fabrique.social.gouv.fr"
+    },
+    {
+      "id": "mon-domifa",
+      "nom": "Mon DomiFa",
+      "description": "portail des personnes domiciliées",
+      "prefixe": "MON",
+      "ara": "https://ara.numerique.gouv.fr/rapport/ZX0P55eVBZ2BJweJXBtGO",
+      "ultra11y": null,
+      "recette": "",
+      "prod": "https://mon-domifa.fabrique.social.gouv.fr"
+    }
+  ],
+  "partage": { "type": "aucun" }
+}

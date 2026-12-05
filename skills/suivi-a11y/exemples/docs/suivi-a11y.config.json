@@ -1,0 +1,16 @@
+{
+  "titre": "Suivi RGAA — Docs (La Suite numérique)",
+  "sites": [
+    {
+      "id": "docs",
+      "nom": "Docs",
+      "description": "éditeur de documents collaboratif de La Suite numérique",
+      "prefixe": "DOC",
+      "ara": "https://ara.numerique.gouv.fr/rapport/NQm_a0q0oJUVhg9_jVjUE",
+      "ultra11y": null,
+      "recette": "",
+      "prod": ""
+    }
+  ],
+  "partage": { "type": "aucun" }
+}

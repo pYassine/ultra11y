@@ -1,0 +1,6535 @@
+{
+ "consultUniqueId": "EXEMPLEvalmontDemarches01",
+ "procedureName": "Démarches en ligne de Valmont (exemple fictif)",
+ "procedureUrl": "https://demarches.valmont.example/",
+ "auditType": "FULL",
+ "creationDate": "2026-03-02T09:00:00.000Z",
+ "publishDate": "2026-03-20T09:00:00.000Z",
+ "updateDate": "2026-03-20T09:00:00.000Z",
+ "notes": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Rapport inventé pour l'exemple de la skill suivi-a11y. Il reprend la forme d'un rapport Ara, pas le contenu d'un audit réel.\"}]}]}",
+ "criteriaCount": {
+  "total": 106,
+  "compliant": 69,
+  "notCompliant": 10,
+  "notApplicable": 27,
+  "applicable": 79,
+  "blocking": 3
+ },
+ "accessibilityRate": 87,
+ "context": {
+  "samples": [
+   {
+    "id": 1,
+    "order": -1,
+    "number": 1,
+    "name": "Éléments transverses",
+    "url": ""
+   },
+   {
+    "id": 2,
+    "order": 0,
+    "number": 2,
+    "name": "Accueil",
+    "url": "https://demarches.valmont.example/"
+   },
+   {
+    "id": 3,
+    "order": 1,
+    "number": 3,
+    "name": "Connexion",
+    "url": "https://demarches.valmont.example/connexion"
+   },
+   {
+    "id": 4,
+    "order": 2,
+    "number": 4,
+    "name": "Demande d'acte d'état civil",
+    "url": "https://demarches.valmont.example/etat-civil/demande"
+   },
+   {
+    "id": 5,
+    "order": 3,
+    "number": 5,
+    "name": "Suivi de mes demandes",
+    "url": "https://demarches.valmont.example/mes-demandes"
+   },
+   {
+    "id": 6,
+    "order": 4,
+    "number": 6,
+    "name": "Contact",
+    "url": "https://demarches.valmont.example/contact"
+   }
+  ],
+  "tools": [
+   "NVDA",
+   "Colour Contrast Analyser"
+  ],
+  "environments": [
+   {
+    "platform": "Ordinateur",
+    "operatingSystem": "Windows 11",
+    "assistiveTechnology": "NVDA",
+    "browser": "Firefox"
+   }
+  ]
+ },
+ "results": [
+  {
+   "id": 1,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 2,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 1,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 101,
+     "title": "Carte des services sans alternative",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : L'image de la carte des services municipaux n'a pas d'alternative textuelle : son contenu n'est pas restitué.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Décrire dans l'alternative ce que montre la carte, ou proposer la liste des services à côté.\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 4,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 5,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 6,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 7,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 8,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 9,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 10,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 11,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 12,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 13,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 14,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 15,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 16,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 17,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 18,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 19,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 20,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 21,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 22,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 23,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 24,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 25,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 26,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 27,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 28,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 29,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 30,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 31,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 32,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 33,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 34,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 35,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 36,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 37,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 38,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 39,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 40,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 41,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 42,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 43,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 44,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 45,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 46,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 47,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 48,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 49,
+   "pageId": 1,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 50,
+   "pageId": 2,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 51,
+   "pageId": 3,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 52,
+   "pageId": 4,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 53,
+   "pageId": 5,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 54,
+   "pageId": 6,
+   "topic": 1,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 55,
+   "pageId": 1,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 56,
+   "pageId": 2,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 57,
+   "pageId": 3,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 58,
+   "pageId": 4,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 59,
+   "pageId": 5,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 60,
+   "pageId": 6,
+   "topic": 2,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 61,
+   "pageId": 1,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 62,
+   "pageId": 2,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 63,
+   "pageId": 3,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 64,
+   "pageId": 4,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 65,
+   "pageId": 5,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 66,
+   "pageId": 6,
+   "topic": 2,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 67,
+   "pageId": 1,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 68,
+   "pageId": 2,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 69,
+   "pageId": 3,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 70,
+   "pageId": 4,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 71,
+   "pageId": 5,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 72,
+   "pageId": 6,
+   "topic": 3,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 73,
+   "pageId": 1,
+   "topic": 3,
+   "criterium": 2,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 102,
+     "title": "Liens du pied de page peu contrastés",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Les liens du pied de page sont gris clair sur fond blanc, avec un rapport de contraste de 3,1:1.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Atteindre un rapport d'au moins 4,5:1.\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "pageId": 2,
+   "topic": 3,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 75,
+   "pageId": 3,
+   "topic": 3,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 76,
+   "pageId": 4,
+   "topic": 3,
+   "criterium": 2,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 103,
+     "title": "Texte d'aide peu contrasté",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Le texte d'aide sous le champ « Date de l'acte » a un rapport de contraste de 3,8:1.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Atteindre un rapport d'au moins 4,5:1.\"}]}]}",
+     "userImpact": "MINOR",
+     "quickWin": true
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "pageId": 5,
+   "topic": 3,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 78,
+   "pageId": 6,
+   "topic": 3,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 79,
+   "pageId": 1,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 80,
+   "pageId": 2,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 81,
+   "pageId": 3,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 82,
+   "pageId": 4,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 83,
+   "pageId": 5,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 84,
+   "pageId": 6,
+   "topic": 3,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 85,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 86,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 87,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 88,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 89,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 90,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 91,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 92,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 93,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 94,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 95,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 96,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 97,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 98,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 99,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 100,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 101,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 102,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 103,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 104,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 105,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 106,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 107,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 108,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 109,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 110,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 111,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 112,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 113,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 114,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 115,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 116,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 117,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 118,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 119,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 120,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 121,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 122,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 123,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 124,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 125,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 126,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 127,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 128,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 129,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 130,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 131,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 132,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 133,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 134,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 135,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 136,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 137,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 138,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 139,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 140,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 141,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 142,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 143,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 144,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 145,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 146,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 147,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 148,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 149,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 150,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 151,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 152,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 153,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 154,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 155,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 156,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 157,
+   "pageId": 1,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 158,
+   "pageId": 2,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 159,
+   "pageId": 3,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 160,
+   "pageId": 4,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 161,
+   "pageId": 5,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 162,
+   "pageId": 6,
+   "topic": 4,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 163,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 164,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 165,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 166,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 167,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 168,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 169,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 170,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 171,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 172,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 173,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 174,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 175,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 176,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 177,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 178,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 179,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 180,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 181,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 182,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 183,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 184,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 185,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 186,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 187,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 188,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 189,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 190,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 191,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 192,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 193,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 194,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 195,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 196,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 197,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 198,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 199,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 200,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 201,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 202,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 203,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 204,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 205,
+   "pageId": 1,
+   "topic": 5,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 206,
+   "pageId": 2,
+   "topic": 5,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 207,
+   "pageId": 3,
+   "topic": 5,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 208,
+   "pageId": 4,
+   "topic": 5,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 209,
+   "pageId": 5,
+   "topic": 5,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 210,
+   "pageId": 6,
+   "topic": 5,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 211,
+   "pageId": 1,
+   "topic": 6,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 212,
+   "pageId": 2,
+   "topic": 6,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 213,
+   "pageId": 3,
+   "topic": 6,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 214,
+   "pageId": 4,
+   "topic": 6,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 215,
+   "pageId": 5,
+   "topic": 6,
+   "criterium": 1,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 104,
+     "title": "Liens « Voir » identiques",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Chaque ligne du tableau des demandes porte un lien « Voir », sans rien qui distingue les demandes entre elles.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Compléter l'intitulé : « Voir la demande n° 2026-0412 ».\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 216,
+   "pageId": 6,
+   "topic": 6,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 217,
+   "pageId": 1,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 218,
+   "pageId": 2,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 219,
+   "pageId": 3,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 220,
+   "pageId": 4,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 221,
+   "pageId": 5,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 222,
+   "pageId": 6,
+   "topic": 6,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 223,
+   "pageId": 1,
+   "topic": 7,
+   "criterium": 1,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 105,
+     "title": "Menu du compte mal restitué",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Le bouton qui ouvre le menu du compte n'indique pas s'il est ouvert ou fermé.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Indiquer l'état du bouton avec aria-expanded.\"}]}]}",
+     "userImpact": "BLOCKING",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "pageId": 2,
+   "topic": 7,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 225,
+   "pageId": 3,
+   "topic": 7,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 226,
+   "pageId": 4,
+   "topic": 7,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 227,
+   "pageId": 5,
+   "topic": 7,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 228,
+   "pageId": 6,
+   "topic": 7,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 229,
+   "pageId": 1,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 230,
+   "pageId": 2,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 231,
+   "pageId": 3,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 232,
+   "pageId": 4,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 233,
+   "pageId": 5,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 234,
+   "pageId": 6,
+   "topic": 7,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 235,
+   "pageId": 1,
+   "topic": 7,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 236,
+   "pageId": 2,
+   "topic": 7,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 237,
+   "pageId": 3,
+   "topic": 7,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 238,
+   "pageId": 4,
+   "topic": 7,
+   "criterium": 3,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 106,
+     "title": "Sélecteur de date inutilisable au clavier",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Le calendrier du champ « Date de l'acte » ne peut pas être parcouru au clavier.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Rendre le calendrier utilisable au clavier, ou autoriser la saisie directe.\"}]}]}",
+     "userImpact": "BLOCKING",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 239,
+   "pageId": 5,
+   "topic": 7,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 240,
+   "pageId": 6,
+   "topic": 7,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 241,
+   "pageId": 1,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 242,
+   "pageId": 2,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 243,
+   "pageId": 3,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 244,
+   "pageId": 4,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 245,
+   "pageId": 5,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 246,
+   "pageId": 6,
+   "topic": 7,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 247,
+   "pageId": 1,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 248,
+   "pageId": 2,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 249,
+   "pageId": 3,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 250,
+   "pageId": 4,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 251,
+   "pageId": 5,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 252,
+   "pageId": 6,
+   "topic": 7,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 253,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 254,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 255,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 256,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 257,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 258,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 259,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 260,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 261,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 262,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 263,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 264,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 265,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 266,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 267,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 268,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 269,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 270,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 271,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 272,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 273,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 274,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 275,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 276,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 277,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 278,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 279,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 280,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 281,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 282,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 283,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 284,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 285,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 286,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 287,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 288,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 289,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 290,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 291,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 292,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 293,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 294,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 295,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 296,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 297,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 298,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 299,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 300,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 301,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 302,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 9,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 107,
+     "title": "Paragraphes vides",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Des paragraphes vides servent à espacer les blocs de la page d'accueil.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Gérer les espacements en CSS.\"}]}]}",
+     "userImpact": "MINOR",
+     "quickWin": true
+    }
+   ]
+  },
+  {
+   "id": 303,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 304,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 305,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 306,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 307,
+   "pageId": 1,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 308,
+   "pageId": 2,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 309,
+   "pageId": 3,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 310,
+   "pageId": 4,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 311,
+   "pageId": 5,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 312,
+   "pageId": 6,
+   "topic": 8,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 313,
+   "pageId": 1,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 314,
+   "pageId": 2,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 315,
+   "pageId": 3,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 316,
+   "pageId": 4,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 317,
+   "pageId": 5,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 318,
+   "pageId": 6,
+   "topic": 9,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 319,
+   "pageId": 1,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 320,
+   "pageId": 2,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 321,
+   "pageId": 3,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 322,
+   "pageId": 4,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 323,
+   "pageId": 5,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 324,
+   "pageId": 6,
+   "topic": 9,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 325,
+   "pageId": 1,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 326,
+   "pageId": 2,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 327,
+   "pageId": 3,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 328,
+   "pageId": 4,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 329,
+   "pageId": 5,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 330,
+   "pageId": 6,
+   "topic": 9,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 331,
+   "pageId": 1,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 332,
+   "pageId": 2,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 333,
+   "pageId": 3,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 334,
+   "pageId": 4,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 335,
+   "pageId": 5,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 336,
+   "pageId": 6,
+   "topic": 9,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 337,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 338,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 339,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 340,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 341,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 342,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 343,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 344,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 345,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 346,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 347,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 348,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 349,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 350,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 351,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 352,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 353,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 354,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 355,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 356,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 357,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 358,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 359,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 360,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 361,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 362,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 363,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 364,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 365,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 366,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 367,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 368,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 369,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 370,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 371,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 372,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 373,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 7,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 108,
+     "title": "Focus invisible dans le menu",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : La prise de focus n'est pas visible sur les entrées du menu principal.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Conserver un indicateur de focus visible.\"}]}]}",
+     "userImpact": "BLOCKING",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 375,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 376,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 377,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 378,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 379,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 380,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 381,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 382,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 383,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 384,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 385,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 386,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 387,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 388,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 389,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 390,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 391,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 392,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 393,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 394,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 395,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 396,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 397,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 398,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 399,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 400,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 401,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 402,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 403,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 404,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 405,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 406,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 407,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 408,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 409,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 410,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 411,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 412,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 413,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 414,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 415,
+   "pageId": 1,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 416,
+   "pageId": 2,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 417,
+   "pageId": 3,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 418,
+   "pageId": 4,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 419,
+   "pageId": 5,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 420,
+   "pageId": 6,
+   "topic": 10,
+   "criterium": 14,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 421,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 422,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 423,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 424,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 425,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 426,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 1,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 109,
+     "title": "Champ « Objet » sans étiquette",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : La liste déroulante de l'objet du message n'a pas d'étiquette.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Associer une étiquette visible à la liste.\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 427,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 428,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 429,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 430,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 431,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 432,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 433,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 434,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 435,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 436,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 437,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 438,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 439,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 440,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 441,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 442,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 443,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 444,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 445,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 446,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 447,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 448,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 449,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 450,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 451,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 452,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 453,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 454,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 455,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 456,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 457,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 458,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 459,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 460,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 461,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 462,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 463,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 464,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 465,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 466,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 467,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 468,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 469,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 470,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 471,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 472,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 473,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 474,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 475,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 476,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 477,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 10,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 110,
+     "title": "Erreur de connexion non reliée",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Le message « Identifiant ou mot de passe incorrect » n'est pas relié aux champs.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Relier le message aux champs concernés.\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 478,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 10,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 111,
+     "title": "Champs obligatoires non signalés",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Rien n'indique que « Nom de naissance » et « Date de l'acte » sont obligatoires avant l'envoi.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Signaler les champs obligatoires dans leur étiquette.\"}]}]}",
+     "userImpact": "MAJOR",
+     "quickWin": false
+    }
+   ]
+  },
+  {
+   "id": 479,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 480,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 481,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 482,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 483,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 484,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 485,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 486,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 487,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 488,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 489,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 490,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 491,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 492,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 12,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 493,
+   "pageId": 1,
+   "topic": 11,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 494,
+   "pageId": 2,
+   "topic": 11,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 495,
+   "pageId": 3,
+   "topic": 11,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 496,
+   "pageId": 4,
+   "topic": 11,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 497,
+   "pageId": 5,
+   "topic": 11,
+   "criterium": 13,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 498,
+   "pageId": 6,
+   "topic": 11,
+   "criterium": 13,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 499,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 500,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 501,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 502,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 503,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 504,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 505,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 506,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 507,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 508,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 509,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 510,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 511,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 512,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 513,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 514,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 515,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 516,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 517,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 518,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 519,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 520,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 521,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 522,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 523,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 524,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 525,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 526,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 527,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 528,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 529,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 6,
+   "status": "NOT_COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": [
+    {
+     "id": 112,
+     "title": "Zone de recherche sans repère",
+     "comment": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Description : Le moteur de recherche de l'en-tête n'est pas dans une région identifiable.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Résultat attendu : Placer la recherche dans une région role=\\\"search\\\".\"}]}]}",
+     "userImpact": "MINOR",
+     "quickWin": true
+    }
+   ]
+  },
+  {
+   "id": 530,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 531,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 532,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 533,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 534,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 535,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 536,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 537,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 538,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 539,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 540,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 7,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 541,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 542,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 543,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 544,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 545,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 546,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 8,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 547,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 548,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 549,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 550,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 551,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 552,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 9,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 553,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 554,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 555,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 556,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 557,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 558,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 10,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 559,
+   "pageId": 1,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 560,
+   "pageId": 2,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 561,
+   "pageId": 3,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 562,
+   "pageId": 4,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 563,
+   "pageId": 5,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 564,
+   "pageId": 6,
+   "topic": 12,
+   "criterium": 11,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 565,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 1,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 566,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 567,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 568,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 569,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 570,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 1,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 571,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 2,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 572,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 573,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 574,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 575,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 576,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 2,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 577,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 3,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 578,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 579,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 580,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 581,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 582,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 3,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 583,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 4,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 584,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 585,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 586,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 587,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 588,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 4,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 589,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 5,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 590,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 591,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 592,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 593,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 594,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 5,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 595,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 6,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 596,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 597,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 598,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 599,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 600,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 6,
+   "status": "COMPLIANT",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 601,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 602,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 603,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 604,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 605,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 606,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 7,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 607,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 608,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 609,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 610,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 611,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 612,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 8,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 613,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 614,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 615,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 616,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 617,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 618,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 9,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 619,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 620,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 621,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 622,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 623,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 624,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 10,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 625,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 626,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 627,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 628,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 629,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 630,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 11,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 631,
+   "pageId": 1,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 632,
+   "pageId": 2,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 633,
+   "pageId": 3,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 634,
+   "pageId": 4,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 635,
+   "pageId": 5,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  },
+  {
+   "id": 636,
+   "pageId": 6,
+   "topic": 13,
+   "criterium": 12,
+   "status": "NOT_APPLICABLE",
+   "compliantComment": null,
+   "notApplicableComment": null,
+   "notCompliantItems": []
+  }
+ ]
+}

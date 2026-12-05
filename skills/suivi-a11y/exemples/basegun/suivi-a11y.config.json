@@ -1,0 +1,16 @@
+{
+  "titre": "Suivi RGAA — BaseGun (ministère de l'Intérieur)",
+  "sites": [
+    {
+      "id": "basegun",
+      "nom": "BaseGun",
+      "description": "aide à l'identification des armes à feu",
+      "prefixe": "BAS",
+      "ara": "https://ara.numerique.gouv.fr/rapport/e-uhDrQCFchYzD0bU3EQx",
+      "ultra11y": null,
+      "recette": "",
+      "prod": ""
+    }
+  ],
+  "partage": { "type": "aucun" }
+}

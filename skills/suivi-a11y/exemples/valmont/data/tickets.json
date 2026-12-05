@@ -1,0 +1,611 @@
+{
+ "_source": "Exemple fictif. Squelettes créés par « suivi.mjs tickets », cinq tickets rédigés à la main.",
+ "tickets": [
+  {
+   "id": "DEM-1.1",
+   "espace": "demarches",
+   "critere": "1.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Chaque image porteuse d’information a-t-elle une alternative textuelle ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-101"
+   ],
+   "constatsCode": [
+    {
+     "route": "/",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Carte des services sans alternative"
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "DEM-3.2",
+   "espace": "demarches",
+   "critere": "3.2",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-102",
+    "demarches-ara-103"
+   ],
+   "constatsCode": [
+    {
+     "route": "/etat-civil/demande",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Texte d'aide peu contrasté"
+    }
+   ],
+   "resume": "2 remarques d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "DEM-6.1",
+   "espace": "demarches",
+   "critere": "6.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Liens « Voir » identiques dans le tableau des demandes",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-104"
+   ],
+   "constatsCode": [
+    {
+     "route": "/mes-demandes",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Liens « Voir » identiques"
+    }
+   ],
+   "resume": "Dans la liste des demandes, tous les liens s'appellent « Voir » : au lecteur d'écran, on ne sait pas quelle demande on ouvre.",
+   "actions": [
+    "Compléter l'intitulé de chaque lien avec le numéro de la demande."
+   ],
+   "acceptation": [
+    "Aucun lien « Voir » seul dans la liste des liens."
+   ],
+   "liens": [],
+   "tests": [
+    {
+     "ref": "6.1.1",
+     "ecran": "/mes-demandes",
+     "comment": "Afficher la liste des liens de la page.",
+     "outil": "NVDA (Insert+F7) + Firefox",
+     "attendu": "Chaque lien nomme sa demande : « Voir la demande n° … »."
+    }
+   ],
+   "validation": {},
+   "probleme": {
+    "bref": "Dans la liste des demandes, tous les liens s'appellent « Voir » : au lecteur d'écran, on ne sait pas quelle demande on ouvre.",
+    "points": [
+     "Suivi de mes demandes, tableau : chaque ligne porte un lien « Voir » sans numéro ni objet de la demande."
+    ]
+   }
+  },
+  {
+   "id": "DEM-7.1",
+   "espace": "demarches",
+   "critere": "7.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Chaque script est-il, si nécessaire, compatible avec les technologies d’assistance ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-105"
+   ],
+   "constatsCode": [],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "DEM-7.3",
+   "espace": "demarches",
+   "critere": "7.3",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Calendrier de la demande d'acte inutilisable au clavier",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-106"
+   ],
+   "constatsCode": [
+    {
+     "route": "/etat-civil/demande",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Sélecteur de date inutilisable au clavier"
+    }
+   ],
+   "resume": "Au clavier, il est impossible de choisir la date de l'acte : la demande ne peut pas être envoyée sans souris.",
+   "actions": [
+    "Autoriser la saisie directe de la date dans le champ.",
+    "Rendre le calendrier utilisable aux flèches, avec Échap pour le fermer."
+   ],
+   "acceptation": [
+    "La demande d'acte peut être remplie et envoyée sans souris."
+   ],
+   "liens": [],
+   "tests": [
+    {
+     "ref": "7.3.1",
+     "ecran": "/etat-civil/demande",
+     "comment": "Atteindre « Date de l'acte » avec Tab, puis saisir 12/03/1987.",
+     "outil": "Clavier seul",
+     "attendu": "La date est acceptée sans ouvrir le calendrier."
+    },
+    {
+     "ref": "7.3.1",
+     "ecran": "/etat-civil/demande",
+     "comment": "Ouvrir le calendrier avec Entrée, changer de jour aux flèches, valider avec Entrée, fermer avec Échap.",
+     "outil": "Clavier seul",
+     "attendu": "Chaque geste fonctionne, le focus revient sur le champ."
+    }
+   ],
+   "validation": {},
+   "probleme": {
+    "bref": "Au clavier, il est impossible de choisir la date de l'acte : la demande ne peut pas être envoyée sans souris.",
+    "points": [
+     "Demande d'acte d'état civil, champ « Date de l'acte » : le calendrier s'ouvre mais ses jours ne reçoivent pas le focus.",
+     "Même champ : la saisie directe de la date au clavier est refusée."
+    ]
+   }
+  },
+  {
+   "id": "DEM-8.9",
+   "espace": "demarches",
+   "critere": "8.9",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Dans chaque page web, les balises ne doivent pas être utilisées uniquement à des fins de présentation. Cette règle est-elle respectée ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-107"
+   ],
+   "constatsCode": [
+    {
+     "route": "/",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Paragraphes vides"
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "DEM-10.7",
+   "espace": "demarches",
+   "critere": "10.7",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Focus invisible dans le menu principal",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-108"
+   ],
+   "constatsCode": [],
+   "resume": "Dans le menu principal, rien ne montre où se trouve le focus : la personne au clavier avance à l'aveugle.",
+   "actions": [
+    "Rétablir un contour de focus visible sur les entrées du menu."
+   ],
+   "acceptation": [
+    "Le focus est visible sur chaque entrée du menu, sur ordinateur et sur mobile."
+   ],
+   "liens": [],
+   "tests": [
+    {
+     "ref": "10.7.1",
+     "ecran": "/",
+     "comment": "Parcourir le menu principal avec Tab.",
+     "outil": "Clavier seul",
+     "attendu": "Un contour net entoure l'entrée qui a le focus."
+    }
+   ],
+   "validation": {},
+   "probleme": {
+    "bref": "Dans le menu principal, rien ne montre où se trouve le focus : la personne au clavier avance à l'aveugle.",
+    "points": [
+     "Toutes les pages, menu principal : aucune entrée ne change d'apparence quand elle reçoit le focus."
+    ]
+   }
+  },
+  {
+   "id": "DEM-11.1",
+   "espace": "demarches",
+   "critere": "11.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Chaque champ de formulaire a-t-il une étiquette ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-109"
+   ],
+   "constatsCode": [
+    {
+     "route": "/contact",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Champ « Objet » sans étiquette"
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "DEM-11.10",
+   "espace": "demarches",
+   "critere": "11.10",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Champs obligatoires et erreurs mal signalés",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-110",
+    "demarches-ara-111"
+   ],
+   "constatsCode": [
+    {
+     "route": "/connexion",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Erreur de connexion non reliée"
+    },
+    {
+     "route": "/etat-civil/demande",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Champs obligatoires non signalés"
+    }
+   ],
+   "resume": "Les formulaires ne disent pas ce qui est obligatoire, et l'erreur de connexion n'est pas rattachée aux champs.",
+   "actions": [
+    "Signaler les champs obligatoires dans leur étiquette.",
+    "Relier le message d'erreur aux deux champs de connexion."
+   ],
+   "acceptation": [
+    "Chaque champ obligatoire est annoncé comme tel.",
+    "L'erreur de connexion est restituée avec les champs."
+   ],
+   "liens": [],
+   "tests": [
+    {
+     "ref": "11.10.1",
+     "ecran": "/etat-civil/demande",
+     "comment": "Lire les étiquettes des champs avant toute saisie.",
+     "outil": "NVDA + Firefox",
+     "attendu": "« obligatoire » est annoncé pour les deux champs."
+    },
+    {
+     "ref": "11.10.2",
+     "ecran": "/connexion",
+     "comment": "Envoyer un mot de passe faux, puis revenir sur le champ.",
+     "outil": "NVDA + Firefox",
+     "attendu": "Le message d'erreur est lu avec le champ."
+    }
+   ],
+   "validation": {},
+   "probleme": {
+    "bref": "Les formulaires ne disent pas ce qui est obligatoire, et l'erreur de connexion n'est pas rattachée aux champs.",
+    "points": [
+     "Connexion : le message « Identifiant ou mot de passe incorrect » n'est pas lu avec les champs.",
+     "Demande d'acte d'état civil : « Nom de naissance » et « Date de l'acte » sont obligatoires sans que rien ne l'indique."
+    ]
+   }
+  },
+  {
+   "id": "DEM-12.6",
+   "espace": "demarches",
+   "critere": "12.6",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Les zones de regroupement de contenus présentes dans plusieurs pages web (zones d’en-tête, de navigation principale, de contenu principal, de pied de page et de moteur de recherche) peuvent-elles être atteintes ou évitées ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "demarches-ara": "NC"
+   },
+   "constatsAudit": [
+    "demarches-ara-112"
+   ],
+   "constatsCode": [],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "AGE-1.1",
+   "espace": "agenda",
+   "critere": "1.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Chaque image porteuse d’information a-t-elle une alternative textuelle ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-1"
+   ],
+   "constatsCode": [
+    {
+     "route": "/",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "L'image de l'affiche du mois n'a pas d'alternative textuelle."
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "AGE-3.2",
+   "espace": "agenda",
+   "critere": "3.2",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-6"
+   ],
+   "constatsCode": [
+    {
+     "route": "/evenements/fete-de-la-musique",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Le texte de la date, gris sur fond gris clair, a un rapport de contraste de 2,9:1."
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "AGE-6.1",
+   "espace": "agenda",
+   "critere": "6.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Chaque lien est-il explicite (hors cas particuliers) ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-3"
+   ],
+   "constatsCode": [
+    {
+     "route": "/evenements/fete-de-la-musique",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Le lien « Cliquez ici » ne dit pas où il mène."
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "AGE-9.1",
+   "espace": "agenda",
+   "critere": "9.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Dans chaque page web, l’information est-elle structurée par l’utilisation appropriée de titres ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-2"
+   ],
+   "constatsCode": [
+    {
+     "route": "/",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "La page passe d'un titre de niveau 1 à un titre de niveau 4 : la hiérarchie des titres est rompue."
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  },
+  {
+   "id": "AGE-11.1",
+   "espace": "agenda",
+   "critere": "11.1",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Date de l'événement sans étiquette",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-4"
+   ],
+   "constatsCode": [
+    {
+     "route": "/proposer",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Le champ de la date de l'événement n'a pas d'étiquette."
+    }
+   ],
+   "resume": "Le champ de date du formulaire de proposition n'a pas d'étiquette : au lecteur d'écran, on ne sait pas quoi y saisir.",
+   "actions": [
+    "Ajouter une étiquette visible « Date de l'événement » reliée au champ."
+   ],
+   "acceptation": [
+    "Le champ de date a une étiquette visible et restituée."
+   ],
+   "liens": [],
+   "tests": [
+    {
+     "ref": "11.1.1",
+     "ecran": "/proposer",
+     "comment": "Atteindre le champ de date avec Tab.",
+     "outil": "NVDA + Firefox",
+     "attendu": "« Date de l'événement, zone d'édition » est annoncé."
+    }
+   ],
+   "validation": {},
+   "probleme": {
+    "bref": "Le champ de date du formulaire de proposition n'a pas d'étiquette : au lecteur d'écran, on ne sait pas quoi y saisir.",
+    "points": [
+     "Proposer un événement, champ de date : aucune étiquette n'est rattachée au champ."
+    ]
+   }
+  },
+  {
+   "id": "AGE-11.10",
+   "espace": "agenda",
+   "critere": "11.10",
+   "date": "2026-04-20",
+   "ref": "",
+   "titre": "Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente (hors cas particuliers) ?",
+   "verdict": "a-corriger",
+   "priorite": "",
+   "effort": "",
+   "audits": {
+    "agenda-u11y": "NC"
+   },
+   "constatsAudit": [
+    "agenda-u11y-5"
+   ],
+   "constatsCode": [
+    {
+     "route": "/proposer",
+     "audite": true,
+     "fichier": "",
+     "ligne": null,
+     "constat": "Le format attendu de la date n'est indiqué nulle part avant la saisie."
+    }
+   ],
+   "resume": "1 remarque d'audit sur ce critère. Ticket à compléter : problème en clair, actions, vérifications.",
+   "actions": [],
+   "acceptation": [],
+   "liens": [],
+   "tests": [],
+   "validation": {}
+  }
+ ]
+}
